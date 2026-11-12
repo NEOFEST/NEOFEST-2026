@@ -42,3 +42,7 @@ next-env.d.ts
 
 # contoh nama variabel boleh di-commit
 !.env.example
+
+# berkas dokumen/catatan agen: tidak ikut di-commit/push (README.md tetap)
+*.md
+!README.md
