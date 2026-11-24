@@ -1,0 +1,29 @@
+{
+  "method": "Figma REST API scale=2, alpha bbox crop (0,1,2578,7193), resize 2560x7190; Chromium headless force-device-scale-factor=2, crop (0,132,2560,7322)",
+  "mae": {
+    "baseline_flat_bg": 11.16,
+    "layered_current": 13.09
+  },
+  "bands_current": [
+    7.45,
+    9.54,
+    28.1,
+    7.97,
+    8.66,
+    24.01,
+    15.1,
+    13.98,
+    7.26,
+    8.1
+  ],
+  "critical_band_30_40": {
+    "before": 27.9,
+    "after": 7.97
+  },
+  "note": "cave-ribbon added; gunung restored; residual font/line-break",
+  "layered_final": [
+    13.09,
+    10.4,
+    10.03
+  ]
+}

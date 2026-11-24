@@ -1,47 +1,63 @@
 import { situs } from "@/content/situs";
 
-const KOSONG = <p className="italic opacity-70">Belum diisi panitia</p>;
-
-function DaftarTautan({ data }: { data: { label: string; url: string }[] }) {
-  if (data.length === 0) return KOSONG;
-  return (
-    <ul>
-      {data.map(({ label, url }) => (
-        <li key={url}>
-          <a
-            href={url}
-            // tautan web (termasuk wa.me) dibuka di tab baru; tel: tidak
-            {...(url.startsWith("http") && {
-              target: "_blank",
-              rel: "noopener noreferrer",
-            })}
-            className="inline-block py-3 underline"
-          >
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export default function Footer() {
   return (
-    <footer className="border-t border-garis text-sm">
-      <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 md:grid-cols-3">
-        <section>
-          <h2 className="font-bold">NEOFEST 2026</h2>
-          <p>Diselenggarakan oleh {situs.penyelenggara}</p>
-          {situs.alamat ? <address className="not-italic">{situs.alamat}</address> : KOSONG}
-        </section>
-        <section>
-          <h2 className="font-bold">Narahubung</h2>
-          <DaftarTautan data={situs.narahubung} />
-        </section>
-        <section>
-          <h2 className="font-bold">Media Sosial</h2>
-          <DaftarTautan data={situs.medsos} />
-        </section>
+    <footer className="bg-neofest-kuning text-neofest-utama">
+      <div className="mx-auto max-w-[1280px] px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <section>
+            <h2 className="text-xl font-bold">NEOFEST ITERA</h2>
+            <p className="mt-2 text-sm">{situs.deskripsi}</p>
+            <span
+              className="inline-block mt-3 border border-neofest-utama/40 px-2 py-0.5 text-xs rounded"
+            >
+              {situs.badge}
+            </span>
+          </section>
+          <section>
+            <h2 className="text-xl font-bold">LOKASI &amp; SEKRETARIAT</h2>
+            <ul className="mt-2 space-y-1 text-sm">
+              {situs.lokasi.map((baris) => (
+                <li key={baris}>{baris}</li>
+              ))}
+            </ul>
+          </section>
+          <section>
+            <h2 className="text-xl font-bold">KONTAK &amp; HOTLINE</h2>
+            <address className="mt-2 text-sm not-italic">
+              {/* Tautan kontak (mailto:/tel:) dan media (https:) dirender sebagai <a> agar dapat diklik. */}
+              {situs.kontakTautan.map((item) => (
+                <div key={item.href}>
+                  <a href={item.href}>{item.label}</a>
+                </div>
+              ))}
+            </address>
+          </section>
+          <section>
+            <h2 className="text-xl font-bold">KANAL MEDIA</h2>
+            <ul className="mt-2 space-y-1 text-sm">
+              {situs.medosTautan.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+        <div className="mt-12 border-t border-neofest-utama/30 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+          <p>{situs.hakCipta}</p>
+          <div className="flex gap-4">
+            {situs.tautanBawah.map((label) => (
+              <span key={label}>{label}</span>
+            ))}
+          </div>
+        </div>
       </div>
     </footer>
   );
