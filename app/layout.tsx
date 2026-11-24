@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import Chrome from "@/components/Chrome";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,6 +28,30 @@ const kreon = localFont({
   weight: "400 700",
   display: "swap",
 });
+const cinzel = localFont({
+  src: [
+    { path: "../public/fonts/cinzel-decorative-400.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/cinzel-decorative-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-cinzel",
+  display: "swap",
+});
+const jetbrains = localFont({
+  src: [
+    { path: "../public/fonts/jetbrains-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/jetbrains-mono-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+const texturina = localFont({
+  src: [
+    { path: "../public/fonts/texturina-400.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/texturina-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-texturina",
+  display: "swap",
+});
 
 export default function RootLayout({
   children,
@@ -36,13 +59,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`h-full antialiased ${pagkaki.variable} ${averia.variable} ${kreon.variable}`}>
+    <html lang="id" className={`h-full antialiased ${pagkaki.variable} ${averia.variable} ${kreon.variable} ${cinzel.variable} ${jetbrains.variable} ${texturina.variable}`}>
       <body className="flex min-h-full flex-col">
-        <Navbar />
+        <Chrome />
         <main className="mx-auto w-full max-w-[1280px] flex-1">
           {children}
         </main>
-        <Footer />
       </body>
     </html>
   );

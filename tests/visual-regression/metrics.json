@@ -1,29 +1,22 @@
 {
-  "method": "Figma REST API scale=2, alpha bbox crop (0,1,2578,7193), resize 2560x7190; Chromium headless force-device-scale-factor=2, crop (0,132,2560,7322)",
+  "method": "Figma REST API scale=2, alpha bbox crop → resize 2560x7190; Chromium headless force-device-scale-factor=2, crop (0,0,2560,7190) (chrome global disembunyikan pada / dan /tentang)",
   "mae": {
     "baseline_flat_bg": 11.16,
-    "layered_current": 13.09
+    "layered_previous": 13.08,
+    "beranda_f11": 10.78,
+    "tentang_f11": 8.33
   },
-  "bands_current": [
-    7.45,
-    9.54,
-    28.1,
-    7.97,
-    8.66,
-    24.01,
-    15.1,
-    13.98,
-    7.26,
-    8.1
+  "text_coverage": {
+    "beranda": "43/43 node TEXT visible dirender sebagai HTML overlay",
+    "tentang": "59/59 node TEXT visible dirender sebagai HTML overlay"
+  },
+  "fonts_self_hosted": [
+    "PAGKAKI",
+    "Averia Libre",
+    "Kreon",
+    "Cinzel Decorative",
+    "JetBrains Mono",
+    "Texturina"
   ],
-  "critical_band_30_40": {
-    "before": 27.9,
-    "after": 7.97
-  },
-  "note": "cave-ribbon added; gunung restored; residual font/line-break",
-  "layered_final": [
-    13.09,
-    10.4,
-    10.03
-  ]
+  "note": "Beranda: navbar & footer Figma kini menjadi HTML overlay di dalam kanvas; chrome global disembunyikan pada / dan /tentang. Sisa selisih adalah hinting font."
 }

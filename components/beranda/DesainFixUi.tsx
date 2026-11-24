@@ -17,8 +17,23 @@ const HURUF_NEOFEST = new Set([
 
 const TOMBOL = new Set(["I633:2213;471:183", "I633:2212;451:70", "I633:2214;460:75"]);
 
-// Outline vektor sudah tertanam di background — jangan render overlay duplikat.
-const SKIP = new Set(["633:2203", "633:2200"]);
+// "MEDIA" sudah tertanam sebagai outline vektor di lapisan sponsor — jangan duplikat.
+const SKIP = new Set(["633:2203"]);
+
+const NAVBAR_TAUTAN: Record<string, string> = {
+  "633:358": "/",          // Beranda
+  "633:360": "/program",   // Program
+  "633:362": "/agenda",    // Agenda
+  "633:364": "/tentang",   // Tentang
+  "633:366": "/registrasi",// Registrasi
+  "633:369": "/presensi",  // [Presensi]
+};
+
+const KONTAK_FOOTER: Record<string, string> = {
+  "633:326": "mailto:example@mail.com",
+  "I633:330;253:174": "https://instagram.com/",
+  "I633:331;253:188": "tel:+628123456789",
+};
 
 // Warna latar pill tombol dari Figma (hex langsung, presiden sama warna huruf).
 const TOMBOL_WARNA: Record<string, { bg: string; color: string }> = {
@@ -78,6 +93,8 @@ function styleEntri(e: (typeof teksFixUi)[number]): React.CSSProperties {
     PAGKAKI: "var(--font-pagkaki), sans-serif",
     "Averia Libre": "var(--font-averia), sans-serif",
     Kreon: "var(--font-kreon), serif",
+    "Cinzel Decorative": "var(--font-cinzel), serif",
+    "JetBrains Mono": "var(--font-jetbrains), monospace",
   };
 
   const gaya: React.CSSProperties = {
@@ -157,6 +174,33 @@ export default function DesainFixUi() {
                 >
                   {e.teks}
                 </span>
+              );
+            }
+
+            if (NAVBAR_TAUTAN[e.id]) {
+              return (
+                <Link
+                  key={e.id}
+                  href={NAVBAR_TAUTAN[e.id]}
+                  className="absolute inline-flex items-center justify-center text-center leading-none transition-colors hover:opacity-80"
+                  style={styleEntri(e)}
+                >
+                  {e.teks}
+                </Link>
+              );
+            }
+
+            if (KONTAK_FOOTER[e.id]) {
+              return (
+                <a
+                  key={e.id}
+                  href={KONTAK_FOOTER[e.id]}
+                  className="absolute text-center leading-tight hover:underline"
+                  {...(KONTAK_FOOTER[e.id].startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  style={styleEntri(e)}
+                >
+                  {e.teks}
+                </a>
               );
             }
 
