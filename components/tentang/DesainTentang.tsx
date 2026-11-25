@@ -61,6 +61,7 @@ export default function DesainTentang() {
             height={l.h}
             aria-hidden
             sizes="100vw"
+            {...(l.id === "gua" && { priority: true })}
             style={{
               position: "absolute",
               left: `${(l.x / 1280) * 100}%`,
