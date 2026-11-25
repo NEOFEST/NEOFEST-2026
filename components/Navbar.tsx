@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -8,51 +8,18 @@ const TAUTAN = [
   { href: "/program", label: "Program" },
   { href: "/agenda", label: "Agenda" },
   { href: "/tentang", label: "Tentang" },
-  { href: "/ormawa", label: "Ormawa" },
+  { href: "/registrasi", label: "Registrasi" },
 ];
+
+function AccountIcon() {
+  return <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="3.25" /><path d="M5.5 19c.55-2.85 2.75-4.5 6.5-4.5s5.95 1.65 6.5 4.5" /></svg>;
+}
 
 export default function Navbar() {
   const path = usePathname();
-
-  const butir = (kelas: string, onClick?: React.MouseEventHandler) =>
-    TAUTAN.map(({ href, label }) => (
-      <li key={href}>
-        <Link
-          href={href}
-          onClick={onClick}
-          aria-current={path === href ? "page" : undefined}
-          className={`${kelas} aria-[current=page]:font-bold aria-[current=page]:text-aksen`}
-        >
-          {label}
-        </Link>
-      </li>
-    ));
-
-  return (
-    <header className="border-b border-garis">
-      <nav
-        aria-label="Utama"
-        className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3"
-      >
-        <Link href="/" className="text-lg font-bold">
-          NEOFEST 2026
-        </Link>
-
-        <ul className="hidden gap-6 md:flex">{butir("py-2")}</ul>
-
-        {/* Menu HP: <details> bawaan HTML, tetap bisa dibuka tanpa JavaScript. */}
-        <details className="relative md:hidden">
-          <summary className="cursor-pointer list-none rounded border border-garis px-4 py-3 [&::-webkit-details-marker]:hidden">
-            ☰ Menu
-          </summary>
-          <ul className="absolute right-0 z-10 mt-2 w-48 rounded border border-garis bg-latar p-2 shadow-lg">
-            {/* Layout tidak dimuat ulang saat pindah halaman, jadi menu ditutup manual. */}
-            {butir("block px-3 py-3", (e) =>
-              e.currentTarget.closest("details")?.removeAttribute("open"),
-            )}
-          </ul>
-        </details>
-      </nav>
-    </header>
-  );
+  return <header className="relative z-20 bg-[#ffbd12] text-[#084973] shadow-[0_1px_0_rgba(122,84,0,0.08)]"><nav aria-label="Utama" className="mx-auto grid h-[77px] w-full grid-cols-[1fr_auto_1fr] items-center px-7 sm:px-10">
+    <Link href="/" aria-label="NEOFEST KM ITERA 2026" className="flex items-center gap-3 justify-self-start"><Image src="/images/Logo-Neofest.png" alt="" width={48} height={48} className="h-11 w-12 object-contain" priority /><span className="flex flex-col leading-none"><span className="font-[Pagkaki,serif] text-[20px] tracking-[0.18em] text-white sm:text-[21px]">NEOFEST</span><span className="mt-1 font-[Cinzel_Decorative,serif] text-[11px] font-bold tracking-[0.02em] text-[#ef4827] sm:text-[12px]">KM ITERA 2026</span></span></Link>
+    <ul className="hidden items-center gap-9 font-[Averia_Libre,serif] text-[14px] tracking-[0.02em] lg:flex">{TAUTAN.map(({ href, label }) => <li key={href}><Link href={href} aria-current={path === href ? "page" : undefined} className="transition-colors hover:text-white aria-[current=page]:font-bold aria-[current=page]:text-white">{label}</Link></li>)}</ul>
+    <div className="flex items-center gap-4 justify-self-end"><Link href="/presensi" className="hidden h-10 items-center rounded-md border border-[#f2ae06] bg-[#f9b60d] px-6 font-[JetBrains_Mono,monospace] text-[14px] font-medium tracking-wide text-[#084973] shadow-[inset_0_1px_2px_rgba(255,255,255,0.12)] transition-colors hover:bg-[#f5aa00] sm:flex">[Presensi]</Link><button type="button" aria-label="Buka menu akun" className="flex h-11 w-11 items-center justify-center rounded-md bg-[#084973] text-white transition-colors hover:bg-[#063b5d]"><AccountIcon /></button></div>
+  </nav></header>;
 }
