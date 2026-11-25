@@ -48,26 +48,32 @@ const NILAI = [
   },
 ];
 
+// lebarIsi: baris teks terpenggal di kata yang sama dengan Figma.
 const MISI = [
   {
     isi: "Mewadahi mahasiswa ITERA untuk mengeksplorasi dan menampilkan potensi, karya, inovasi, bakat, serta kreativitas melalui Neo Festival",
     posisi: "xl:left-[74px] xl:top-[513px] xl:h-[170px] xl:w-[350px]",
+    lebarIsi: "xl:w-[300px]",
   },
   {
     isi: "Membangun kolaborasi antara mahasiswa, program studi, UKM, komunitas, dan berbagai elemen kampus",
     posisi: "xl:left-[466px] xl:top-[513px] xl:h-[170px] xl:w-[350px]",
+    lebarIsi: "xl:w-[316px]",
   },
   {
     isi: "Mengapresiasi karya, prestasi, dan bakat mahasiswa melalui pameran, kompetisi, pertunjukkan, serta penghargaan",
     posisi: "xl:left-[879px] xl:top-[513px] xl:h-[170px] xl:w-[350px]",
+    lebarIsi: "xl:w-[326px]",
   },
   {
     isi: "Mempererat kebersamaan dan membangun rasa memiliki terhadap lingkungan serta ekosistem kemahasiswaan ITERA",
     posisi: "xl:left-[251px] xl:top-[667px] xl:h-[170px] xl:w-[350px]",
+    lebarIsi: "xl:w-[300px]",
   },
   {
     isi: "Mendorong semangat berkarya dan berinovasi agar Neo Festival dapat menjadi representasi kreativitas mahasiswa ITERA serta berkembang sebagai festival tahunan yang berkelanjutan",
     posisi: "xl:left-[705px] xl:top-[667px] xl:h-[212px] xl:w-[370px]",
+    lebarIsi: "xl:w-[300px]",
   },
 ];
 
@@ -152,7 +158,12 @@ export default function Halaman() {
   return (
     // Keluar dari <main> (max-w-5xl, py-8) supaya latar gua penuh selebar layar.
     <div className={`${fontTentang} -my-8 mx-[calc(50%-50vw)] bg-[#2a1f24]`}>
-      <div className="relative mx-auto overflow-hidden xl:h-[3321px] xl:w-[1280px]">
+      {/*
+        Mulai xl, kanvas Figma 1280px diperbesar proporsional sampai selebar layar
+        (1600px = 125%), jadi sisi kiri-kanan gua tidak terpotong.
+        tan(atan2(a, b)) = a ÷ b tanpa satuan, karena zoom butuh angka.
+      */}
+      <div className="relative mx-auto overflow-hidden xl:h-[3321px] xl:w-[1280px] xl:[zoom:tan(atan2(100vw,1280px))]">
         {/*
           Latar gua 1280×3464: 74px teratas tertutup navbar dan 69px terbawah
           tertutup footer di Figma, jadi yang tampil hanya 3321px di tengah.
@@ -281,7 +292,7 @@ export default function Halaman() {
                   >
                     MISI {String(i + 1).padStart(2, "0")}
                   </h4>
-                  <p className="mt-2 font-averia leading-[1.15] text-[16px] text-white sm:text-[17px] xl:absolute xl:top-[69px] xl:left-[15px] xl:mt-0 xl:w-[312px]">
+                  <p className={`mt-2 font-averia leading-[1.15] text-[16px] text-white sm:text-[17px] xl:absolute xl:top-[69px] xl:left-[15px] xl:mt-0 ${m.lebarIsi}`}>
                     {m.isi}
                   </p>
                 </li>
