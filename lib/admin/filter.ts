@@ -1,6 +1,10 @@
 import { adalahHariFestival } from "./festival";
 import type { FilterPresensi } from "./tipe";
 
+function kategoriDariParam(v: string | undefined): FilterPresensi["kategori"] {
+  return v === "mahasiswa" || v === "umum" ? v : undefined;
+}
+
 export type ParamUrl = Record<string, string | string[] | undefined>;
 
 function satu(nilai: string | string[] | undefined): string | undefined {
@@ -14,6 +18,7 @@ export function filterDariParam(param: ParamUrl): FilterPresensi {
   return {
     tanggal: adalahHariFestival(tanggal) ? tanggal : undefined,
     gerbangId: satu(param.gerbang),
+    kategori: kategoriDariParam(satu(param.kategori)),
     cari: satu(param.cari)?.slice(0, 100),
   };
 }
@@ -22,6 +27,7 @@ export function filterKeParam(filter: FilterPresensi): URLSearchParams {
   const q = new URLSearchParams();
   if (filter.tanggal) q.set("tanggal", filter.tanggal);
   if (filter.gerbangId) q.set("gerbang", filter.gerbangId);
+  if (filter.kategori) q.set("kategori", filter.kategori);
   if (filter.cari) q.set("cari", filter.cari);
   return q;
 }

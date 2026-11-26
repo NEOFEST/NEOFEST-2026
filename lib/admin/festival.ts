@@ -9,6 +9,17 @@ export const HARI_FESTIVAL: readonly Tanggal[] = [
   "2026-12-11",
 ];
 
+/** PRD AD-01: target kehadiran mahasiswa ITERA (pengunjung unik). */
+export const TARGET_MAHASISWA = 1000;
+
+/** PRD AD-01: target keterlibatan Prodi, UKM, dan Komunitas (persen). */
+export const TARGET_KETERLIBATAN = 80;
+
+/** "Day 1" untuk 4 Des, "Day 2" untuk 5 Des, dst. (sama dengan tiket presensi). */
+export function labelHariKe(tanggal: Tanggal): string {
+  return `Day ${HARI_FESTIVAL.indexOf(tanggal) + 1}`;
+}
+
 export function adalahHariFestival(nilai: string | undefined): nilai is Tanggal {
   return nilai !== undefined && HARI_FESTIVAL.includes(nilai);
 }
@@ -34,14 +45,14 @@ export function jamWib(waktu: Date): number {
   return Number(jam);
 }
 
+// Tanpa nama hari (revisi): cukup tanggal dan nama bulan, mis. "4 Desember".
 const FORMAT_HARI = new Intl.DateTimeFormat("id-ID", {
   timeZone: "UTC",
-  weekday: "short",
   day: "numeric",
-  month: "short",
+  month: "long",
 });
 
-/** "Jum, 4 Des" */
+/** "4 Desember" */
 export function labelHari(tanggal: Tanggal): string {
   return FORMAT_HARI.format(new Date(`${tanggal}T00:00:00Z`));
 }

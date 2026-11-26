@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useTransition } from "react";
+import { TOMBOL_GARIS } from "./gaya";
 
 /** Memuat ulang data server tiap `detik` detik dan lewat tombol. */
 export default function Perbarui({ detik = 60 }: { detik?: number }) {
@@ -17,8 +18,11 @@ export default function Perbarui({ detik = 60 }: { detik?: number }) {
       type="button"
       onClick={() => mulai(() => router.refresh())}
       disabled={memuat}
-      className="rounded-md border border-garis bg-white px-3 py-1.5 text-sm text-stone-700 hover:border-[#084973] hover:text-[#084973] disabled:opacity-60 print:hidden"
+      className={`${TOMBOL_GARIS} print:hidden`}
     >
+      <span aria-hidden="true" className={memuat ? "inline-block animate-spin motion-reduce:animate-none" : ""}>
+        ↻
+      </span>
       {memuat ? "Memperbarui…" : "Perbarui"}
     </button>
   );

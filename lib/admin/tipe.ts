@@ -1,3 +1,5 @@
+import type { Kategori } from "../presensi/kategori";
+
 // Bentuk data dashboard admin. Nanti dipetakan dari tabel Supabase
 // (gerbang, kode_qr, presensi + profil); komponen hanya mengenal tipe ini.
 
@@ -34,9 +36,24 @@ export type Presensi = {
 
 export type FilterPresensi = {
   tanggal?: Tanggal;
+  /** Dihitung dari email (lib/presensi/kategori), bukan kolom tersimpan. */
+  kategori?: Kategori;
   gerbangId?: string;
   /** Dicocokkan ke nama atau email, tanpa beda huruf besar/kecil. */
   cari?: string;
+};
+
+/**
+ * PRD AD-01: keterlibatan elemen kampus di Pameran Ekosistem Kampus (Expo Prodi,
+ * Expo UKM, Expo Komunitas), target 80% masing-masing. Datanya dari pendaftaran
+ * booth (halaman Registrasi), bukan dari presensi pengunjung.
+ */
+export type Keterlibatan = {
+  jenis: "prodi" | "ukm" | "komunitas";
+  /** Jumlah yang ikut terlibat (mis. mendaftarkan booth). */
+  terlibat: number;
+  /** Jumlah seluruhnya di ITERA. */
+  total: number;
 };
 
 export interface SumberData {
@@ -46,4 +63,5 @@ export interface SumberData {
   /** Semua presensi yang cocok dengan filter, urut terbaru dulu. */
   daftarPresensi(filter?: FilterPresensi): Promise<Presensi[]>;
   daftarKodeQr(): Promise<KodeQr[]>;
+  daftarKeterlibatan(): Promise<Keterlibatan[]>;
 }

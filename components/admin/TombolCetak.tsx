@@ -1,12 +1,9 @@
 "use client";
+import { TOMBOL_KUNING } from "./gaya";
 
 export default function TombolCetak() {
   return (
-    <button
-      type="button"
-      onClick={() => window.print()}
-      className="rounded-md border border-garis bg-white px-3 py-1.5 text-sm text-stone-700 hover:border-[#084973] hover:text-[#084973] print:hidden"
-    >
+    <button type="button" onClick={() => window.print()} className={`${TOMBOL_KUNING} print:hidden`}>
       Cetak
     </button>
   );

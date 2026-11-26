@@ -1,3 +1,5 @@
+import { KARTU, TEKS_REDUP } from "./gaya";
+
 const ANGKA = new Intl.NumberFormat("id-ID");
 
 export function formatAngka(n: number): string {
@@ -8,18 +10,26 @@ export default function KartuAngka({
   label,
   nilai,
   keterangan,
+  sorot = false,
+  ringkas = false,
 }: {
-  label: string;
+  label: React.ReactNode;
   nilai: number;
-  keterangan?: string;
+  keterangan?: React.ReactNode;
+  /** Tandai kartu (mis. hari ini) dengan garis oranye. */
+  sorot?: boolean;
+  /** Versi rapat untuk baris tiga kolom di HP. */
+  ringkas?: boolean;
 }) {
   return (
-    <div className="rounded-lg border border-garis bg-white p-4">
-      <p className="text-sm text-stone-600">{label}</p>
-      <p className="mt-1 text-3xl font-semibold tabular-nums text-teks">
+    <div className={`${KARTU} ${ringkas ? "p-3 sm:p-4" : "p-4"} ${sorot ? "border-[#f3620f]" : ""}`}>
+      <p className={`${ringkas ? "text-xs sm:text-sm" : "text-sm"} ${TEKS_REDUP}`}>{label}</p>
+      <p className={`mt-1 font-bold tabular-nums text-[#084973] ${ringkas ? "text-2xl sm:text-3xl" : "text-3xl"}`}>
         {formatAngka(nilai)}
       </p>
-      {keterangan && <p className="mt-1 text-xs text-stone-500">{keterangan}</p>}
+      {keterangan && (
+        <p className={`mt-1 text-xs ${sorot ? "font-bold text-[#f3620f]" : TEKS_REDUP}`}>{keterangan}</p>
+      )}
     </div>
   );
 }
