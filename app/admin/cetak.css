@@ -1,0 +1,10 @@
+/* Saat mencetak halaman admin (mis. kode QR), sembunyikan navbar dan footer situs. */
+@media print {
+  body > header,
+  body > footer {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
