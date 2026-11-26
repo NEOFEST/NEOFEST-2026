@@ -815,3 +815,361 @@ input.ps-kontrol {
     transition: none;
   }
 }
+
+/* =====================================================================
+ * ANIMASI TAMBAHAN (branch FE-Presensi-Animasi, belum disetujui tim desain).
+ * Hanya transform/opacity, tanpa gambar baru. Semua mati bila pengguna
+ * memilih "kurangi animasi". Animasi masuk memakai fill `backwards` supaya
+ * setelah selesai tidak mengunci gaya (hover/klik tetap jalan).
+ * ===================================================================== */
+
+/* Hiasan & interaksi yang tetap ada walau animasi dimatikan */
+.ps-kilau span {
+  position: absolute;
+  color: #fff;
+  font-size: calc(16 * var(--u));
+  line-height: 1;
+  opacity: 0.75;
+  text-shadow: 0 0 calc(6 * var(--u)) #ffc20a;
+  pointer-events: none;
+}
+.ps-kilau span:nth-child(1) { top: calc(70 * var(--u)); left: calc(170 * var(--u)); }
+.ps-kilau span:nth-child(2) { top: calc(160 * var(--u)); left: calc(1060 * var(--u)); font-size: calc(12 * var(--u)); }
+.ps-kilau span:nth-child(3) { top: calc(270 * var(--u)); left: calc(80 * var(--u)); font-size: calc(11 * var(--u)); }
+.ps-kilau span:nth-child(4) { top: calc(40 * var(--u)); left: calc(770 * var(--u)); font-size: calc(13 * var(--u)); }
+.ps-kilau span:nth-child(5) { top: calc(300 * var(--u)); left: calc(1180 * var(--u)); }
+
+@media (max-width: 767px) {
+  .ps-kilau span:nth-child(1) { top: calc(90 * var(--u)); left: calc(30 * var(--u)); }
+  .ps-kilau span:nth-child(2) { top: calc(130 * var(--u)); left: calc(355 * var(--u)); }
+  .ps-kilau span:nth-child(3) { top: calc(430 * var(--u)); left: calc(18 * var(--u)); }
+  .ps-kilau span:nth-child(4) { top: calc(40 * var(--u)); left: calc(250 * var(--u)); }
+  .ps-kilau span:nth-child(5) { top: calc(470 * var(--u)); left: calc(370 * var(--u)); }
+}
+
+.ps-kupu {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ps-tombol-google .ps-percik {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  translate: -50% -50%;
+  font-family: Arial, sans-serif;
+  font-size: calc(13 * var(--u));
+  line-height: 1;
+  letter-spacing: 0;
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+}
+
+.ps-pilihan .ps-panah {
+  transition: rotate 250ms ease;
+}
+.ps-pilihan:focus-within .ps-panah {
+  rotate: 180deg;
+}
+
+.ps-kontrol {
+  transition:
+    box-shadow 200ms ease,
+    translate 200ms ease;
+}
+.ps-kontrol:focus {
+  box-shadow: 0 0 0 calc(4 * var(--u)) color-mix(in srgb, var(--ps-aksen) 22%, transparent);
+  translate: 0 calc(-1 * var(--u));
+}
+
+.ps-tiket {
+  transform: perspective(900px) rotateX(var(--ps-miring-x, 0deg)) rotateY(var(--ps-miring-y, 0deg));
+  transition: transform 250ms ease-out;
+}
+
+.ps-qr {
+  overflow: hidden;
+}
+
+.ps-konfeti {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ps-konfeti span {
+  position: absolute;
+  top: -4vh;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+}
+.ps-konfeti .ps-konfeti-bulat {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Login ---- */
+  .ps-judul {
+    animation:
+      ps-judul-masuk 900ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+      ps-melayang 2s linear 900ms infinite;
+  }
+  .ps-judul p {
+    animation: ps-naik 700ms ease-out 350ms backwards;
+  }
+  .ps-tombol-google {
+    animation: ps-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 550ms backwards;
+  }
+  .ps-tombol-google::before {
+    content: "";
+    position: absolute;
+    inset: calc(-4 * var(--u));
+    border: calc(3 * var(--u)) solid #ffc20a;
+    opacity: 0;
+    pointer-events: none;
+    animation: ps-cincin 2.6s ease-out 1.5s infinite;
+  }
+  .ps-tombol-google:active {
+    scale: 0.96;
+  }
+  .ps-tombol-google .ps-percik {
+    animation: ps-percik 700ms ease-out forwards;
+  }
+  .ps-awan-kiri {
+    animation: ps-awan 7s ease-in-out infinite alternate;
+  }
+  .ps-awan-kanan {
+    animation: ps-awan 8s ease-in-out infinite alternate-reverse;
+  }
+  .ps-kilau span {
+    animation: ps-kelip 2.8s ease-in-out infinite;
+  }
+  .ps-kilau span:nth-child(2) { animation-delay: -0.7s; animation-duration: 3.4s; }
+  .ps-kilau span:nth-child(3) { animation-delay: -1.4s; }
+  .ps-kilau span:nth-child(4) { animation-delay: -2.1s; animation-duration: 3.1s; }
+  .ps-kilau span:nth-child(5) { animation-delay: -1s; animation-duration: 2.4s; }
+  .ps-pesan {
+    animation: ps-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  @media (max-width: 767px) {
+    .ps-judul {
+      animation:
+        ps-judul-masuk 900ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+        ps-melayang-hp 3s ease-in-out 900ms infinite;
+    }
+  }
+
+  /* ---- Form ---- */
+  .ps-kartu {
+    animation: ps-kartu-masuk 700ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .ps-kartu h1 {
+    animation: ps-naik 600ms ease-out 250ms backwards;
+  }
+  .ps-field {
+    animation: ps-naik 600ms ease-out 380ms backwards;
+  }
+  .ps-kartu .ps-tombol {
+    animation: ps-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 520ms backwards;
+  }
+  .ps-kartu.ps-geleng {
+    animation: ps-geleng 450ms ease-in-out;
+  }
+  .ps-galat {
+    animation: ps-naik 300ms ease-out;
+  }
+  .ps-kupu {
+    animation:
+      ps-kepak 3.2s ease-in-out infinite,
+      ps-melayang-kupu 2.6s ease-in-out infinite alternate;
+  }
+  .ps-kupu--kanan {
+    animation-delay: -1.1s, -0.8s;
+  }
+  .ps-kupu:hover {
+    animation-duration: 0.9s, 1.3s;
+  }
+  .ps-kupu.ps-kupu--terbang {
+    animation: ps-terbang 1.2s ease-in-out;
+  }
+  .ps-kupu--kiri.ps-kupu--terbang {
+    animation-name: ps-terbang-kiri;
+  }
+  .ps-titik span {
+    animation: ps-titik 1s ease-in-out infinite;
+  }
+  .ps-titik span:nth-child(2) { animation-delay: 0.15s; }
+  .ps-titik span:nth-child(3) { animation-delay: 0.3s; }
+
+  /* ---- Tiket ---- */
+  .ps-tiket {
+    animation: ps-tiket-masuk 950ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  }
+  .ps-tiket.ps-tiket--goyang {
+    animation: ps-tiket-goyang 600ms ease-in-out;
+  }
+  .ps-sobekan-tag span {
+    animation: ps-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) 750ms backwards;
+  }
+  .ps-sobekan-tag span:nth-child(2) {
+    animation-delay: 850ms;
+  }
+  .ps-sobekan-pekan {
+    animation: ps-muncul 500ms ease-out 950ms backwards;
+  }
+  .ps-garis {
+    animation: ps-sobek 650ms ease-out 600ms backwards;
+  }
+  .ps-qr img {
+    animation: ps-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms backwards;
+  }
+  .ps-qr::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.8) 50%, transparent 65%);
+    translate: -130% 0;
+    pointer-events: none;
+    animation: ps-kilap 1.1s ease-in-out 1.6s 2;
+  }
+  .ps-tiket-logo {
+    animation: ps-muncul 500ms ease-out 1.05s backwards;
+  }
+  .ps-kotak-hari {
+    animation: ps-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 1.15s backwards;
+  }
+  .ps-data > div {
+    animation: ps-naik-kiri 450ms ease-out 1s backwards;
+  }
+  .ps-data > div:nth-child(2) { animation-delay: 1.1s; }
+  .ps-data > div:nth-child(3) { animation-delay: 1.2s; }
+  .ps-konfeti span {
+    animation-name: ps-konfeti;
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.6, 1);
+    animation-fill-mode: forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-konfeti {
+    display: none;
+  }
+}
+
+@keyframes ps-judul-masuk {
+  from { opacity: 0; scale: 0.8; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes ps-melayang-hp {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 calc(-8 * var(--u)); }
+}
+@keyframes ps-naik {
+  from { opacity: 0; translate: 0 calc(14 * var(--u)); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes ps-naik-kiri {
+  from { opacity: 0; translate: calc(-14 * var(--u)) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes ps-muncul {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ps-pop {
+  from { opacity: 0; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes ps-cincin {
+  0% { opacity: 0.85; scale: 1; }
+  70%, 100% { opacity: 0; scale: 1.08 1.4; }
+}
+@keyframes ps-percik {
+  from { transform: rotate(var(--sudut)) translateX(0) scale(0.4); opacity: 1; }
+  to { transform: rotate(var(--sudut)) translateX(calc(var(--jarak) * var(--u) * 2.2)) scale(1); opacity: 0; }
+}
+@keyframes ps-awan {
+  from { translate: calc(-7 * var(--u)) 0; }
+  to { translate: calc(7 * var(--u)) calc(-3 * var(--u)); }
+}
+@keyframes ps-kelip {
+  0%, 100% { opacity: 0.2; scale: 0.6; rotate: 0deg; }
+  50% { opacity: 1; scale: 1.15; rotate: 45deg; }
+}
+@keyframes ps-kartu-masuk {
+  from { opacity: 0; scale: 0.85; translate: 0 calc(30 * var(--u)); }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes ps-geleng {
+  0%, 100% { translate: 0 0; }
+  20% { translate: calc(-11 * var(--u)) 0; rotate: -1.5deg; }
+  40% { translate: calc(9 * var(--u)) 0; rotate: 1.2deg; }
+  60% { translate: calc(-6 * var(--u)) 0; rotate: -0.6deg; }
+  80% { translate: calc(4 * var(--u)) 0; }
+}
+@keyframes ps-kepak {
+  0%, 34%, 100% { scale: 1 1; }
+  8%, 24% { scale: 0.45 1; }
+  16% { scale: 1 1; }
+}
+@keyframes ps-melayang-kupu {
+  from { translate: 0 0; }
+  to { translate: 0 calc(-5 * var(--u)); }
+}
+@keyframes ps-terbang {
+  0% { translate: 0 0; rotate: 0deg; scale: 1 1; }
+  15% { scale: 0.45 1; }
+  25% { translate: calc(-16 * var(--u)) calc(-34 * var(--u)); rotate: -18deg; scale: 1 1; }
+  40% { scale: 0.45 1; }
+  55% { translate: calc(-38 * var(--u)) calc(-18 * var(--u)); rotate: 12deg; scale: 1 1; }
+  70% { scale: 0.45 1; }
+  85% { translate: calc(-10 * var(--u)) calc(-6 * var(--u)); rotate: -6deg; scale: 1 1; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes ps-terbang-kiri {
+  0% { translate: 0 0; rotate: 0deg; scale: 1 1; }
+  15% { scale: 0.45 1; }
+  25% { translate: calc(16 * var(--u)) calc(-34 * var(--u)); rotate: 18deg; scale: 1 1; }
+  40% { scale: 0.45 1; }
+  55% { translate: calc(38 * var(--u)) calc(-18 * var(--u)); rotate: -12deg; scale: 1 1; }
+  70% { scale: 0.45 1; }
+  85% { translate: calc(10 * var(--u)) calc(-6 * var(--u)); rotate: 6deg; scale: 1 1; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes ps-titik {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes ps-tiket-masuk {
+  0% { opacity: 0; translate: 0 calc(90 * var(--u)); rotate: -8deg; }
+  60% { opacity: 1; rotate: 2.5deg; }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+@keyframes ps-tiket-goyang {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  20% { rotate: -3.5deg; scale: 1.03; }
+  40% { rotate: 3deg; }
+  60% { rotate: -1.8deg; }
+  80% { rotate: 1deg; }
+}
+@keyframes ps-sobek {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes ps-kilap {
+  from { translate: -130% 0; }
+  to { translate: 130% 0; }
+}
+@keyframes ps-konfeti {
+  0% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  85% { opacity: 1; }
+  100% { opacity: 0; translate: var(--ps-geser) 108vh; rotate: var(--ps-putar); }
+}
