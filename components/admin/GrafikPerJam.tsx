@@ -46,7 +46,7 @@ export default function GrafikPerJam({ perJam }: { perJam: Record<Kategori, numb
           </div>
 
           <ul className="relative flex h-48 items-end gap-px sm:h-56 sm:gap-0.5" aria-label="Presensi per jam">
-            {jam.map((j) => {
+            {jam.map((j, i) => {
               const n = total[j];
               return (
                 <li
@@ -56,8 +56,8 @@ export default function GrafikPerJam({ perJam }: { perJam: Record<Kategori, numb
                   className="group relative flex h-full flex-1 flex-col items-center justify-end outline-none"
                 >
                   <div
-                    className="flex w-full max-w-7 flex-col-reverse overflow-hidden rounded-t-[5px] transition-[filter] group-hover:brightness-110 group-focus-visible:brightness-110"
-                    style={{ height: `${(n / atas) * 100}%` }}
+                    className="adm-tumbuh-y flex w-full max-w-7 flex-col-reverse overflow-hidden rounded-t-[5px] transition-[filter] group-hover:brightness-110 group-focus-visible:brightness-110"
+                    style={{ height: `${(n / atas) * 100}%`, "--i": i } as React.CSSProperties}
                   >
                     {URUTAN.map((k) => (
                       <div

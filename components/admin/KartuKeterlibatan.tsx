@@ -1,5 +1,6 @@
 import { persenKeterlibatan } from "@/lib/admin/ringkasan";
 import type { Keterlibatan } from "@/lib/admin/tipe";
+import AngkaNaik from "./AngkaNaik";
 import { formatAngka } from "./KartuAngka";
 import { KARTU, TEKS_REDUP } from "./gaya";
 
@@ -20,13 +21,15 @@ export default function KartuKeterlibatan({ data, target }: { data: Keterlibatan
       <div className="flex items-start justify-between gap-2">
         <p className={`text-sm ${TEKS_REDUP}`}>{JUDUL[data.jenis]}</p>
         <span
-          className={`rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ring-1 ${tercapai ? "bg-[#e9f7ee] text-[#0f7a3a] ring-[#0f7a3a]/30" : "bg-[#fff0e6] text-[#c24a06] ring-[#f3620f]/40"}`}
+          className={`adm-pop rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ring-1 ${tercapai ? "bg-[#e9f7ee] text-[#0f7a3a] ring-[#0f7a3a]/30" : "bg-[#fff0e6] text-[#c24a06] ring-[#f3620f]/40"}`}
         >
           {tercapai ? "Target tercapai" : "Belum tercapai"}
         </span>
       </div>
       <p className="mt-1 tabular-nums">
-        <span className="text-3xl font-bold text-[#084973]">{persen}%</span>
+        <span className="text-3xl font-bold text-[#084973]">
+          <AngkaNaik nilai={persen} akhiran="%" />
+        </span>
         <span className={`ml-1.5 text-sm ${TEKS_REDUP}`}>
           {formatAngka(data.terlibat)} dari {formatAngka(data.total)}
         </span>
@@ -42,7 +45,7 @@ export default function KartuKeterlibatan({ data, target }: { data: Keterlibatan
           className="h-3 overflow-hidden rounded-full bg-[#fde3cc]"
         >
           <div
-            className={`h-full rounded-full ${tercapai ? "bg-linear-to-r from-[#ffc20a] to-[#0f9a4a]" : "bg-linear-to-r from-[#ffc20a] to-[#f3620f]"}`}
+            className={`adm-tumbuh-x h-full rounded-full ${tercapai ? "bg-linear-to-r from-[#ffc20a] to-[#0f9a4a]" : "bg-linear-to-r from-[#ffc20a] to-[#f3620f]"}`}
             style={{ width: `${persen}%` }}
           />
         </div>

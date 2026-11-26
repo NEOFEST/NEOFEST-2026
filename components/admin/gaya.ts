@@ -6,7 +6,7 @@
 export const FONT_JUDUL = "font-[Pagkaki,serif] uppercase tracking-[0.06em]";
 
 export const KARTU =
-  "rounded-[18px] border-2 border-[#fecb7c] bg-white shadow-[0_4px_0_#f6d9a3]";
+  "adm-kartu rounded-[18px] border-2 border-[#fecb7c] bg-white shadow-[0_4px_0_#f6d9a3]";
 
 export const JUDUL_KARTU = "font-bold text-[#084973]";
 
