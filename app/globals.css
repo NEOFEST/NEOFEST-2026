@@ -18,7 +18,31 @@
   --color-garis: #d6d3d1;
 }
 
+/*
+ * Font halaman Tentang. Variabel --nf-* diisi next/font di app/tentang/fonts.ts,
+ * jadi font ini hanya diunduh di halaman yang memakainya.
+ */
+@theme inline {
+  --font-averia: var(--nf-averia), Georgia, serif;
+  --font-texturina: var(--nf-texturina), Georgia, serif;
+  --font-kreon: var(--nf-kreon), Georgia, serif;
+  --font-pagkaki: "Pagkaki", var(--nf-averia), Georgia, serif;
+}
+
+/*
+ * PAGKAKI (font judul Figma, karya Konstantina Louka; file dari kadiv) bukan
+ * Google Font, jadi di-host sendiri dari public/fonts/. Hanya diunduh di
+ * halaman yang memakainya.
+ */
+@font-face {
+  font-family: "Pagkaki";
+  src: url("/fonts/pagkaki.woff2") format("woff2");
+  font-display: swap;
+}
+
 body {
+  /* halaman full-bleed (mis. /tentang) keluar dari <main>; cegah geser horizontal */
+  overflow-x: clip;
   background: var(--color-latar);
   color: var(--color-teks);
   /* Font sistem: tidak ada unduhan font, termasuk di /presensi. */
