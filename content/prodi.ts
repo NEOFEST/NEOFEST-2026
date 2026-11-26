@@ -1,6 +1,9 @@
 // Pilihan "Program Studi" di form presensi mahasiswa ITERA.
 // PERLU DICEK PANITIA: daftar ini disusun dari informasi umum, bukan dari data
 // resmi ITERA. Tambah, hapus, atau ganti nama di sini saja; form ikut berubah.
+/** Pilihan tambahan khusus dosen/tendik yang tidak berada di bawah prodi. */
+export const UNIT_NON_PRODI = "Unit Kerja Non-Prodi (Biro/UPT/Lembaga)";
+
 export const PRODI_ITERA: string[] = [
   "Arsitektur",
   "Arsitektur Lanskap",
