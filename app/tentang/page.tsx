@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { preload } from "react-dom";
+import "./animasi.css";
 import { fontTentang } from "./fonts";
 
 export const metadata: Metadata = { title: "Tentang" };
@@ -178,11 +179,18 @@ export default function Halaman() {
           className="pointer-events-none absolute top-[-2.228%] left-0 h-[104.306%] w-full max-w-none select-none xl:top-[-74px] xl:left-0 xl:h-[3464px] xl:w-[1280px]"
         />
 
+        {/* Kunang-kunang kecil melayang di dalam gua (hiasan, animasi CSS). */}
+        <div className="ta-kunang" aria-hidden="true">
+          {Array.from({ length: 9 }, (_, i) => (
+            <span key={i} />
+          ))}
+        </div>
+
         <div className="relative xl:absolute xl:inset-0">
           {/* TT-01 • Hero */}
           <section className="px-4 pt-20 pb-16 text-center xl:absolute xl:top-0 xl:left-0 xl:h-[688px] xl:w-full xl:p-0">
             <p
-              className={`font-pagkaki text-[18px] tracking-[1.61px] text-[#ffc20a] sm:text-[23px] ${TENGAH_H} xl:left-[calc(50%+0.5px)] xl:top-[150px] xl:h-[34px] xl:w-[489px] xl:whitespace-nowrap`}
+              className={`ta-turun font-pagkaki text-[18px] tracking-[1.61px] text-[#ffc20a] sm:text-[23px] ${TENGAH_H} xl:left-[calc(50%+0.5px)] xl:top-[150px] xl:h-[34px] xl:w-[489px] xl:whitespace-nowrap`}
             >
               KENALI CERITA DI BALIK FESTIVAL
             </p>
@@ -190,21 +198,21 @@ export default function Halaman() {
               className={`mt-3 font-pagkaki text-[40px] leading-none tracking-[3px] text-white text-shadow-[0px_4px_4px_rgba(0,0,0,0.25)] sm:text-[56px] xl:mt-0 xl:text-[70px] xl:leading-[67px] ${TENGAH_H} ${TENGAH_V} xl:top-[209px] xl:h-[56px] xl:w-[790px]`}
             >
               <span>
-                <span className="text-[#f3620f]">TE</span>
-                <span className="text-[#084973]">NTA</span>
-                <span className="text-[#ffc20a]">NG</span>{" "}
-                <span className="text-[#ffc20a]">NE</span>
-                <span className="text-[#084973]">OFE</span>
-                <span className="text-[#f3620f]">ST</span>
+                <span className="ta-huruf text-[#f3620f]" style={{ "--i": 0 } as React.CSSProperties}>TE</span>
+                <span className="ta-huruf text-[#084973]" style={{ "--i": 1 } as React.CSSProperties}>NTA</span>
+                <span className="ta-huruf text-[#ffc20a]" style={{ "--i": 2 } as React.CSSProperties}>NG</span>{" "}
+                <span className="ta-huruf text-[#ffc20a]" style={{ "--i": 3 } as React.CSSProperties}>NE</span>
+                <span className="ta-huruf text-[#084973]" style={{ "--i": 4 } as React.CSSProperties}>OFE</span>
+                <span className="ta-huruf text-[#f3620f]" style={{ "--i": 5 } as React.CSSProperties}>ST</span>
               </span>
             </h1>
             <p
-              className={`mt-3 font-averia leading-[1.15] text-[16px] font-bold tracking-[2px] whitespace-pre-wrap text-[#084973] sm:text-[20px] xl:mt-0 ${TENGAH_H} xl:left-[calc(50%+0.5px)] xl:top-[260px] xl:h-[26px] xl:w-[423px]`}
+              className={`ta-naik ta-tunda-1 mt-3 font-averia leading-[1.15] text-[16px] font-bold tracking-[2px] whitespace-pre-wrap text-[#084973] sm:text-[20px] xl:mt-0 ${TENGAH_H} xl:left-[calc(50%+0.5px)] xl:top-[260px] xl:h-[26px] xl:w-[423px]`}
             >
               {"Explore  •  Create  •  Celebrate"}
             </p>
             <p
-              className={`mx-auto mt-10 max-w-[841px] font-kreon text-[16px] leading-[26px] font-medium tracking-[1px] text-[#fff7e4] text-shadow-[0px_4px_4px_rgba(0,0,0,0.3)] sm:text-[20px] sm:leading-[30px] sm:tracking-[2px] xl:mt-0 ${TENGAH_H} xl:left-[calc(50%+0.5px)] xl:top-[362px] xl:h-[136px] xl:w-[841px]`}
+              className={`ta-naik ta-tunda-2 mx-auto mt-10 max-w-[841px] font-kreon text-[16px] leading-[26px] font-medium tracking-[1px] text-[#fff7e4] text-shadow-[0px_4px_4px_rgba(0,0,0,0.3)] sm:text-[20px] sm:leading-[30px] sm:tracking-[2px] xl:mt-0 ${TENGAH_H} xl:left-[calc(50%+0.5px)] xl:top-[362px] xl:h-[136px] xl:w-[841px]`}
             >
               NEOFEST adalah festival puncak Kabinet KM ITERA yang menjadi ruang
               kolaborasi, apresiasi, serta pengembangan kreativitas mahasiswa.
@@ -217,7 +225,7 @@ export default function Halaman() {
           {/* TT-01 • Tiga Nilai Fondasi (di Figma section ini bergeser 52px ke kiri) */}
           <section className="px-4 py-16 text-center xl:absolute xl:top-[717px] xl:left-[-52px] xl:h-[644px] xl:w-[1280px] xl:p-0">
             <h2
-              className={`font-pagkaki text-[40px] leading-none tracking-[3px] text-[#ffc20a] text-shadow-[0px_4px_4px_rgba(0,0,0,0.4),2px_2px_4px_rgba(0,0,0,0.25)] sm:text-[56px] sm:tracking-[6px] xl:text-[70px] xl:leading-[56px] ${TENGAH_H} ${TENGAH_V} xl:top-[96px] xl:h-[79px] xl:w-[1040px]`}
+              className={`ta-gulir font-pagkaki text-[40px] leading-none tracking-[3px] text-[#ffc20a] text-shadow-[0px_4px_4px_rgba(0,0,0,0.4),2px_2px_4px_rgba(0,0,0,0.25)] sm:text-[56px] sm:tracking-[6px] xl:text-[70px] xl:leading-[56px] ${TENGAH_H} ${TENGAH_V} xl:top-[96px] xl:h-[79px] xl:w-[1040px]`}
             >
               TIGA NILAI FONDASI
             </h2>
@@ -228,10 +236,11 @@ export default function Halaman() {
             </p>
 
             <ul className="mt-12 flex flex-col items-center gap-8 md:flex-row md:flex-wrap md:justify-center md:items-start xl:mt-0 xl:block">
-              {NILAI.map((n) => (
+              {NILAI.map((n, i) => (
                 <li
                   key={n.judul}
-                  className={`group relative aspect-[376.53/282.87] w-full max-w-[376.53px] text-left [container-type:inline-size] md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] xl:absolute xl:w-[376.53px] ${n.posisi} ${n.warna}`}
+                  style={{ "--i": i } as React.CSSProperties}
+                  className={`ta-gulir ta-batu group relative aspect-[376.53/282.87] w-full max-w-[376.53px] text-left [container-type:inline-size] md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] xl:absolute xl:w-[376.53px] ${n.posisi} ${n.warna}`}
                 >
                   {/*
                     Siluet bayangan: salinan batu yang digelapkan dan diburamkan, jatuh
@@ -244,7 +253,7 @@ export default function Halaman() {
                   >
                     <Image src={n.gambar} alt="" fill sizes="377px" />
                   </div>
-                  <div className="absolute inset-0 drop-shadow-[0px_4px_2px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:-translate-y-2 motion-reduce:transition-none">
+                  <div className="ta-batu-isi absolute inset-0 drop-shadow-[0px_4px_2px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:-translate-y-2 motion-reduce:transition-none">
                     <Image src={n.gambar} alt="" fill sizes="377px" />
                     {/* Ukuran dalam cqw = px Figma ÷ 376.53, jadi ikut mengecil di HP. */}
                     <h3
@@ -265,7 +274,7 @@ export default function Halaman() {
           {/* TT-02 • Visi dan Lima Misi */}
           <section className="mx-auto max-w-5xl px-4 py-16 xl:absolute xl:top-[1386px] xl:left-0 xl:h-[905px] xl:w-full xl:max-w-none xl:p-0">
             <h2
-              className={`text-center font-pagkaki text-[48px] leading-none tracking-[4px] text-[#084973] text-shadow-[0px_2px_2px_#b78b6b] sm:text-[64px] xl:text-[80px] xl:leading-[58px] xl:tracking-[7px] ${TENGAH_H} ${TENGAH_V} xl:left-[calc(50%+1px)] xl:top-[160px] xl:h-[64px] xl:w-[1060px]`}
+              className={`ta-gulir text-center font-pagkaki text-[48px] leading-none tracking-[4px] text-[#084973] text-shadow-[0px_2px_2px_#b78b6b] sm:text-[64px] xl:text-[80px] xl:leading-[58px] xl:tracking-[7px] ${TENGAH_H} ${TENGAH_V} xl:left-[calc(50%+1px)] xl:top-[160px] xl:h-[64px] xl:w-[1060px]`}
             >
               VISI &amp; MISI
             </h2>
@@ -275,7 +284,7 @@ export default function Halaman() {
               Menjadi ruang kolaborasi yang berkelanjutan
             </p>
 
-            <div className="mt-10 rounded-[23px] bg-black/25 p-6 xl:absolute xl:top-[300px] xl:left-[111px] xl:mt-0 xl:h-[137px] xl:w-[1114px] xl:bg-transparent xl:p-0">
+            <div className="ta-gulir mt-10 rounded-[23px] bg-black/25 p-6 xl:absolute xl:top-[300px] xl:left-[111px] xl:mt-0 xl:h-[137px] xl:w-[1114px] xl:bg-transparent xl:p-0">
               <h3
                 className={`font-pagkaki text-[26px] leading-[34px] tracking-[3px] text-[#ffc20a] sm:text-[33px] xl:absolute xl:top-[33px] xl:left-[37px] xl:h-[41px] xl:w-[211px] xl:whitespace-nowrap ${TENGAH_V}`}
               >
@@ -298,7 +307,7 @@ export default function Halaman() {
               {MISI.map((m, i) => (
                 <li
                   key={m.isi}
-                  className={`rounded-[20px] bg-black/25 p-5 drop-shadow-[0px_12px_12px_rgba(0,28,38,0.35)] xl:absolute xl:bg-transparent xl:p-0 ${m.posisi}`}
+                  className={`ta-gulir ta-kartu rounded-[20px] bg-black/25 p-5 drop-shadow-[0px_12px_12px_rgba(0,28,38,0.35)] xl:absolute xl:bg-transparent xl:p-0 ${m.posisi}`}
                 >
                   <h4
                     className={`font-pagkaki text-[22px] leading-[25px] tracking-[0.35px] text-[#f3620f] xl:absolute xl:top-[27px] xl:left-[25px] xl:h-[34px] xl:w-[302px] ${TENGAH_V}`}
@@ -316,7 +325,7 @@ export default function Halaman() {
           {/* TT-03 • Tujuan, Sasaran Pengunjung dan Output Kegiatan */}
           <section className="mx-auto max-w-5xl px-4 py-16 xl:absolute xl:top-[2276px] xl:left-0 xl:h-[740px] xl:w-full xl:max-w-none xl:p-0">
             <h2
-              className={`text-center font-pagkaki text-[34px] leading-[1.05] tracking-[2px] text-[#f3620f] text-shadow-[0px_4px_4px_rgba(0,0,0,0.4)] sm:text-[48px] xl:text-[60px] xl:leading-[53px] xl:tracking-[3px] ${TENGAH_H} ${TENGAH_V} xl:top-[150px] xl:h-[74px] xl:w-[1180px]`}
+              className={`ta-gulir text-center font-pagkaki text-[34px] leading-[1.05] tracking-[2px] text-[#f3620f] text-shadow-[0px_4px_4px_rgba(0,0,0,0.4)] sm:text-[48px] xl:text-[60px] xl:leading-[53px] xl:tracking-[3px] ${TENGAH_H} ${TENGAH_V} xl:top-[150px] xl:h-[74px] xl:w-[1180px]`}
             >
               TUJUAN, SASARAN &amp; OUTPUT
             </h2>
@@ -331,7 +340,7 @@ export default function Halaman() {
               {TUJUAN.map((t) => (
                 <li
                   key={t.judul}
-                  className={`rounded-[22px] bg-[#fdecd0]/10 p-5 drop-shadow-[0px_2px_1px_rgba(64,31,18,0.4)] xl:absolute xl:h-[180px] xl:bg-transparent xl:p-0 ${t.posisi} ${t.warna}`}
+                  className={`ta-gulir ta-kartu rounded-[22px] bg-[#fdecd0]/10 p-5 drop-shadow-[0px_2px_1px_rgba(64,31,18,0.4)] xl:absolute xl:h-[180px] xl:bg-transparent xl:p-0 ${t.posisi} ${t.warna}`}
                 >
                   <h3
                     className={`font-pagkaki text-[24px] leading-[32px] tracking-[0.35px] sm:text-[29px] xl:absolute xl:top-[30px] xl:left-[21px] xl:h-[47px] xl:w-[305px] ${TENGAH_V}`}
@@ -349,7 +358,7 @@ export default function Halaman() {
               {DAFTAR.map((d) => (
                 <div
                   key={d.judul}
-                  className={`rounded-[21px] bg-[#fdecd0]/10 p-5 xl:absolute xl:top-[470px] xl:h-[240px] xl:w-[547px] xl:overflow-clip xl:bg-transparent xl:p-0 ${d.kotak}`}
+                  className={`ta-gulir rounded-[21px] bg-[#fdecd0]/10 p-5 xl:absolute xl:top-[470px] xl:h-[240px] xl:w-[547px] xl:overflow-clip xl:bg-transparent xl:p-0 ${d.kotak}`}
                 >
                   <h3
                     className={`font-pagkaki text-[24px] leading-[31px] tracking-[0.35px] text-[#084973] sm:text-[28px] xl:absolute xl:top-[20px] xl:left-[26px] ${TENGAH_V} ${d.judulKelas}`}
@@ -376,7 +385,7 @@ export default function Halaman() {
               PERJALANANNYA BELUM BERAKHIR
             </p>
             <h2
-              className={`mt-3 font-pagkaki text-[34px] leading-[1.05] tracking-[2px] text-[#084973] text-shadow-[0px_4px_4px_rgba(0,0,0,0.3)] sm:text-[44px] xl:mt-0 xl:text-[55px] xl:leading-[44px] xl:tracking-[3px] ${TENGAH_H} ${TENGAH_V} xl:top-[56px] xl:h-[57px] xl:w-[1112px]`}
+              className={`ta-gulir mt-3 font-pagkaki text-[34px] leading-[1.05] tracking-[2px] text-[#084973] text-shadow-[0px_4px_4px_rgba(0,0,0,0.3)] sm:text-[44px] xl:mt-0 xl:text-[55px] xl:leading-[44px] xl:tracking-[3px] ${TENGAH_H} ${TENGAH_V} xl:top-[56px] xl:h-[57px] xl:w-[1112px]`}
             >
               JELAJAHI NEOFEST LEBIH JAUH
             </h2>
@@ -392,7 +401,7 @@ export default function Halaman() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className={`relative block h-[78px] w-[188px] transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 xl:absolute ${t.posisi}`}
+                  className={`ta-tombol ${t.href === "/presensi" ? "ta-colek" : ""} relative block h-[78px] w-[188px] transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 xl:absolute ${t.posisi}`}
                 >
                   <Image src={t.gambar} alt="" fill sizes="188px" />
                   <span
