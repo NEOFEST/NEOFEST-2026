@@ -1,0 +1,88 @@
+/*
+ * ANIMASI TAMBAHAN dashboard admin (branch FE-Admin-Animasi, belum disetujui
+ * tim desain). Hanya transform/opacity. Animasi masuk tidak diulang saat data
+ * diperbarui otomatis (elemen yang sama dipakai ulang oleh React). Semua mati
+ * bila pengguna memilih "kurangi animasi" dan saat dicetak.
+ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Kartu muncul berurutan saat halaman/tab dibuka */
+  .adm-kartu {
+    animation: adm-masuk 500ms ease-out backwards;
+  }
+  .adm-kartu:nth-child(2) { animation-delay: 60ms; }
+  .adm-kartu:nth-child(3) { animation-delay: 120ms; }
+  .adm-kartu:nth-child(4) { animation-delay: 180ms; }
+  .adm-kartu:nth-child(5) { animation-delay: 240ms; }
+  .adm-kartu:nth-child(n + 6) { animation-delay: 300ms; }
+
+  /* Bilah progres & batang gerbang tumbuh dari kiri */
+  .adm-tumbuh-x {
+    transform-origin: left center;
+    animation: adm-tumbuh-x 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms backwards;
+  }
+
+  /* Kolom grafik per jam tumbuh dari bawah, bergantian */
+  .adm-tumbuh-y {
+    transform-origin: bottom center;
+    animation: adm-tumbuh-y 600ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 35ms + 200ms);
+  }
+
+  /* Lencana "Target tercapai" melompat kecil sekali */
+  .adm-pop {
+    display: inline-block;
+    animation: adm-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 900ms backwards;
+  }
+
+  /* Header: daun bergoyang tertiup angin, kupu-kupu mengepak, logo memantul saat disorot */
+  .adm-daun-kiri {
+    transform-origin: bottom left;
+    animation: adm-daun 5s ease-in-out infinite alternate;
+  }
+  .adm-daun-kanan {
+    transform-origin: bottom right;
+    animation: adm-daun 6s ease-in-out infinite alternate-reverse;
+  }
+  .adm-kupu {
+    animation:
+      adm-kepak 3.4s ease-in-out infinite,
+      adm-melayang 2.8s ease-in-out infinite alternate;
+  }
+  .adm-logo {
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .adm-logo:hover {
+    transform: translateY(-4px) rotate(-6deg) scale(1.06);
+  }
+}
+
+@keyframes adm-masuk {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes adm-tumbuh-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes adm-tumbuh-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes adm-pop {
+  0% { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes adm-daun {
+  from { rotate: -4deg; }
+  to { rotate: 3deg; }
+}
+@keyframes adm-kepak {
+  0%, 34%, 100% { scale: 1 1; }
+  8%, 24% { scale: 0.5 1; }
+  16% { scale: 1 1; }
+}
+@keyframes adm-melayang {
+  from { translate: 0 0; }
+  to { translate: 0 -5px; }
+}

@@ -19,7 +19,7 @@ export default function BarGerbang({
           <span className="truncate">{gerbang.nama}</span>
           <span className="flex items-center gap-2">
             <span
-              className="block h-5 rounded-r-[6px] bg-linear-to-r from-[#ffc20a] to-[#f3620f]"
+              className="adm-tumbuh-x block h-5 rounded-r-[6px] bg-linear-to-r from-[#ffc20a] to-[#f3620f]"
               style={{ width: `${(jumlah / maks) * 80}%`, minWidth: jumlah > 0 ? 3 : 0 }}
             />
             <span className="font-bold tabular-nums text-[#084973]">{formatAngka(jumlah)}</span>
