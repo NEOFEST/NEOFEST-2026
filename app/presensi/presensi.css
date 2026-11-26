@@ -826,6 +826,8 @@ input.ps-kontrol {
 /* Hiasan & interaksi yang tetap ada walau animasi dimatikan */
 .ps-kilau span {
   position: absolute;
+  /* Font halaman presensi (sama dengan branch FE-Presensi-Aulia), bukan font sistem. */
+  font-family: "Averia Libre", serif;
   color: #fff;
   font-size: calc(16 * var(--u));
   line-height: 1;
@@ -859,7 +861,7 @@ input.ps-kontrol {
   left: 50%;
   width: auto;
   translate: -50% -50%;
-  font-family: Arial, sans-serif;
+  font-family: "Averia Libre", serif;
   font-size: calc(13 * var(--u));
   line-height: 1;
   letter-spacing: 0;
