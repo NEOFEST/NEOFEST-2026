@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { PRODI_ITERA, UNIT_NON_PRODI } from "@/content/prodi";
 import { adalahCivitas, normalisasiEmail, tentukanKategori } from "@/lib/presensi/kategori";
+import { sumberPratinjau } from "@/lib/presensi/pratinjau";
 import { sumberPresensi, type Akun, type Kehadiran, type Profil, type SumberPresensi } from "@/lib/presensi/sumber";
 import LatarHutan from "./LatarHutan";
 import Tiket from "./Tiket";
@@ -45,7 +46,10 @@ export default function Presensi() {
     return (
       <FormDataSekali
         akun={tahap.akun}
-        onSelesai={(profil) => sumberPresensi && keTiket(sumberPresensi, tahap.akun, profil)}
+        onSelesai={(profil) => {
+          const sumber = sumberAktif();
+          if (sumber) keTiket(sumber, tahap.akun, profil);
+        }}
       />
     );
   return (
@@ -55,6 +59,40 @@ export default function Presensi() {
       kehadiran={tahap.kehadiran}
     />
   );
+}
+
+/** Sumber data asli; saat `npm run dev` bisa diganti pratinjau (?pratinjau=...). */
+function sumberAktif(): SumberPresensi | null {
+  return sumberPresensi ?? sumberPratinjau();
+}
+
+/**
+ * Ulang animasi CSS pada elemen (hapus kelas, paksa reflow, pasang lagi).
+ * `hapusSetelahnya`: lepas kelas saat selesai supaya animasi bawaan (mis. kepak
+ * kupu-kupu) berjalan lagi.
+ */
+function ulangAnimasi(el: Element | null, kelas: string, hapusSetelahnya = false) {
+  if (!el) return;
+  el.classList.remove(kelas);
+  void (el as HTMLElement).offsetWidth;
+  el.classList.add(kelas);
+  if (hapusSetelahnya) el.addEventListener("animationend", () => el.classList.remove(kelas), { once: true });
+}
+
+/** Percikan bintang lucu dari tengah tombol saat ditekan. Elemen dihapus setelah selesai. */
+function percikBintang(tombol: HTMLElement) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const warna = ["#ffc20a", "#f3620f", "#ffffff", "#084973"];
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement("span");
+    s.className = "ps-percik";
+    s.textContent = i % 3 === 0 ? "✦" : "●";
+    s.style.setProperty("--sudut", `${i * 36 + (i % 2) * 12}deg`);
+    s.style.setProperty("--jarak", `${52 + (i % 3) * 20}`);
+    s.style.color = warna[i % warna.length];
+    s.addEventListener("animationend", () => s.remove());
+    tombol.appendChild(s);
+  }
 }
 
 /** Token QR gerbang dari URL (`/presensi?k=...`), atau null bila dibuka tanpa QR. */
@@ -69,16 +107,18 @@ function Login({ onMasuk }: { onMasuk: (sumber: SumberPresensi, akun: Akun) => v
   const [pesan, setPesan] = useState("");
   const [memuat, setMemuat] = useState(false);
 
-  async function klikLogin() {
+  async function klikLogin(e: React.MouseEvent<HTMLButtonElement>) {
+    percikBintang(e.currentTarget);
+    const sumber = sumberAktif();
     // Backend belum ada: tampilkan pesan, jangan pura-pura berhasil.
-    if (!sumberPresensi) {
+    if (!sumber) {
       setPesan("Login Google belum aktif. Fitur presensi sedang disiapkan panitia.");
       return;
     }
     setMemuat(true);
     try {
-      const akun = await sumberPresensi.masukGoogle();
-      if (akun) onMasuk(sumberPresensi, { ...akun, email: normalisasiEmail(akun.email) });
+      const akun = await sumber.masukGoogle();
+      if (akun) onMasuk(sumber, { ...akun, email: normalisasiEmail(akun.email) });
     } catch {
       setPesan("Login Google gagal. Coba lagi.");
     } finally {
@@ -95,6 +135,15 @@ function Login({ onMasuk }: { onMasuk: (sumber: SumberPresensi, akun: Akun) => v
         <Image className="ps-langit-hp ps-hp" src="/presensi/langit-hp.svg" alt="" width={401} height={444} priority />
         <Image className="ps-gerbang-hp ps-hp" src="/presensi/gerbang-hp.svg" alt="" width={401} height={370} priority />
         <Image className="ps-awan-kanan ps-desktop" src="/presensi/awan-kanan.svg" alt="" width={361} height={241} />
+
+        {/* Bintang kecil berkelip di langit (hiasan). */}
+        <div className="ps-kilau" aria-hidden="true">
+          <span>✦</span>
+          <span>✦</span>
+          <span>✦</span>
+          <span>✦</span>
+          <span>✦</span>
+        </div>
 
         <div className="ps-judul">
           <h1>
@@ -113,7 +162,7 @@ function Login({ onMasuk }: { onMasuk: (sumber: SumberPresensi, akun: Akun) => v
         <Image className="ps-awan-kiri ps-desktop" src="/presensi/awan-kiri.svg" alt="" width={354} height={240} />
 
         {pesan && (
-          <p className="ps-pesan" role="status">
+          <p key={pesan} className="ps-pesan" role="status">
             {pesan}
           </p>
         )}
@@ -136,11 +185,14 @@ function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil
   const [nilai, setNilai] = useState("");
   const [galat, setGalat] = useState("");
   const [menyimpan, setMenyimpan] = useState(false);
+  const kartu = useRef<HTMLFormElement>(null);
 
   async function simpan(e: React.FormEvent) {
     e.preventDefault();
     const isi = nilai.trim();
     if (!isi) {
+      // Kartu menggeleng lucu: "isi dulu ya".
+      ulangAnimasi(kartu.current, "ps-geleng");
       setGalat(
         dosen ? "Pilih program studi atau unit kerjamu dulu." : mahasiswa ? "Pilih program studimu dulu." : "Isi asal domisili atau instansimu dulu.",
       );
@@ -150,7 +202,7 @@ function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil
     const profil: Profil = mahasiswa
       ? { email: akun.email, kategori, prodi: isi }
       : { email: akun.email, kategori, asal: isi };
-    await sumberPresensi?.simpanProfil(profil);
+    await sumberAktif()?.simpanProfil(profil);
     onSelesai(profil);
   }
 
@@ -159,6 +211,7 @@ function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil
       <LatarHutan redup />
       <main className="ps-form-isi">
         <form
+          ref={kartu}
           className={`ps-kartu ${mahasiswa ? "ps-kartu--mahasiswa" : "ps-kartu--umum"}`}
           onSubmit={simpan}
           noValidate
@@ -232,7 +285,18 @@ function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil
           </div>
 
           <button type="submit" className="ps-tombol" disabled={menyimpan}>
-            Simpan dan Masuk
+            {menyimpan ? (
+              <>
+                Menyimpan
+                <span className="ps-titik" aria-hidden="true">
+                  <span>.</span>
+                  <span>.</span>
+                  <span>.</span>
+                </span>
+              </>
+            ) : (
+              "Simpan dan Masuk"
+            )}
           </button>
         </form>
       </main>
@@ -240,12 +304,14 @@ function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil
   );
 }
 
+/** Kupu-kupu mengepak; diketuk/diklik = terbang berputar sebentar lalu kembali. */
 function Kupu({ warna }: { warna: "oranye" | "biru" }) {
   const src = `/presensi/kupu-${warna}.svg`;
+  const terbang = (e: React.MouseEvent<HTMLImageElement>) => ulangAnimasi(e.currentTarget, "ps-kupu--terbang", true);
   return (
     <>
-      <Image className="ps-kupu ps-kupu--kiri" src={src} alt="" width={60} height={69} />
-      <Image className="ps-kupu ps-kupu--kanan" src={src} alt="" width={60} height={69} />
+      <Image className="ps-kupu ps-kupu--kiri" src={src} alt="" width={60} height={69} onClick={terbang} />
+      <Image className="ps-kupu ps-kupu--kanan" src={src} alt="" width={60} height={69} onClick={terbang} />
     </>
   );
 }
