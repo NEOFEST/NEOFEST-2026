@@ -1,0 +1,28 @@
+import { labelJam } from "./festival";
+import type { Gerbang, Presensi } from "./tipe";
+
+/**
+ * Satu sel CSV. Nilai yang diawali = + - @ (atau tab/CR) diberi tanda kutip
+ * tunggal supaya tidak dijalankan sebagai rumus saat dibuka di Excel/Sheets:
+ * nama berasal dari akun Google pengunjung, jadi tidak bisa dipercaya.
+ */
+export function selCsv(nilai: string): string {
+  const aman = /^[=+\-@\t\r]/.test(nilai) ? `'${nilai}` : nilai;
+  return /[",\n\r]/.test(aman) ? `"${aman.replaceAll('"', '""')}"` : aman;
+}
+
+export function presensiKeCsv(presensi: Presensi[], gerbang: Gerbang[]): string {
+  const namaGerbang = new Map(gerbang.map((g) => [g.id, g.nama]));
+  const baris = [
+    ["Tanggal", "Jam (WIB)", "Nama", "Email", "Gerbang"],
+    ...presensi.map((p) => [
+      p.tanggal,
+      labelJam(p.waktu),
+      p.nama,
+      p.email,
+      namaGerbang.get(p.gerbangId) ?? p.gerbangId,
+    ]),
+  ];
+  // BOM supaya Excel membaca UTF-8; CRLF sesuai RFC 4180.
+  return "﻿" + baris.map((b) => b.map(selCsv).join(",")).join("\r\n") + "\r\n";
+}
