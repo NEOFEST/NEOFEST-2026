@@ -16,7 +16,7 @@ export type Akun = {
 export type Profil = {
   email: string;
   kategori: Kategori;
-  /** Diisi mahasiswa ITERA. */
+  /** Diisi civitas ITERA (mahasiswa dan dosen/tendik). */
   prodi?: string;
   /** Diisi pengunjung umum. */
   asal?: string;
@@ -37,8 +37,14 @@ export interface SumberPresensi {
   /** Profil yang sudah pernah diisi, atau null untuk pengguna baru. */
   ambilProfil(email: string): Promise<Profil | null>;
   simpanProfil(profil: Profil): Promise<void>;
-  /** Catat kehadiran hari ini; bila sudah tercatat, kembalikan yang lama. */
-  catatKehadiran(akun: Akun): Promise<Kehadiran>;
+  /**
+   * Catat kehadiran hari ini; bila sudah tercatat, kembalikan yang lama (PS-04).
+   * `kodeGerbang` = token dari QR gerbang (`/presensi?k=...`, lib/admin/qr.ts di
+   * branch dashboard). Backend wajib memeriksanya (gerbang mana, masih berlaku),
+   * supaya presensi hanya bisa dilakukan di lokasi. null bila halaman dibuka
+   * tanpa memindai QR.
+   */
+  catatKehadiran(akun: Akun, kodeGerbang: string | null): Promise<Kehadiran>;
 }
 
 /**

@@ -1,15 +1,18 @@
 // Menentukan kategori pengunjung dari email akun Google.
 //
-// Aturan dari tim (PJ presensi):
-// - Mahasiswa ITERA: akun kampus, contoh `rey.126135400@student.itera.ac.id`
-//   (nama depan, titik, NIM 9 digit). Mereka mengisi Program Studi.
-// - Umum: akun Gmail biasa (dan akun lain di luar domain mahasiswa ITERA).
-//   Mereka mengisi Asal Domisili/Instansi.
-//
-// BELUM DIPUTUSKAN: dosen/tendik (@itera.ac.id). Tabel tugas menyebutnya
-// kategori sendiri; selama belum ada keputusan, mereka diperlakukan sebagai umum.
+// Aturan PRD PS-02:
+// - Mahasiswa ITERA: @student.itera.ac.id, contoh `rey.126135400@student.itera.ac.id`
+//   (nama depan, titik, NIM 9 digit). Mengisi Program Studi.
+// - Dosen/Tendik ITERA: @itera.ac.id. Termasuk civitas ITERA, jadi memakai form
+//   dan tiket civitas (oranye) seperti mahasiswa.
+// - Umum: akun Gmail dan akun lain di luar domain ITERA. Mengisi Asal Domisili/Instansi.
 
-export type Kategori = "mahasiswa" | "umum";
+export type Kategori = "mahasiswa" | "dosen" | "umum";
+
+/** Mahasiswa dan dosen/tendik = civitas akademika ITERA. */
+export function adalahCivitas(kategori: Kategori): boolean {
+  return kategori !== "umum";
+}
 
 export type HasilKategori = {
   kategori: Kategori;
@@ -18,6 +21,7 @@ export type HasilKategori = {
 };
 
 const DOMAIN_MAHASISWA = "student.itera.ac.id";
+const DOMAIN_DOSEN = "itera.ac.id";
 const POLA_MAHASISWA = /^[a-z][a-z0-9_-]*\.(\d{9})$/;
 
 export function normalisasiEmail(email: string): string {
@@ -35,6 +39,7 @@ export function tentukanKategori(email: string): HasilKategori {
 
   const lokal = bersih.slice(0, at);
   const domain = bersih.slice(at + 1);
+  if (domain === DOMAIN_DOSEN) return { kategori: "dosen" };
   if (domain !== DOMAIN_MAHASISWA) return { kategori: "umum" };
 
   // Semua akun @student.itera.ac.id dianggap mahasiswa; NIM diambil bila

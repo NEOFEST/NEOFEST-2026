@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useId, useState } from "react";
-import { PRODI_ITERA } from "@/content/prodi";
-import { normalisasiEmail, tentukanKategori } from "@/lib/presensi/kategori";
+import { PRODI_ITERA, UNIT_NON_PRODI } from "@/content/prodi";
+import { adalahCivitas, normalisasiEmail, tentukanKategori } from "@/lib/presensi/kategori";
 import { sumberPresensi, type Akun, type Kehadiran, type Profil, type SumberPresensi } from "@/lib/presensi/sumber";
 import LatarHutan from "./LatarHutan";
 import Tiket from "./Tiket";
@@ -30,7 +30,7 @@ export default function Presensi() {
   }, []);
 
   async function keTiket(sumber: SumberPresensi, akun: Akun, profil: Profil) {
-    const kehadiran = await sumber.catatKehadiran(akun);
+    const kehadiran = await sumber.catatKehadiran(akun, kodeGerbangDariUrl());
     setTahap({ nama: "tiket", akun, profil, kehadiran });
   }
 
@@ -55,6 +55,12 @@ export default function Presensi() {
       kehadiran={tahap.kehadiran}
     />
   );
+}
+
+/** Token QR gerbang dari URL (`/presensi?k=...`), atau null bila dibuka tanpa QR. */
+function kodeGerbangDariUrl(): string | null {
+  const k = new URLSearchParams(window.location.search).get("k")?.trim();
+  return k ? k.slice(0, 200) : null;
 }
 
 /* ---------------------------------- Login --------------------------------- */
@@ -121,7 +127,10 @@ function Login({ onMasuk }: { onMasuk: (sumber: SumberPresensi, akun: Akun) => v
 
 function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil) => void }) {
   const { kategori } = tentukanKategori(akun.email);
-  const mahasiswa = kategori === "mahasiswa";
+  // Mahasiswa dan dosen/tendik (civitas ITERA) memakai form oranye "Program Studi";
+  // umum memakai form biru "Asal Domisili/Instansi".
+  const mahasiswa = adalahCivitas(kategori);
+  const dosen = kategori === "dosen";
   const idKontrol = useId();
   const idGalat = useId();
   const [nilai, setNilai] = useState("");
@@ -132,7 +141,9 @@ function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil
     e.preventDefault();
     const isi = nilai.trim();
     if (!isi) {
-      setGalat(mahasiswa ? "Pilih program studimu dulu." : "Isi asal domisili atau instansimu dulu.");
+      setGalat(
+        dosen ? "Pilih program studi atau unit kerjamu dulu." : mahasiswa ? "Pilih program studimu dulu." : "Isi asal domisili atau instansimu dulu.",
+      );
       return;
     }
     setMenyimpan(true);
@@ -156,8 +167,10 @@ function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil
           <h1>Where are you from?</h1>
 
           <div className="ps-field">
-            <label htmlFor={idKontrol}>
-              {mahasiswa ? (
+            <label htmlFor={idKontrol} className={dosen ? "ps-label-panjang" : undefined}>
+              {dosen ? (
+                "Pilih Program Studi / Unit Kerja:"
+              ) : mahasiswa ? (
                 "Pilih Program Studi:"
               ) : (
                 <>
@@ -182,13 +195,14 @@ function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil
                   }}
                 >
                   <option value="" disabled hidden>
-                    Pilih prodi
+                    {dosen ? "Pilih prodi / unit" : "Pilih prodi"}
                   </option>
                   {PRODI_ITERA.map((p) => (
                     <option key={p} value={p}>
                       {p}
                     </option>
                   ))}
+                  {dosen && <option value={UNIT_NON_PRODI}>{UNIT_NON_PRODI}</option>}
                 </select>
                 <Image className="ps-panah" src="/presensi/panah-dropdown.svg" alt="" width={15} height={13} />
               </div>

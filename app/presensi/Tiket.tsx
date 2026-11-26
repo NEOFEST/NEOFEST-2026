@@ -11,6 +11,8 @@ import LatarHutan from "./LatarHutan";
 
 const WARNA = {
   mahasiswa: { nama: "oranye", qr: "#F3620F", tag: "Civitas ITERA", kategori: "Civitas Akademika ITERA" },
+  // Dosen/tendik juga civitas ITERA: desain oranye yang sama, label kategori sendiri.
+  dosen: { nama: "oranye", qr: "#F3620F", tag: "Civitas ITERA", kategori: "Dosen/Tendik ITERA" },
   umum: { nama: "biru", qr: "#084973", tag: "Umum", kategori: "Umum" },
 } as const;
 
