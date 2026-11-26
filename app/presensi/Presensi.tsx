@@ -1,0 +1,237 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useId, useState } from "react";
+import { PRODI_ITERA } from "@/content/prodi";
+import { normalisasiEmail, tentukanKategori } from "@/lib/presensi/kategori";
+import { sumberPresensi, type Akun, type Kehadiran, type Profil, type SumberPresensi } from "@/lib/presensi/sumber";
+import LatarHutan from "./LatarHutan";
+import Tiket from "./Tiket";
+
+// Alur: Login → (pengguna baru) Form data satu kali → Tiket/pass digital.
+// Pengguna yang profilnya sudah ada langsung ke tiket.
+type Tahap =
+  | { nama: "login" }
+  | { nama: "form"; akun: Akun }
+  | { nama: "tiket"; akun: Akun; profil: Profil; kehadiran: Kehadiran };
+
+
+export default function Presensi() {
+  const [tahap, setTahap] = useState<Tahap>({ nama: "login" });
+
+  // Halaman menutup layar penuh: kunci scroll halaman di belakangnya.
+  useEffect(() => {
+    const html = document.documentElement;
+    const semula = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = semula;
+    };
+  }, []);
+
+  async function keTiket(sumber: SumberPresensi, akun: Akun, profil: Profil) {
+    const kehadiran = await sumber.catatKehadiran(akun);
+    setTahap({ nama: "tiket", akun, profil, kehadiran });
+  }
+
+  async function masuk(sumber: SumberPresensi, akun: Akun) {
+    const profil = await sumber.ambilProfil(akun.email);
+    if (profil) await keTiket(sumber, akun, profil);
+    else setTahap({ nama: "form", akun });
+  }
+
+  if (tahap.nama === "login") return <Login onMasuk={masuk} />;
+  if (tahap.nama === "form")
+    return (
+      <FormDataSekali
+        akun={tahap.akun}
+        onSelesai={(profil) => sumberPresensi && keTiket(sumberPresensi, tahap.akun, profil)}
+      />
+    );
+  return (
+    <Tiket
+      akun={tahap.akun}
+      profil={tahap.profil}
+      kehadiran={tahap.kehadiran}
+    />
+  );
+}
+
+/* ---------------------------------- Login --------------------------------- */
+
+function Login({ onMasuk }: { onMasuk: (sumber: SumberPresensi, akun: Akun) => void }) {
+  const [pesan, setPesan] = useState("");
+  const [memuat, setMemuat] = useState(false);
+
+  async function klikLogin() {
+    // Backend belum ada: tampilkan pesan, jangan pura-pura berhasil.
+    if (!sumberPresensi) {
+      setPesan("Login Google belum aktif. Fitur presensi sedang disiapkan panitia.");
+      return;
+    }
+    setMemuat(true);
+    try {
+      const akun = await sumberPresensi.masukGoogle();
+      if (akun) onMasuk(sumberPresensi, { ...akun, email: normalisasiEmail(akun.email) });
+    } catch {
+      setPesan("Login Google gagal. Coba lagi.");
+    } finally {
+      setMemuat(false);
+    }
+  }
+
+  return (
+    <div className="ps-layar ps-layar--login">
+      <main className="ps-login">
+        <Image className="ps-langit ps-desktop" src="/presensi/langit-desktop.svg" alt="" width={1280} height={385} priority />
+        <Image className="ps-gerbang ps-desktop" src="/presensi/gerbang-desktop.svg" alt="" width={826} height={551} priority />
+        <Image className="ps-pagar ps-desktop" src="/presensi/pagar-desktop.svg" alt="" width={1279} height={450} priority />
+        <Image className="ps-langit-hp ps-hp" src="/presensi/langit-hp.svg" alt="" width={401} height={444} priority />
+        <Image className="ps-gerbang-hp ps-hp" src="/presensi/gerbang-hp.svg" alt="" width={401} height={370} priority />
+        <Image className="ps-awan-kanan ps-desktop" src="/presensi/awan-kanan.svg" alt="" width={361} height={241} />
+
+        <div className="ps-judul">
+          <h1>
+            <span>
+              Tinggal <span className="ps-oranye">Satu Langkah</span> lagi!
+            </span>
+          </h1>
+          <p>Cetak tiket kamu dan mulai petualanganmu di Neofest sekarang juga!</p>
+        </div>
+
+        <button type="button" className="ps-tombol-google" onClick={klikLogin} disabled={memuat}>
+          <Image className="ps-logo-google" src="/presensi/google.svg" alt="" width={31} height={32} />
+          <span>Login Dengan Google</span>
+        </button>
+
+        <Image className="ps-awan-kiri ps-desktop" src="/presensi/awan-kiri.svg" alt="" width={354} height={240} />
+
+        {pesan && (
+          <p className="ps-pesan" role="status">
+            {pesan}
+          </p>
+        )}
+      </main>
+
+    </div>
+  );
+}
+
+/* --------------------------- Form data satu kali --------------------------- */
+
+function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil) => void }) {
+  const { kategori } = tentukanKategori(akun.email);
+  const mahasiswa = kategori === "mahasiswa";
+  const idKontrol = useId();
+  const idGalat = useId();
+  const [nilai, setNilai] = useState("");
+  const [galat, setGalat] = useState("");
+  const [menyimpan, setMenyimpan] = useState(false);
+
+  async function simpan(e: React.FormEvent) {
+    e.preventDefault();
+    const isi = nilai.trim();
+    if (!isi) {
+      setGalat(mahasiswa ? "Pilih program studimu dulu." : "Isi asal domisili atau instansimu dulu.");
+      return;
+    }
+    setMenyimpan(true);
+    const profil: Profil = mahasiswa
+      ? { email: akun.email, kategori, prodi: isi }
+      : { email: akun.email, kategori, asal: isi };
+    await sumberPresensi?.simpanProfil(profil);
+    onSelesai(profil);
+  }
+
+  return (
+    <div className="ps-layar ps-layar--form">
+      <LatarHutan redup />
+      <main className="ps-form-isi">
+        <form
+          className={`ps-kartu ${mahasiswa ? "ps-kartu--mahasiswa" : "ps-kartu--umum"}`}
+          onSubmit={simpan}
+          noValidate
+        >
+          <Kupu warna={mahasiswa ? "oranye" : "biru"} />
+          <h1>Where are you from?</h1>
+
+          <div className="ps-field">
+            <label htmlFor={idKontrol}>
+              {mahasiswa ? (
+                "Pilih Program Studi:"
+              ) : (
+                <>
+                  Masukkan Asal Domisili/
+                  <wbr />
+                  Instansi:
+                </>
+              )}
+            </label>
+            {mahasiswa ? (
+              <div className="ps-pilihan">
+                <select
+                  id={idKontrol}
+                  className="ps-kontrol"
+                  required
+                  value={nilai}
+                  aria-invalid={!!galat}
+                  aria-describedby={galat ? idGalat : undefined}
+                  onChange={(e) => {
+                    setNilai(e.target.value);
+                    setGalat("");
+                  }}
+                >
+                  <option value="" disabled hidden>
+                    Pilih prodi
+                  </option>
+                  {PRODI_ITERA.map((p) => (
+                    <option key={p} value={p}>
+                      {p}
+                    </option>
+                  ))}
+                </select>
+                <Image className="ps-panah" src="/presensi/panah-dropdown.svg" alt="" width={15} height={13} />
+              </div>
+            ) : (
+              <input
+                id={idKontrol}
+                className="ps-kontrol"
+                type="text"
+                required
+                maxLength={120}
+                autoComplete="address-level2"
+                placeholder="Contoh: Bandar Lampung"
+                value={nilai}
+                aria-invalid={!!galat}
+                aria-describedby={galat ? idGalat : undefined}
+                onChange={(e) => {
+                  setNilai(e.target.value);
+                  setGalat("");
+                }}
+              />
+            )}
+            {galat && (
+              <p id={idGalat} className="ps-galat" role="alert">
+                {galat}
+              </p>
+            )}
+          </div>
+
+          <button type="submit" className="ps-tombol" disabled={menyimpan}>
+            Simpan dan Masuk
+          </button>
+        </form>
+      </main>
+    </div>
+  );
+}
+
+function Kupu({ warna }: { warna: "oranye" | "biru" }) {
+  const src = `/presensi/kupu-${warna}.svg`;
+  return (
+    <>
+      <Image className="ps-kupu ps-kupu--kiri" src={src} alt="" width={60} height={69} />
+      <Image className="ps-kupu ps-kupu--kanan" src={src} alt="" width={60} height={69} />
+    </>
+  );
+}
