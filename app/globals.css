@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+/* Font self-hosted untuk komponen Navbar/Footer (nama family sesuai pemakaian). */
+@font-face { font-family: "Pagkaki"; src: url("/fonts/pagkaki-regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Averia Libre"; src: url("/fonts/averia-libre-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Averia Libre"; src: url("/fonts/averia-libre-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Cinzel Decorative"; src: url("/fonts/cinzel-decorative-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-400.woff2") format("woff2"); font-display: swap; }
+
+.footer-design { position: relative; overflow: hidden; margin-top: -24px; padding-top: 24px; border-radius: 0; border: 0 !important; }
 /*
  ---break---
  */

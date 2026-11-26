@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -8,90 +8,18 @@ const TAUTAN = [
   { href: "/program", label: "Program" },
   { href: "/agenda", label: "Agenda" },
   { href: "/tentang", label: "Tentang" },
-  { href: "/ormawa", label: "Ormawa" },
   { href: "/registrasi", label: "Registrasi" },
 ];
 
+function AccountIcon() {
+  return <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="3.25" /><path d="M5.5 19c.55-2.85 2.75-4.5 6.5-4.5s5.95 1.65 6.5 4.5" /></svg>;
+}
+
 export default function Navbar() {
   const path = usePathname();
-
-  const butir = (kelas: string, onClick?: React.MouseEventHandler) =>
-    TAUTAN.map(({ href, label }) => {
-      const aktif = path === href;
-      return (
-        <li key={href}>
-          <Link
-            href={href}
-            onClick={onClick}
-            aria-current={aktif ? "page" : undefined}
-            className={`
-              rounded-full px-3 py-1.5 text-sm font-medium transition-colors
-              ${kelas}
-              ${aktif
-                ? "bg-neofest-kuning text-neofest-utama"
-                : "text-neofest-utama/90 hover:text-neofest-utama"
-            }`}
-          >
-            {label}
-          </Link>
-        </li>
-      );
-    });
-
-  return (
-    <header className="sticky top-0 z-50 h-16 px-6 bg-neofest-kuning text-neofest-utama flex items-center">
-      <nav aria-label="Utama" className="flex w-full items-center gap-4">
-        {/* Merek: kotak [Logo] bergaris + judul + sub-judul */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="h-8 w-8 flex items-center justify-center rounded border-2 border-dashed border-neofest-utama/30 text-xs font-mono">
-            [Logo]
-          </div>
-          <div className="flex flex-col leading-tight">
-            <span className="font-bold text-neofest-utama">NEOFEST</span>
-            <span className="text-xs text-neofest-utama/80">KM ITERA 2025</span>
-          </div>
-        </Link>
-
-        {/* Nav tengah */}
-        <ul className="flex-1 flex items-center justify-center gap-6 md:flex hidden">
-          {butir("py-2")}
-        </ul>
-
-        {/* Tautan Presensi di kanan */}
-        <Link href="/presensi" className="flex items-center gap-2 rounded-lg bg-neofest-utama px-3 py-1.5 font-semibold text-neofest-kuning transition-colors hover:bg-neofest-utama/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neofest-kuning focus-visible:ring-offset-2">
-          <span className="flex h-5 w-5 items-center justify-center rounded border-2 border-dashed border-neofest-kuning">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-              />
-            </svg>
-          </span>
-          <span>[Presensi]</span>
-        </Link>
-
-        {/* Menu HP: <details> bawaan HTML, tetap bisa dibuka tanpa JavaScript. */}
-        <details className="relative md:hidden">
-          <summary className="cursor-pointer list-none rounded border border-white/40 px-4 py-3 [&::-webkit-details-marker]:hidden">
-            ☰ Menu
-          </summary>
-          <ul className="absolute right-0 z-10 mt-2 w-48 rounded border border-neofest-utama/30 bg-neofest-kuning p-2 shadow-lg text-neofest-utama">
-            {/* Layout tidak dimuat ulang saat pindah halaman, jadi menu ditutup manual. */}
-            {butir("block px-3 py-3", (e) =>
-              e.currentTarget.closest("details")?.removeAttribute("open")
-            )}
-          </ul>
-        </details>
-      </nav>
-    </header>
-  );
+  return <header className="relative z-20 bg-[#ffbd12] text-[#084973] shadow-[0_1px_0_rgba(122,84,0,0.08)]"><nav aria-label="Utama" className="mx-auto grid h-[77px] w-full grid-cols-[1fr_auto_1fr] items-center px-7 sm:px-10">
+    <Link href="/" aria-label="NEOFEST KM ITERA 2026" className="flex items-center gap-3 justify-self-start"><Image src="/images/Logo-Neofest.png" alt="" width={48} height={48} className="h-11 w-12 object-contain" priority /><span className="flex flex-col leading-none"><span className="font-[Pagkaki,serif] text-[20px] tracking-[0.18em] text-white sm:text-[21px]">NEOFEST</span><span className="mt-1 font-[Cinzel_Decorative,serif] text-[11px] font-bold tracking-[0.02em] text-[#ef4827] sm:text-[12px]">KM ITERA 2026</span></span></Link>
+    <ul className="hidden items-center gap-9 font-[Averia_Libre,serif] text-[14px] tracking-[0.02em] lg:flex">{TAUTAN.map(({ href, label }) => <li key={href}><Link href={href} aria-current={path === href ? "page" : undefined} className="transition-colors hover:text-white aria-[current=page]:font-bold aria-[current=page]:text-white">{label}</Link></li>)}</ul>
+    <div className="flex items-center gap-4 justify-self-end"><Link href="/presensi" className="hidden h-10 items-center rounded-md border border-[#f2ae06] bg-[#f9b60d] px-6 font-[JetBrains_Mono,monospace] text-[14px] font-medium tracking-wide text-[#084973] shadow-[inset_0_1px_2px_rgba(255,255,255,0.12)] transition-colors hover:bg-[#f5aa00] sm:flex">[Presensi]</Link><button type="button" aria-label="Buka menu akun" className="flex h-11 w-11 items-center justify-center rounded-md bg-[#084973] text-white transition-colors hover:bg-[#063b5d]"><AccountIcon /></button></div>
+  </nav></header>;
 }

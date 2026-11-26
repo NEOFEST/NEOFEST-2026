@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+
 import { acara } from "@/content/acara";
 import { lapisanFixUi } from "@/content/fixui-lapis";
 import { teksFixUi } from "@/content/fixui-teks";
@@ -15,10 +18,28 @@ const HURUF_NEOFEST = new Set([
   "633:315",
 ]);
 
+const HERO_NEOFEST = new Set([
+  "633:309", "633:310", "633:311", "633:312", "633:313", "633:314", "633:315",
+]);
+
+const BATU_PILAR = [
+  { id: "pameran-ekosistem", label: "Pameran Ekosistem Kampus", x: 49, y: 2273, w: 240, h: 240 },
+  { id: "pameran-inovasi", label: "Pameran Inovasi & Bisnis", x: 344, y: 2247, w: 250, h: 240 },
+  { id: "panggung-karya", label: "Panggung Karya & Perayaan", x: 641, y: 2273, w: 270, h: 240 },
+  { id: "wahana-interaktif", label: "Wahana Interaktif", x: 966, y: 2217, w: 250, h: 240 },
+];
+
 const TOMBOL = new Set(["I633:2213;471:183", "I633:2212;451:70", "I633:2214;460:75"]);
 
 // "MEDIA" sudah tertanam sebagai outline vektor di lapisan sponsor — jangan duplikat.
-const SKIP = new Set(["633:2203"]);
+// Navigasi & kontak lama juga di-SKIP: kini diganti oleh komponen Navbar / Footer dari branch dev.
+const SKIP = new Set([
+  "633:2203",
+  // navbar & footer lama — kini diganti komponen dari dev
+  "633:353", "633:355", "633:358", "633:360", "633:362", "633:364", "633:366", "633:369",
+  "633:337", "633:339", "633:340", "633:326", "633:329",
+  "I633:330;253:174", "I633:331;253:188",
+]);
 
 const NAVBAR_TAUTAN: Record<string, string> = {
   "633:358": "/",          // Beranda
@@ -39,7 +60,7 @@ const KONTAK_FOOTER: Record<string, string> = {
 const TOMBOL_WARNA: Record<string, { bg: string; color: string }> = {
   "I633:2213;471:183": { bg: "#FFC20A", color: "#0A4A74" }, // LIHAT PROGRAM
   "I633:2212;451:70": { bg: "#FFF3D6", color: "#0A4A74" }, // REGISTRASI
-  "I633:2214;460:75": { bg: "#C9CAD0", color: "#0A4A74" }, // SELENGKAPNYA
+  "I633:2214;460:75": { bg: "#D7D8DC", color: "#0A4A74" }, // SELENGKAPNYA
 };
 
 // Warna #D8B697 terlalu pucat di atas batu.beige; paksa gelap.
@@ -68,7 +89,7 @@ const WARNA_PAPAN_KAYU = new Set(["633:296", "633:301"]);
 const DESKRIPSI_HERO = new Set(["633:317"]);
 
 // Judul bernomor heading; sisanya paragraf.
-const H2 = new Set(["633:307", "633:378", "633:2210"]);
+const H2 = new Set(["633:378", "633:2210"]);
 const H3 = new Set([
   "633:296",
   "633:301",
@@ -132,6 +153,15 @@ function styleEntri(e: (typeof teksFixUi)[number]): React.CSSProperties {
     gaya.fontFamily = FONT_FAMILI[e.ff];
   }
 
+  if (HERO_NEOFEST.has(e.id)) {
+    gaya.top = `${(135 / 3595) * 100}%`;
+  }
+
+  if (e.id === "633:307") {
+    gaya.fontWeight = 400;
+    gaya.color = "#084973";
+  }
+
   return gaya;
 }
 
@@ -139,6 +169,18 @@ export default function DesainFixUi() {
   return (
     <section aria-label="Beranda NEOFEST — ilustrasi langit senja, gunung, dan gua">
       <div className="relative mx-auto w-full max-w-[1280px] aspect-[1280/3595] overflow-hidden">
+        {/* Kartu foto hero: latar lebih solid sesuai acuan visual. */}
+        <div
+          aria-hidden
+          className="absolute rounded-[40px] bg-[#bfe4ee]"
+          style={{
+            left: `${(348 / 1280) * 100}%`,
+            top: `${(373 / 3595) * 100}%`,
+            width: `${(583 / 1280) * 100}%`,
+            height: `${(240 / 3595) * 100}%`,
+            zIndex: 2,
+          }}
+        />
         {lapisanFixUi.map((l) => (
           <Image
             key={l.id}
@@ -156,9 +198,18 @@ export default function DesainFixUi() {
               width: `${(l.w / 1280) * 100}%`,
               height: `${(l.h / 3595) * 100}%`,
               zIndex: l.z,
+              ...(l.id === "papan" && {
+                filter: "drop-shadow(0 14px 10px rgba(42, 20, 6, 0.35))",
+              }),
             }}
           />
         ))}
+        <div className="absolute inset-x-0 top-0 z-40">
+          <Navbar />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 z-40">
+          <Footer />
+        </div>
         <div className="absolute inset-0" style={{ zIndex: 20 }}>
           {teksFixUi.map((e) => {
             if (SKIP.has(e.id)) {
@@ -211,7 +262,7 @@ export default function DesainFixUi() {
                   key={e.id}
                   href={hrefTombol(e.id)}
                   aria-label={e.teks}
-                  className="absolute inline-flex items-center justify-center rounded-full border-0 px-6 py-2 font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                  className="absolute inline-flex items-center justify-center rounded-full border-0 px-6 py-2 font-bold shadow-[0_4px_6px_rgba(0,0,0,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_7px_12px_rgba(0,0,0,0.3)] hover:brightness-105 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
                   style={{
                     ...styleEntri(e),
                     whiteSpace: "nowrap",
@@ -232,10 +283,32 @@ export default function DesainFixUi() {
                 } leading-relaxed`}
                 style={styleEntri(e)}
               >
-                {e.teks}
+                {WARNA_PAPAN_KAYU.has(e.id) ? (
+                  <>
+                    <span aria-hidden className="mr-2 text-[#5A2E0F]">✦</span>
+                    {e.teks}
+                  </>
+                ) : (
+                  e.teks
+                )}
               </Tag>
             );
           })}
+          {BATU_PILAR.map((b) => (
+            <Link
+              key={b.id}
+              href="/program"
+              aria-label={b.label}
+              title={b.label}
+              className="absolute rounded-[45%] transition-all duration-200 hover:-translate-y-1 hover:bg-white/10 hover:shadow-[0_10px_20px_rgba(0,0,0,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#084973]"
+              style={{
+                left: `${(b.x / 1280) * 100}%`,
+                top: `${(b.y / 3595) * 100}%`,
+                width: `${(b.w / 1280) * 100}%`,
+                height: `${(b.h / 3595) * 100}%`,
+              }}
+            />
+          ))}
         </div>
       </div>
     </section>

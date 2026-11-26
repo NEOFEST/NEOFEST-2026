@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+
 import { lapisanTentang } from "@/content/tentang-lapis";
 import { teksTentang } from "@/content/tentang-teks";
 
@@ -17,6 +20,13 @@ const CTA_TAUTAN: Record<string, string> = {
   "I645:2890;514:227": "/program",
   "I645:2891;514:237": "/presensi",
 };
+
+// Navbar & footer lama kini diganti komponen dari branch dev.
+const SKIP = new Set([
+  "645:2832", "645:2834", "645:2837", "645:2839", "645:2841", "645:2843", "645:2845", "645:2848",
+  "645:2809", "645:2812", "I645:2813;253:174", "I645:2814;253:188",
+  "645:2820", "645:2822", "645:2823",
+]);
 
 const H1 = new Set(["645:2854"]);
 const H2 = new Set(["645:2859", "645:2862", "645:2874", "645:2888"]);
@@ -72,8 +82,18 @@ export default function DesainTentang() {
             }}
           />
         ))}
+        <div className="absolute inset-x-0 top-0 z-40">
+          <Navbar />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 z-40">
+          <Footer />
+        </div>
         <div className="absolute inset-0" style={{ zIndex: 20 }}>
           {teksTentang.map((e) => {
+            if (SKIP.has(e.id)) {
+              return null;
+            }
+
             if (NAVBAR_TAUTAN[e.id]) {
               return (
                 <Link
