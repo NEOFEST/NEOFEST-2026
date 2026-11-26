@@ -52,13 +52,17 @@ function buatData() {
       const waktu = new Date(
         `${tanggal}T${dua(pilihJam())}:${dua(Math.floor(r() * 60))}:${dua(Math.floor(r() * 60))}+07:00`,
       );
-      // ±2/3 mahasiswa ITERA, sisanya umum. NIM berawalan 999 (bukan NIM asli)
-      // supaya tidak mungkin sama dengan email mahasiswa sungguhan.
-      const mahasiswa = orang <= 600;
+      // ±2/3 mahasiswa ITERA, sebagian kecil dosen/tendik, sisanya umum. NIM
+      // berawalan 999 dan nama "contoh.dosen" supaya tidak sama dengan akun asli.
+      const jenis = orang <= 600 ? "mahasiswa" : orang <= 680 ? "dosen" : "umum";
       presensi.push({
         id: `${tanggal}-${kode}`,
-        nama: `${mahasiswa ? "Mahasiswa" : "Pengunjung"} Contoh ${kode}`,
-        email: mahasiswa ? `contoh.999${kode}000@student.itera.ac.id` : `contoh${kode}@example.com`,
+        nama: `${{ mahasiswa: "Mahasiswa", dosen: "Dosen", umum: "Pengunjung" }[jenis]} Contoh ${kode}`,
+        email: {
+          mahasiswa: `contoh.999${kode}000@student.itera.ac.id`,
+          dosen: `contoh.dosen${kode}@itera.ac.id`,
+          umum: `contoh${kode}@example.com`,
+        }[jenis],
         tanggal,
         gerbangId: GERBANG[r() < 0.5 ? 0 : r() < 0.6 ? 1 : 2].id,
         waktu: waktu.toISOString(),

@@ -122,6 +122,8 @@ describe("CSV", () => {
     expect(csv).toContain("2026-12-04,13.05,Orang 1,1@x.id,Umum,A\r\n");
     const mhs = presensiKeCsv([p("2", "2026-12-04", "13:05", "a", "rey.126135400@student.itera.ac.id")], gerbang);
     expect(mhs).toContain(",rey.126135400@student.itera.ac.id,Mahasiswa ITERA,A\r\n");
+    const dsn = presensiKeCsv([p("3", "2026-12-04", "13:05", "b", "dr.sari@itera.ac.id")], gerbang);
+    expect(dsn).toContain(",dr.sari@itera.ac.id,Dosen/Tendik ITERA,B\r\n");
   });
 });
 
@@ -132,11 +134,14 @@ describe("sumber contoh", () => {
     expect(kunci.size).toBe(semua.length);
     expect(
       semua.every(
-        (x) => x.email.endsWith("@example.com") || /^contoh\.999\d{6}@student\.itera\.ac\.id$/.test(x.email),
+        (x) =>
+          x.email.endsWith("@example.com") ||
+          /^contoh\.999\d{6}@student\.itera\.ac\.id$/.test(x.email) ||
+          /^contoh\.dosen\d{3}@itera\.ac\.id$/.test(x.email),
       ),
     ).toBe(true);
-    // ada dua kategori supaya kartu dan grafik per kategori bisa dicoba
-    expect(new Set(semua.map(kategoriPresensi)).size).toBe(2);
+    // ketiga kategori ada supaya kartu dan grafik per kategori bisa dicoba
+    expect(new Set(semua.map(kategoriPresensi)).size).toBe(3);
     const qr = await sumberContoh.daftarKodeQr();
     expect(qr.every((k) => k.token.startsWith("contoh-"))).toBe(true);
   });
@@ -146,26 +151,30 @@ describe("kategori pengunjung", () => {
   const data = [
     p("1", "2026-12-04", "09:10", "a", "rey.126135400@student.itera.ac.id"),
     p("2", "2026-12-04", "09:40", "a", "budi@gmail.com"),
+    p("4", "2026-12-04", "09:45", "b", "dr.sari@itera.ac.id"),
     p("3", "2026-12-05", "10:00", "b", "Rey.126135400@student.itera.ac.id"), // orang yang sama dengan "1"
   ];
 
   it("menghitung pengunjung unik per kategori dan presensi per kategori per hari", () => {
     const r = hitungRingkasan(data, gerbang);
-    expect(r.perKategori).toEqual({ mahasiswa: 1, umum: 1 });
-    expect(r.perHari[0]).toEqual({ tanggal: "2026-12-04", jumlah: 2, mahasiswa: 1, umum: 1 });
-    expect(r.perHari[1]).toEqual({ tanggal: "2026-12-05", jumlah: 1, mahasiswa: 1, umum: 0 });
+    expect(r.perKategori).toEqual({ mahasiswa: 1, dosen: 1, umum: 1 });
+    expect(r.perHari[0]).toEqual({ tanggal: "2026-12-04", jumlah: 3, mahasiswa: 1, dosen: 1, umum: 1 });
+    expect(r.perHari[1]).toEqual({ tanggal: "2026-12-05", jumlah: 1, mahasiswa: 1, dosen: 0, umum: 0 });
   });
 
   it("memisah grafik per jam per kategori", () => {
     const j = hitungPerJamKategori(data, "2026-12-04");
     expect(j.mahasiswa[9]).toBe(1);
     expect(j.umum[9]).toBe(1);
+    expect(j.dosen[9]).toBe(1);
   });
 
   it("menyaring per kategori dan membacanya dari URL", () => {
     expect(saringPresensi(data, { kategori: "umum" }).map((x) => x.id)).toEqual(["2"]);
     expect(filterDariParam({ kategori: "mahasiswa" }).kategori).toBe("mahasiswa");
-    expect(filterDariParam({ kategori: "dosen" }).kategori).toBeUndefined();
+    expect(filterDariParam({ kategori: "dosen" }).kategori).toBe("dosen");
+    expect(saringPresensi(data, { kategori: "dosen" }).map((x) => x.id)).toEqual(["4"]);
+    expect(filterDariParam({ kategori: "tamu" }).kategori).toBeUndefined();
     expect(filterKeParam({ kategori: "umum" }).toString()).toBe("kategori=umum");
   });
 });

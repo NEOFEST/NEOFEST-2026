@@ -32,5 +32,6 @@ export const LABEL_ISIAN = "text-xs font-bold uppercase tracking-wider text-[#08
 /** Warna per kategori pengunjung, dipakai di kartu, grafik, dan lencana. */
 export const WARNA_KATEGORI = {
   mahasiswa: { batang: "bg-[#f3620f]", lencana: "bg-[#fff0e6] text-[#c24a06] ring-[#f3620f]/40" },
+  dosen: { batang: "bg-[#e0a800]", lencana: "bg-[#fff6d6] text-[#7a5800] ring-[#e0a800]/50" },
   umum: { batang: "bg-[#084973]", lencana: "bg-[#e6f0f7] text-[#084973] ring-[#084973]/30" },
 } as const;
