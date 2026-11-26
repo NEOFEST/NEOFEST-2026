@@ -12,7 +12,7 @@ export type Ringkasan = {
   pengunjungUnik: number;
   /** Pengunjung unik (per email) per kategori, semua hari. */
   perKategori: Record<Kategori, number>;
-  perHari: { tanggal: Tanggal; jumlah: number; mahasiswa: number; umum: number }[];
+  perHari: { tanggal: Tanggal; jumlah: number; mahasiswa: number; dosen: number; umum: number }[];
   perGerbang: { gerbang: Gerbang; jumlah: number }[];
 };
 
@@ -24,7 +24,7 @@ export function hitungRingkasan(
   presensi: Presensi[],
   gerbang: Gerbang[],
 ): Ringkasan {
-  const perHari = new Map(HARI_FESTIVAL.map((t) => [t, { jumlah: 0, mahasiswa: 0, umum: 0 }]));
+  const perHari = new Map(HARI_FESTIVAL.map((t) => [t, { jumlah: 0, mahasiswa: 0, dosen: 0, umum: 0 }]));
   const perGerbang = new Map<string, number>(gerbang.map((g) => [g.id, 0]));
   const unik = new Map<string, Kategori>();
 
@@ -46,6 +46,7 @@ export function hitungRingkasan(
     pengunjungUnik: unik.size,
     perKategori: {
       mahasiswa: [...unik.values()].filter((k) => k === "mahasiswa").length,
+      dosen: [...unik.values()].filter((k) => k === "dosen").length,
       umum: [...unik.values()].filter((k) => k === "umum").length,
     },
     perHari: [...perHari].map(([tanggal, h]) => ({ tanggal, ...h })),
@@ -67,7 +68,11 @@ export function hitungPerJamKategori(
   presensi: Presensi[],
   tanggal: Tanggal,
 ): Record<Kategori, number[]> {
-  const hasil = { mahasiswa: Array<number>(24).fill(0), umum: Array<number>(24).fill(0) };
+  const hasil = {
+    mahasiswa: Array<number>(24).fill(0),
+    dosen: Array<number>(24).fill(0),
+    umum: Array<number>(24).fill(0),
+  };
   for (const p of presensi) {
     if (p.tanggal === tanggal) hasil[kategoriPresensi(p)][jamWib(new Date(p.waktu))] += 1;
   }

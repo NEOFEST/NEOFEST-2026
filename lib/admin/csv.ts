@@ -14,8 +14,12 @@ export function selCsv(nilai: string): string {
 
 export const LABEL_KATEGORI = {
   mahasiswa: "Mahasiswa ITERA",
+  dosen: "Dosen/Tendik ITERA",
   umum: "Umum",
 } as const;
+
+/** Urutan tampil kategori di kartu, grafik, filter, dan legenda. */
+export const URUTAN_KATEGORI = ["mahasiswa", "dosen", "umum"] as const;
 
 export function presensiKeCsv(presensi: Presensi[], gerbang: Gerbang[]): string {
   const namaGerbang = new Map(gerbang.map((g) => [g.id, g.nama]));

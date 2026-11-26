@@ -65,8 +65,11 @@ async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) 
           </h2>
           <Perbarui />
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <KartuKategori kategori="mahasiswa" nilai={semua.perKategori.mahasiswa} target={TARGET_MAHASISWA} />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <KartuKategori kategori="mahasiswa" nilai={semua.perKategori.mahasiswa} target={TARGET_MAHASISWA} />
+          </div>
+          <KartuKategori kategori="dosen" nilai={semua.perKategori.dosen} />
           <KartuKategori kategori="umum" nilai={semua.perKategori.umum} />
         </div>
         <div className="grid gap-3 lg:grid-cols-5">
@@ -95,7 +98,8 @@ async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) 
                     "Hari ini"
                   ) : (
                     <>
-                      <span className="block sm:inline">{h.mahasiswa} mhs</span>
+                      <span className="block">{h.mahasiswa} mhs</span>
+                      <span className="block sm:inline">{h.dosen} dosen</span>
                       <span className="hidden sm:inline"> · </span>
                       <span className="block sm:inline">{h.umum} umum</span>
                     </>
@@ -149,8 +153,8 @@ async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) 
             <figcaption className="mb-3">
               <p className={JUDUL_KARTU}>Presensi per jam</p>
               <p className={`text-sm ${TEKS_REDUP}`}>
-                {presensiHari.length} presensi · {ringkasHari?.mahasiswa ?? 0} mahasiswa ITERA ·{" "}
-                {ringkasHari?.umum ?? 0} umum
+                {presensiHari.length} presensi · {ringkasHari?.mahasiswa ?? 0} mahasiswa ·{" "}
+                {ringkasHari?.dosen ?? 0} dosen/tendik · {ringkasHari?.umum ?? 0} umum
               </p>
             </figcaption>
             <GrafikPerJam perJam={hitungPerJamKategori(presensi, hari)} />

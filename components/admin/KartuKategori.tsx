@@ -4,7 +4,14 @@ import { KARTU, TEKS_REDUP, WARNA_KATEGORI } from "./gaya";
 
 const JUDUL: Record<Kategori, string> = {
   mahasiswa: "Mahasiswa ITERA",
+  dosen: "Dosen/Tendik ITERA",
   umum: "Pengunjung umum",
+};
+
+const KETERANGAN: Record<Kategori, string> = {
+  mahasiswa: "",
+  dosen: "Akun Google @itera.ac.id",
+  umum: "Akun Google di luar domain ITERA",
 };
 
 /**
@@ -49,7 +56,7 @@ export default function KartuKategori({
           </p>
         </div>
       ) : (
-        <p className={`mt-3 pl-2 text-xs ${TEKS_REDUP}`}>Akun Google di luar domain mahasiswa ITERA</p>
+        <p className={`mt-3 pl-2 text-xs ${TEKS_REDUP}`}>{KETERANGAN[kategori]}</p>
       )}
     </div>
   );

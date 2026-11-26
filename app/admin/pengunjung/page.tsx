@@ -71,6 +71,7 @@ async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamU
           <select name="kategori" defaultValue={filter.kategori ?? ""} className={KOLOM_ISIAN}>
             <option value="">Semua kategori</option>
             <option value="mahasiswa">Mahasiswa ITERA</option>
+            <option value="dosen">Dosen/Tendik ITERA</option>
             <option value="umum">Umum</option>
           </select>
         </label>

@@ -1,18 +1,17 @@
-import { LABEL_KATEGORI } from "@/lib/admin/csv";
+import { LABEL_KATEGORI, URUTAN_KATEGORI as URUTAN } from "@/lib/admin/csv";
 import { rentangJam, skalaRapi } from "@/lib/admin/ringkasan";
 import type { Kategori } from "@/lib/presensi/kategori";
 import { formatAngka } from "./KartuAngka";
 import { TEKS_REDUP, WARNA_KATEGORI } from "./gaya";
 
 const dua = (n: number) => String(n).padStart(2, "0");
-const URUTAN: Kategori[] = ["mahasiswa", "umum"];
 
 /**
- * Kolom presensi per jam, bertumpuk per kategori (mahasiswa di bawah, umum di atas).
+ * Kolom presensi per jam, bertumpuk per kategori (mahasiswa paling bawah, umum paling atas).
  * Hover/fokus kolom untuk angka persisnya.
  */
 export default function GrafikPerJam({ perJam }: { perJam: Record<Kategori, number[]> }) {
-  const total = perJam.mahasiswa.map((n, j) => n + perJam.umum[j]);
+  const total = perJam.mahasiswa.map((n, j) => n + perJam.dosen[j] + perJam.umum[j]);
   const [awal, akhir] = rentangJam(total);
   const jam = Array.from({ length: akhir - awal + 1 }, (_, i) => awal + i);
   const { atas, garis } = skalaRapi(Math.max(...jam.map((j) => total[j])));
@@ -53,7 +52,7 @@ export default function GrafikPerJam({ perJam }: { perJam: Record<Kategori, numb
                 <li
                   key={j}
                   tabIndex={0}
-                  aria-label={`${dua(j)}.00–${dua(j + 1)}.00: ${n} presensi (${perJam.mahasiswa[j]} mahasiswa ITERA, ${perJam.umum[j]} umum)`}
+                  aria-label={`${dua(j)}.00–${dua(j + 1)}.00: ${n} presensi (${perJam.mahasiswa[j]} mahasiswa, ${perJam.dosen[j]} dosen/tendik, ${perJam.umum[j]} umum)`}
                   className="group relative flex h-full flex-1 flex-col items-center justify-end outline-none"
                 >
                   <div
@@ -76,7 +75,7 @@ export default function GrafikPerJam({ perJam }: { perJam: Record<Kategori, numb
                       {dua(j)}.00–{dua(j + 1)}.00 · {formatAngka(n)}
                     </b>
                     <br />
-                    {formatAngka(perJam.mahasiswa[j])} mahasiswa · {formatAngka(perJam.umum[j])} umum
+                    {formatAngka(perJam.mahasiswa[j])} mhs · {formatAngka(perJam.dosen[j])} dosen · {formatAngka(perJam.umum[j])} umum
                   </div>
                 </li>
               );
@@ -101,6 +100,7 @@ export default function GrafikPerJam({ perJam }: { perJam: Record<Kategori, numb
             <tr>
               <th className="py-1 font-normal">Jam (WIB)</th>
               <th className="py-1 text-right font-normal">Mahasiswa</th>
+              <th className="py-1 text-right font-normal">Dosen</th>
               <th className="py-1 text-right font-normal">Umum</th>
               <th className="py-1 text-right font-normal">Total</th>
             </tr>
@@ -112,6 +112,7 @@ export default function GrafikPerJam({ perJam }: { perJam: Record<Kategori, numb
                   {dua(j)}.00–{dua(j + 1)}.00
                 </td>
                 <td className="py-1 text-right tabular-nums">{formatAngka(perJam.mahasiswa[j])}</td>
+                <td className="py-1 text-right tabular-nums">{formatAngka(perJam.dosen[j])}</td>
                 <td className="py-1 text-right tabular-nums">{formatAngka(perJam.umum[j])}</td>
                 <td className="py-1 text-right font-bold tabular-nums">{formatAngka(total[j])}</td>
               </tr>

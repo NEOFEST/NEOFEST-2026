@@ -2,7 +2,7 @@ import { adalahHariFestival } from "./festival";
 import type { FilterPresensi } from "./tipe";
 
 function kategoriDariParam(v: string | undefined): FilterPresensi["kategori"] {
-  return v === "mahasiswa" || v === "umum" ? v : undefined;
+  return v === "mahasiswa" || v === "dosen" || v === "umum" ? v : undefined;
 }
 
 export type ParamUrl = Record<string, string | string[] | undefined>;
