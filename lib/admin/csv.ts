@@ -1,4 +1,5 @@
 import { labelJam } from "./festival";
+import { kategoriPresensi } from "./ringkasan";
 import type { Gerbang, Presensi } from "./tipe";
 
 /**
@@ -11,15 +12,21 @@ export function selCsv(nilai: string): string {
   return /[",\n\r]/.test(aman) ? `"${aman.replaceAll('"', '""')}"` : aman;
 }
 
+export const LABEL_KATEGORI = {
+  mahasiswa: "Mahasiswa ITERA",
+  umum: "Umum",
+} as const;
+
 export function presensiKeCsv(presensi: Presensi[], gerbang: Gerbang[]): string {
   const namaGerbang = new Map(gerbang.map((g) => [g.id, g.nama]));
   const baris = [
-    ["Tanggal", "Jam (WIB)", "Nama", "Email", "Gerbang"],
+    ["Tanggal", "Jam (WIB)", "Nama", "Email", "Kategori", "Gerbang"],
     ...presensi.map((p) => [
       p.tanggal,
       labelJam(p.waktu),
       p.nama,
       p.email,
+      LABEL_KATEGORI[kategoriPresensi(p)],
       namaGerbang.get(p.gerbangId) ?? p.gerbangId,
     ]),
   ];

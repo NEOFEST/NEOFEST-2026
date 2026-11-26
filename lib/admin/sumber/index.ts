@@ -11,8 +11,9 @@ import { sumberContoh } from "./contoh";
  * - "tertutup": /admin menjadi 404. Default produksi sampai login admin dan
  *   database terpasang.
  *
- * BELUM: mode "supabase" (data asli) + cek email admin dari allowlist.
- * Saat itu dipasang, pemeriksaan login masuk ke ambilSumber() di bawah.
+ * BELUM: mode "supabase" (data asli) + cek email admin. Daftar emailnya
+ * sudah ada di content/admin.ts dan dicek dengan bolehAdmin() (lib/admin/izin.ts);
+ * saat login dipasang, pemeriksaan itu masuk ke ambilSumber() di bawah.
  */
 export function modeDashboard(): "contoh" | "tertutup" {
   if (

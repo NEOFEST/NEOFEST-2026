@@ -3,7 +3,7 @@
 // dan bukan kode QR asli. Dibuat dari seed tetap supaya hasilnya selalu sama.
 import { HARI_FESTIVAL } from "../festival";
 import { saringPresensi } from "../ringkasan";
-import type { Gerbang, KodeQr, Presensi, SumberData } from "../tipe";
+import type { Gerbang, Keterlibatan, KodeQr, Presensi, SumberData } from "../tipe";
 
 function acak(seed: number) {
   // mulberry32
@@ -52,10 +52,13 @@ function buatData() {
       const waktu = new Date(
         `${tanggal}T${dua(pilihJam())}:${dua(Math.floor(r() * 60))}:${dua(Math.floor(r() * 60))}+07:00`,
       );
+      // ±2/3 mahasiswa ITERA, sisanya umum. NIM berawalan 999 (bukan NIM asli)
+      // supaya tidak mungkin sama dengan email mahasiswa sungguhan.
+      const mahasiswa = orang <= 600;
       presensi.push({
         id: `${tanggal}-${kode}`,
-        nama: `Pengunjung Contoh ${kode}`,
-        email: `contoh${kode}@example.com`,
+        nama: `${mahasiswa ? "Mahasiswa" : "Pengunjung"} Contoh ${kode}`,
+        email: mahasiswa ? `contoh.999${kode}000@student.itera.ac.id` : `contoh${kode}@example.com`,
         tanggal,
         gerbangId: GERBANG[r() < 0.5 ? 0 : r() < 0.6 ? 1 : 2].id,
         waktu: waktu.toISOString(),
@@ -79,6 +82,14 @@ function buatData() {
   return { presensi, kodeQr };
 }
 
+// Angka buatan (termasuk jumlah total). Jumlah prodi, UKM, dan komunitas yang
+// sebenarnya diisi panitia/backend dari data pendaftaran booth.
+const KETERLIBATAN: Keterlibatan[] = [
+  { jenis: "prodi", terlibat: 34, total: 40 },
+  { jenis: "ukm", terlibat: 21, total: 30 },
+  { jenis: "komunitas", terlibat: 9, total: 15 },
+];
+
 let cache: ReturnType<typeof buatData> | undefined;
 const data = () => (cache ??= buatData());
 
@@ -92,5 +103,8 @@ export const sumberContoh: SumberData = {
   },
   async daftarKodeQr() {
     return data().kodeQr;
+  },
+  async daftarKeterlibatan() {
+    return KETERLIBATAN;
   },
 };
