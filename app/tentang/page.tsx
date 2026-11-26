@@ -231,19 +231,32 @@ export default function Halaman() {
               {NILAI.map((n) => (
                 <li
                   key={n.judul}
-                  className={`relative aspect-[376.53/282.87] w-full max-w-[376.53px] text-left drop-shadow-[0px_4px_2px_rgba(0,0,0,0.25)] transition-transform duration-300 [container-type:inline-size] hover:-translate-y-2 md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] xl:absolute xl:w-[376.53px] ${n.posisi} ${n.warna}`}
+                  className={`group relative aspect-[376.53/282.87] w-full max-w-[376.53px] text-left [container-type:inline-size] md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] xl:absolute xl:w-[376.53px] ${n.posisi} ${n.warna}`}
                 >
-                  <Image src={n.gambar} alt="" fill sizes="377px" />
-                  {/* Ukuran dalam cqw = px Figma ÷ 376.53, jadi ikut mengecil di HP. */}
-                  <h3
-                    className="absolute -translate-x-1/2 -translate-y-1/2 font-averia leading-[1.15] text-[5.312cqw] leading-[7.436cqw] font-bold whitespace-nowrap"
-                    style={{ left: n.judulX, top: n.judulY }}
+                  {/*
+                    Siluet bayangan: salinan batu yang digelapkan dan diburamkan, jatuh
+                    di bawah-kanan. Bayangan tidak ikut terangkat saat hover, jadi
+                    batu terlihat melayang (Figma: "Hover Lift + Shadow").
+                  */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 translate-x-[1.6cqw] translate-y-[3.2cqw] opacity-45 blur-[1.2cqw] brightness-0 transition-[translate,opacity,filter] duration-300 group-hover:translate-x-[2.4cqw] group-hover:translate-y-[6.4cqw] group-hover:opacity-30 group-hover:blur-[2.4cqw] motion-reduce:transition-none"
                   >
-                    {n.judul}
-                  </h3>
-                  <p className="absolute top-[32.69%] left-[11.48%] flex h-[43.13%] w-[77.28%] flex-col justify-center font-texturina text-[3.187cqw] leading-[5.312cqw] text-justify">
-                    {n.isi}
-                  </p>
+                    <Image src={n.gambar} alt="" fill sizes="377px" />
+                  </div>
+                  <div className="absolute inset-0 drop-shadow-[0px_4px_2px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:-translate-y-2 motion-reduce:transition-none">
+                    <Image src={n.gambar} alt="" fill sizes="377px" />
+                    {/* Ukuran dalam cqw = px Figma ÷ 376.53, jadi ikut mengecil di HP. */}
+                    <h3
+                      className="absolute -translate-x-1/2 -translate-y-1/2 font-averia leading-[1.15] text-[5.312cqw] leading-[7.436cqw] font-bold whitespace-nowrap"
+                      style={{ left: n.judulX, top: n.judulY }}
+                    >
+                      {n.judul}
+                    </h3>
+                    <p className="absolute top-[32.69%] left-[11.48%] flex h-[43.13%] w-[77.28%] flex-col justify-center font-texturina text-[3.187cqw] leading-[5.312cqw] text-justify">
+                      {n.isi}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
