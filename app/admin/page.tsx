@@ -187,7 +187,7 @@ async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) 
               )}
               <Link
                 href={`/admin/pengunjung?tanggal=${hari}`}
-                className="mt-3 inline-block text-sm font-bold text-[#f3620f] underline-offset-2 hover:underline"
+                className="mt-3 inline-block text-sm font-bold text-[#ba4808] underline-offset-2 hover:underline"
               >
                 Lihat semua pengunjung {labelHariKe(hari)} →
               </Link>
