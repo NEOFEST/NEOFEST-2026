@@ -4,7 +4,7 @@ import { bacaTiket } from "./simpanan";
 
 describe("jenisGalat", () => {
   it("memakai kode dari backend", () => {
-    expect(jenisGalat(new GalatPresensi("qr-kedaluwarsa"), true)).toBe("qr-kedaluwarsa");
+    expect(jenisGalat(new GalatPresensi("bukan-hari-festival"), true)).toBe("bukan-hari-festival");
   });
 
   it("mengenali internet putus", () => {
