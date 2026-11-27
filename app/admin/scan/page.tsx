@@ -19,7 +19,10 @@ export default function Halaman({ searchParams }: { searchParams: Promise<ParamU
 
 // Satu titik presensi: panitia memindai QR tiket harian di HP peserta.
 async function Scan({ searchParams }: { searchParams: Promise<ParamUrl> }) {
-  const sumber = await ambilSumber((await searchParams).pratinjau);
+  const { pratinjau } = await searchParams;
+  const sumber = await ambilSumber(pratinjau);
+  // ?pratinjau=hasil (hanya npm run dev): tampilkan contoh keempat jenis hasil scan.
+  const pratinjauHasil = process.env.NODE_ENV === "development" && pratinjau === "hasil";
   const hariIni = tanggalWib(new Date());
   return (
     <div className="space-y-4">
@@ -34,7 +37,7 @@ async function Scan({ searchParams }: { searchParams: Promise<ParamUrl> }) {
         Minta peserta membuka tiketnya di <b>/presensi</b>, lalu pindai QR-nya. Setiap peserta hanya tercatat sekali
         per hari.
       </p>
-      <PemindaiQr contoh={sumber.jenis === "contoh"} />
+      <PemindaiQr contoh={sumber.jenis === "contoh"} pratinjauHasil={pratinjauHasil} />
     </div>
   );
 }

@@ -35,7 +35,8 @@ export function pilihSumber(): SumberData | null {
  *
  * `pratinjau` (dari ?pratinjau=..., HANYA saat `npm run dev`) untuk melihat
  * tampilan khusus: "kosong" (belum ada presensi), "memuat" (kerangka memuat
- * selama 4 detik), "galat" (data gagal dimuat).
+ * selama 4 detik), "galat" (data gagal dimuat). Di /admin/scan juga "hasil"
+ * (contoh keempat jenis hasil scan, diatur di app/admin/scan/page.tsx).
  */
 export async function ambilSumber(pratinjau?: string | string[]): Promise<SumberData> {
   await connection();
