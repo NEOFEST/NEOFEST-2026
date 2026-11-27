@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 const MENU = [
   { href: "/admin", label: "Ringkasan" },
   { href: "/admin/pengunjung", label: "Pengunjung" },
-  { href: "/admin/qr", label: "Kode QR" },
+  { href: "/admin/scan", label: "Scan QR" },
 ];
 
 export default function NavAdmin() {

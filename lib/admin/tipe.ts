@@ -1,23 +1,12 @@
 import type { Kategori } from "../presensi/kategori";
 
 // Bentuk data dashboard admin. Nanti dipetakan dari tabel Supabase
-// (kode_qr, presensi + profil); komponen hanya mengenal tipe ini.
-// Presensi hanya di satu titik scan (tanpa gerbang): satu kode QR per hari festival.
+// (tiket harian + presensi + profil); komponen hanya mengenal tipe ini.
+// Satu titik presensi: peserta membuat QR tiket harian di /presensi, panitia
+// memindainya di /admin/scan, dan saat itulah satu baris Presensi tercatat.
 
 /** Tanggal kalender WIB, format YYYY-MM-DD. */
 export type Tanggal = string;
-
-export type KodeQr = {
-  id: string;
-  tanggal: Tanggal;
-  /** Rahasia: jangan ditampilkan di luar halaman admin. */
-  token: string;
-  /** ISO 8601 */
-  berlakuMulai: string;
-  /** ISO 8601 */
-  berlakuSampai: string;
-  aktif: boolean;
-};
 
 export type Presensi = {
   id: string;
@@ -27,6 +16,17 @@ export type Presensi = {
   /** Waktu tercatat, ISO 8601 */
   waktu: string;
 };
+
+/** Hasil memindai QR tiket peserta di /admin/scan. */
+export type HasilScan =
+  /** Tercatat sekarang. */
+  | { status: "berhasil"; presensi: Presensi }
+  /** Tiket ini sudah dipindai hari ini; `presensi` = catatan pertama. */
+  | { status: "sudah"; presensi: Presensi }
+  /** Tiket milik hari festival lain (QR berbeda tiap hari). */
+  | { status: "hari-lain"; tanggal: Tanggal }
+  /** Bukan QR tiket NEOFEST / tidak dikenal. */
+  | { status: "tidak-valid" };
 
 export type FilterPresensi = {
   tanggal?: Tanggal;
@@ -54,7 +54,7 @@ export interface SumberData {
   readonly jenis: "contoh" | "supabase";
   /** Semua presensi yang cocok dengan filter, urut terbaru dulu. */
   daftarPresensi(filter?: FilterPresensi): Promise<Presensi[]>;
-  /** Satu kode QR per hari festival (satu titik scan). */
-  daftarKodeQr(): Promise<KodeQr[]>;
+  /** Catat kehadiran dari isi QR tiket peserta (satu kali per peserta per hari). */
+  catatScan(kode: string): Promise<HasilScan>;
   daftarKeterlibatan(): Promise<Keterlibatan[]>;
 }
