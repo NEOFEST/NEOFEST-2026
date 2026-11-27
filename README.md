@@ -1,6 +1,6 @@
 # NEOFEST 2026
 
-Website resmi NEOFEST KM ITERA 2026 (*Explore, Create and Celebrate*): informasi festival dan pendataan presensi pengunjung lewat QR gerbang.
+Website resmi NEOFEST KM ITERA 2026 (*Explore, Create and Celebrate*): informasi festival dan pendataan presensi pengunjung lewat scan QR di satu titik presensi.
 
 Festival berlangsung 4, 5, dan 11 Desember 2026.
 

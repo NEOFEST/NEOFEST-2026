@@ -39,12 +39,13 @@ export interface SumberPresensi {
   simpanProfil(profil: Profil): Promise<void>;
   /**
    * Catat kehadiran hari ini; bila sudah tercatat, kembalikan yang lama (PS-04).
-   * `kodeGerbang` = token dari QR gerbang (`/presensi?k=...`, lib/admin/qr.ts di
-   * branch dashboard). Backend wajib memeriksanya (gerbang mana, masih berlaku),
-   * supaya presensi hanya bisa dilakukan di lokasi. null bila halaman dibuka
-   * tanpa memindai QR.
+   * `kodeQr` = token dari QR presensi (`/presensi?k=...`, lib/admin/qr.ts di
+   * branch dashboard). Presensi hanya di satu titik scan dengan satu QR per hari;
+   * backend wajib memeriksa token itu (milik hari ini dan masih berlaku) supaya
+   * presensi hanya bisa dilakukan di lokasi. null bila halaman dibuka tanpa
+   * memindai QR.
    */
-  catatKehadiran(akun: Akun, kodeGerbang: string | null): Promise<Kehadiran>;
+  catatKehadiran(akun: Akun, kodeQr: string | null): Promise<Kehadiran>;
 }
 
 /**
