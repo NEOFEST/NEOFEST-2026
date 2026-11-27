@@ -24,7 +24,7 @@ export function sumberPratinjau(): SumberPresensi | null {
       return null; // selalu tampilkan form supaya animasinya terlihat
     },
     async simpanProfil() {},
-    async catatKehadiran() {
+    async tiketHariIni() {
       const sekarang = new Date();
       return {
         kode: `PRATINJAU-${sekarang.getTime()}`,
