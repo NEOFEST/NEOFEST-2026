@@ -5,6 +5,7 @@ import KartuAngka from "@/components/admin/KartuAngka";
 import KartuKategori from "@/components/admin/KartuKategori";
 import KartuKeterlibatan from "@/components/admin/KartuKeterlibatan";
 import LencanaKategori from "@/components/admin/LencanaKategori";
+import Kerangka from "@/components/admin/Kerangka";
 import Perbarui from "@/components/admin/Perbarui";
 import { FONT_JUDUL, JUDUL_KARTU, KARTU, TEKS_REDUP } from "@/components/admin/gaya";
 import {
@@ -24,16 +25,16 @@ import type { Tanggal } from "@/lib/admin/tipe";
 
 export default function Halaman({ searchParams }: { searchParams: Promise<ParamUrl> }) {
   return (
-    <Suspense fallback={<p className={`text-sm ${TEKS_REDUP}`}>Memuat ringkasan…</p>}>
+    <Suspense fallback={<Kerangka jenis="ringkasan" label="Memuat ringkasan…" />}>
       <Ringkasan searchParams={searchParams} />
     </Suspense>
   );
 }
 
 async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) {
-  const sumber = await ambilSumber();
-  const [param, presensi, keterlibatan] = await Promise.all([
-    searchParams,
+  const param = await searchParams;
+  const sumber = await ambilSumber(param.pratinjau);
+  const [presensi, keterlibatan] = await Promise.all([
     sumber.daftarPresensi(),
     sumber.daftarKeterlibatan(),
   ]);
@@ -61,6 +62,12 @@ async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) 
           </h2>
           <Perbarui />
         </div>
+        {semua.total === 0 && (
+          <p role="status" className="rounded-[14px] border-2 border-dashed border-[#084973]/40 bg-[#e6f0f7] px-4 py-3 text-sm text-[#084973]">
+            <b>Belum ada presensi masuk.</b> Angka dan grafik di bawah terisi otomatis begitu pengunjung pertama memindai
+            QR di meja presensi. Tekan <b>Perbarui</b> untuk memuat ulang.
+          </p>
+        )}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div className="sm:col-span-2 lg:col-span-1">
             <KartuKategori kategori="mahasiswa" nilai={semua.perKategori.mahasiswa} target={TARGET_MAHASISWA} />

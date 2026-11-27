@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { formatAngka } from "@/components/admin/KartuAngka";
+import Kerangka from "@/components/admin/Kerangka";
 import LencanaKategori from "@/components/admin/LencanaKategori";
 import {
   KARTU,
@@ -23,15 +24,15 @@ const PER_HALAMAN = 50;
 
 export default function Halaman({ searchParams }: { searchParams: Promise<ParamUrl> }) {
   return (
-    <Suspense fallback={<p className={`text-sm ${TEKS_REDUP}`}>Memuat daftar pengunjung…</p>}>
+    <Suspense fallback={<Kerangka jenis="daftar" label="Memuat daftar pengunjung…" />}>
       <DaftarPengunjung searchParams={searchParams} />
     </Suspense>
   );
 }
 
 async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamUrl> }) {
-  const sumber = await ambilSumber();
   const param = await searchParams;
+  const sumber = await ambilSumber(param.pratinjau);
   const filter = filterDariParam(param);
   const presensi = await sumber.daftarPresensi(filter);
 
@@ -110,7 +111,9 @@ async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamU
 
       {baris.length === 0 ? (
         <p className={`${KARTU} px-4 py-10 text-center ${TEKS_REDUP}`}>
-          Tidak ada presensi{adaFilter ? " yang cocok dengan filter" : ""}.
+          {adaFilter
+            ? "Tidak ada presensi yang cocok dengan filter. Coba ubah atau reset filternya."
+            : "Belum ada presensi masuk. Daftar terisi begitu pengunjung pertama memindai QR di meja presensi."}
         </p>
       ) : (
         <>

@@ -1,25 +1,27 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Kerangka from "@/components/admin/Kerangka";
 import TombolCetak from "@/components/admin/TombolCetak";
 import { FONT_JUDUL, KARTU, TEKS_REDUP } from "@/components/admin/gaya";
 import { HARI_FESTIVAL, labelHari, labelHariKe, labelJam } from "@/lib/admin/festival";
+import type { ParamUrl } from "@/lib/admin/filter";
 import { svgQr, urlPresensi } from "@/lib/admin/qr";
 import { ambilSumber } from "@/lib/admin/sumber";
 
 export const metadata: Metadata = { title: "Kode QR" };
 
-export default function Halaman() {
+export default function Halaman({ searchParams }: { searchParams: Promise<ParamUrl> }) {
   return (
-    <Suspense fallback={<p className={`text-sm ${TEKS_REDUP}`}>Memuat kode QR…</p>}>
-      <DaftarQr />
+    <Suspense fallback={<Kerangka jenis="qr" label="Memuat kode QR…" />}>
+      <DaftarQr searchParams={searchParams} />
     </Suspense>
   );
 }
 
 // BELUM: membuat, menonaktifkan, dan mengganti token QR. Butuh database.
 // Presensi hanya di satu titik scan, jadi cukup satu QR per hari festival.
-async function DaftarQr() {
-  const sumber = await ambilSumber();
+async function DaftarQr({ searchParams }: { searchParams: Promise<ParamUrl> }) {
+  const sumber = await ambilSumber((await searchParams).pratinjau);
   const kode = await sumber.daftarKodeQr();
   const kartu = await Promise.all(
     HARI_FESTIVAL.flatMap((tanggal) => kode.filter((k) => k.tanggal === tanggal)).map(async (k) => ({
@@ -40,7 +42,9 @@ async function DaftarQr() {
       </div>
 
       {kartu.length === 0 ? (
-        <p className={`text-sm ${TEKS_REDUP}`}>Belum ada kode QR.</p>
+        <p className={`${KARTU} px-5 py-8 text-center text-sm ${TEKS_REDUP}`}>
+          Belum ada kode QR. Kode QR tiap hari dibuat tim backend begitu database tersambung.
+        </p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:block">
           {kartu.map((k) => (
