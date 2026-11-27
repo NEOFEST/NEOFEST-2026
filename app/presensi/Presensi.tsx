@@ -39,7 +39,8 @@ export default function Presensi() {
   // Tiket hari ini yang tersimpan di perangkat, atau (hanya `npm run dev`)
   // pratinjau layar galat: /presensi?pratinjau=galat-qr-kedaluwarsa dst.
   useEffect(() => {
-    const pratinjau = new URLSearchParams(window.location.search).get("pratinjau")?.replace(/^galat-/, "");
+    // Awalan "galat-" wajib: ?pratinjau=umum dipakai pratinjau akun (bukan galat "umum").
+    const pratinjau = new URLSearchParams(window.location.search).get("pratinjau")?.match(/^galat-(.+)$/)?.[1];
     const tersimpan = ambilTiket();
     const awal: Tahap | null =
       process.env.NODE_ENV === "development" && adalahKodeGalat(pratinjau)
