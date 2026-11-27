@@ -31,7 +31,7 @@ export default function Presensi() {
   }, []);
 
   async function keTiket(sumber: SumberPresensi, akun: Akun, profil: Profil) {
-    const kehadiran = await sumber.catatKehadiran(akun, kodeGerbangDariUrl());
+    const kehadiran = await sumber.catatKehadiran(akun, kodeQrDariUrl());
     setTahap({ nama: "tiket", akun, profil, kehadiran });
   }
 
@@ -95,8 +95,8 @@ function percikBintang(tombol: HTMLElement) {
   }
 }
 
-/** Token QR gerbang dari URL (`/presensi?k=...`), atau null bila dibuka tanpa QR. */
-function kodeGerbangDariUrl(): string | null {
+/** Token QR presensi dari URL (`/presensi?k=...`), atau null bila dibuka tanpa QR. */
+function kodeQrDariUrl(): string | null {
   const k = new URLSearchParams(window.location.search).get("k")?.trim();
   return k ? k.slice(0, 200) : null;
 }

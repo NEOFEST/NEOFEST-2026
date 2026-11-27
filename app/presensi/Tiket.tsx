@@ -7,7 +7,7 @@ import type { Akun, Kehadiran, Profil } from "@/lib/presensi/sumber";
 import LatarHutan from "./LatarHutan";
 
 // Figma: "Neofest Presence Page - Tiket/Pass Digital" (Mahasiswa ITERA / Umum),
-// desktop dan HP. Ditunjukkan ke panitia penjaga gerbang (PS-04).
+// desktop dan HP. Ditunjukkan ke panitia di titik presensi (PS-04).
 
 const WARNA = {
   mahasiswa: { nama: "oranye", qr: "#F3620F", tag: "Civitas ITERA", kategori: "Civitas Akademika ITERA" },
