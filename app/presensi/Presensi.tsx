@@ -3,17 +3,23 @@
 import Image from "next/image";
 import { useEffect, useId, useState } from "react";
 import { PRODI_ITERA, UNIT_NON_PRODI } from "@/content/prodi";
+import { adalahKodeGalat, jenisGalat, type KodeGalat } from "@/lib/presensi/galat";
 import { adalahCivitas, normalisasiEmail, tentukanKategori } from "@/lib/presensi/kategori";
+import { ambilTiket, hapusTiket, simpanTiket } from "@/lib/presensi/simpanan";
 import { sumberPresensi, type Akun, type Kehadiran, type Profil, type SumberPresensi } from "@/lib/presensi/sumber";
 import LatarHutan from "./LatarHutan";
+import LayarGalat from "./LayarGalat";
 import Tiket from "./Tiket";
 
 // Alur: Login → (pengguna baru) Form data satu kali → Tiket/pass digital.
-// Pengguna yang profilnya sudah ada langsung ke tiket.
+// Pengguna yang profilnya sudah ada langsung ke tiket. Tiket hari ini disimpan
+// di perangkat, jadi membuka /presensi lagi langsung menampilkan tiketnya.
+// Kalau ada yang gagal (QR salah, internet putus, ...) tampil LayarGalat.
 type Tahap =
   | { nama: "login" }
   | { nama: "form"; akun: Akun }
-  | { nama: "tiket"; akun: Akun; profil: Profil; kehadiran: Kehadiran };
+  | { nama: "tiket"; akun: Akun; profil: Profil; kehadiran: Kehadiran; dariSimpanan?: boolean }
+  | { nama: "galat"; kode: KodeGalat; ulang: () => void };
 
 
 export default function Presensi() {
@@ -29,31 +35,81 @@ export default function Presensi() {
     };
   }, []);
 
+  // Tiket hari ini yang tersimpan di perangkat, atau (hanya `npm run dev`)
+  // pratinjau layar galat: /presensi?pratinjau=galat-qr-kedaluwarsa dst.
+  useEffect(() => {
+    const pratinjau = new URLSearchParams(window.location.search).get("pratinjau")?.replace(/^galat-/, "");
+    const tersimpan = ambilTiket();
+    const awal: Tahap | null =
+      process.env.NODE_ENV === "development" && adalahKodeGalat(pratinjau)
+        ? { nama: "galat", kode: pratinjau, ulang: () => setTahap({ nama: "login" }) }
+        : tersimpan && { nama: "tiket", ...tersimpan, dariSimpanan: true };
+    if (!awal) return;
+    const id = requestAnimationFrame(() => setTahap(awal));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  /** Jalankan satu langkah; kalau gagal tampilkan LayarGalat dengan tombol ulang. */
+  async function jalankan(langkah: () => Promise<void>) {
+    try {
+      await langkah();
+    } catch (e) {
+      setTahap({ nama: "galat", kode: jenisGalat(e), ulang: () => jalankan(langkah) });
+    }
+  }
+
   async function keTiket(sumber: SumberPresensi, akun: Akun, profil: Profil) {
     const kehadiran = await sumber.catatKehadiran(akun, kodeQrDariUrl());
+    simpanTiket({ akun, profil, kehadiran });
     setTahap({ nama: "tiket", akun, profil, kehadiran });
   }
 
-  async function masuk(sumber: SumberPresensi, akun: Akun) {
-    const profil = await sumber.ambilProfil(akun.email);
-    if (profil) await keTiket(sumber, akun, profil);
-    else setTahap({ nama: "form", akun });
+  function masuk(sumber: SumberPresensi, akun: Akun) {
+    return jalankan(async () => {
+      const profil = await sumber.ambilProfil(akun.email);
+      if (profil) await keTiket(sumber, akun, profil);
+      else setTahap({ nama: "form", akun });
+    });
   }
 
   if (tahap.nama === "login") return <Login onMasuk={masuk} />;
-  if (tahap.nama === "form")
+  if (tahap.nama === "galat")
+    return <LayarGalat kode={tahap.kode} onUlang={tahap.ulang} onKembali={() => setTahap({ nama: "login" })} />;
+  if (tahap.nama === "form") {
+    const { akun } = tahap;
     return (
       <FormDataSekali
-        akun={tahap.akun}
-        onSelesai={(profil) => sumberPresensi && keTiket(sumberPresensi, tahap.akun, profil)}
+        akun={akun}
+        onSelesai={(profil) =>
+          sumberPresensi &&
+          jalankan(async () => {
+            await sumberPresensi!.simpanProfil(profil);
+            await keTiket(sumberPresensi!, akun, profil);
+          })
+        }
       />
     );
+  }
   return (
-    <Tiket
-      akun={tahap.akun}
-      profil={tahap.profil}
-      kehadiran={tahap.kehadiran}
-    />
+    <>
+      <Tiket
+        akun={tahap.akun}
+        profil={tahap.profil}
+        kehadiran={tahap.kehadiran}
+      />
+      {tahap.dariSimpanan && (
+        <button
+          type="button"
+          className="ps-keluar"
+          onClick={() => {
+            hapusTiket();
+            setTahap({ nama: "login" });
+          }}
+        >
+          Bukan akunmu? Keluar
+        </button>
+      )}
+    </>
   );
 }
 
@@ -150,8 +206,7 @@ function FormDataSekali({ akun, onSelesai }: { akun: Akun; onSelesai: (p: Profil
     const profil: Profil = mahasiswa
       ? { email: akun.email, kategori, prodi: isi }
       : { email: akun.email, kategori, asal: isi };
-    await sumberPresensi?.simpanProfil(profil);
-    onSelesai(profil);
+    onSelesai(profil); // menyimpan profil + mencatat kehadiran (galat ditangani induk)
   }
 
   return (
