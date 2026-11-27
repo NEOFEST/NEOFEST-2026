@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { labelPekan } from "@/lib/presensi/hari";
 import type { Akun, Kehadiran, Profil } from "@/lib/presensi/sumber";
+import IsiMuat from "./IsiMuat";
 import LatarHutan from "./LatarHutan";
 
 // Figma: "Neofest Presence Page - Tiket/Pass Digital" (Mahasiswa ITERA / Umum),
@@ -15,11 +16,6 @@ const WARNA = {
   dosen: { nama: "oranye", qr: "#F3620F", tag: "Civitas ITERA", kategori: "Dosen/Tendik ITERA" },
   umum: { nama: "biru", qr: "#084973", tag: "Umum", kategori: "Umum" },
 } as const;
-
-/** Kecilkan teks panjang (mis. email kampus) agar tetap satu baris seperti Figma. */
-function skalaTeks(teks: string, muat: number) {
-  return Math.min(1, muat / Math.max(teks.length, 1));
-}
 
 export default function Tiket({
   akun,
@@ -96,13 +92,11 @@ export default function Tiket({
           <dl className="ps-data">
             <div>
               <dt>Nama</dt>
-              <dd className="ps-data-nama" style={{ "--ps-skala": skalaTeks(akun.nama, 22) } as React.CSSProperties}>
-                {akun.nama}
-              </dd>
+              <IsiMuat className="ps-data-nama" teks={akun.nama} />
             </div>
             <div>
               <dt>Email</dt>
-              <dd style={{ "--ps-skala": skalaTeks(akun.email, 26) } as React.CSSProperties}>{akun.email}</dd>
+              <IsiMuat teks={akun.email} />
             </div>
             <div>
               <dt>Kategori</dt>
