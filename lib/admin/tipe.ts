@@ -1,19 +1,14 @@
 import type { Kategori } from "../presensi/kategori";
 
 // Bentuk data dashboard admin. Nanti dipetakan dari tabel Supabase
-// (gerbang, kode_qr, presensi + profil); komponen hanya mengenal tipe ini.
+// (kode_qr, presensi + profil); komponen hanya mengenal tipe ini.
+// Presensi hanya di satu titik scan (tanpa gerbang): satu kode QR per hari festival.
 
 /** Tanggal kalender WIB, format YYYY-MM-DD. */
 export type Tanggal = string;
 
-export type Gerbang = {
-  id: string;
-  nama: string;
-};
-
 export type KodeQr = {
   id: string;
-  gerbangId: string;
   tanggal: Tanggal;
   /** Rahasia: jangan ditampilkan di luar halaman admin. */
   token: string;
@@ -29,7 +24,6 @@ export type Presensi = {
   nama: string;
   email: string;
   tanggal: Tanggal;
-  gerbangId: string;
   /** Waktu tercatat, ISO 8601 */
   waktu: string;
 };
@@ -38,7 +32,6 @@ export type FilterPresensi = {
   tanggal?: Tanggal;
   /** Dihitung dari email (lib/presensi/kategori), bukan kolom tersimpan. */
   kategori?: Kategori;
-  gerbangId?: string;
   /** Dicocokkan ke nama atau email, tanpa beda huruf besar/kecil. */
   cari?: string;
 };
@@ -59,9 +52,9 @@ export type Keterlibatan = {
 export interface SumberData {
   /** "contoh" = data buatan untuk pengembangan, bukan data pengunjung. */
   readonly jenis: "contoh" | "supabase";
-  daftarGerbang(): Promise<Gerbang[]>;
   /** Semua presensi yang cocok dengan filter, urut terbaru dulu. */
   daftarPresensi(filter?: FilterPresensi): Promise<Presensi[]>;
+  /** Satu kode QR per hari festival (satu titik scan). */
   daftarKodeQr(): Promise<KodeQr[]>;
   daftarKeterlibatan(): Promise<Keterlibatan[]>;
 }

@@ -1,7 +1,7 @@
 import QRCode from "qrcode";
 
 /**
- * URL yang dikodekan di QR gerbang. Halaman /presensi belum dibuat;
+ * URL yang dikodekan di QR presensi (satu titik scan, satu QR per hari). Halaman /presensi belum dibuat;
  * kalau nama parameternya berubah, ubah di sini saja.
  */
 export function urlPresensi(token: string): string {
