@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import BarGerbang from "@/components/admin/BarGerbang";
 import GrafikPerJam from "@/components/admin/GrafikPerJam";
 import KartuAngka from "@/components/admin/KartuAngka";
 import KartuKategori from "@/components/admin/KartuKategori";
@@ -33,13 +32,12 @@ export default function Halaman({ searchParams }: { searchParams: Promise<ParamU
 
 async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) {
   const sumber = await ambilSumber();
-  const [param, gerbang, presensi, keterlibatan] = await Promise.all([
+  const [param, presensi, keterlibatan] = await Promise.all([
     searchParams,
-    sumber.daftarGerbang(),
     sumber.daftarPresensi(),
     sumber.daftarKeterlibatan(),
   ]);
-  const semua = hitungRingkasan(presensi, gerbang);
+  const semua = hitungRingkasan(presensi);
 
   // Hari yang dilihat: dari URL; kalau tidak ada, hari ini (saat festival),
   // lalu hari terakhir yang sudah ada datanya, lalu hari pertama.
@@ -53,8 +51,6 @@ async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) 
 
   const presensiHari = presensi.filter((p) => p.tanggal === hari);
   const ringkasHari = semua.perHari.find((h) => h.tanggal === hari);
-  const perGerbangHari = hitungRingkasan(presensiHari, gerbang).perGerbang;
-  const namaGerbang = new Map(gerbang.map((g) => [g.id, g.nama]));
 
   return (
     <div className="space-y-8">
@@ -161,11 +157,6 @@ async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) 
           </figure>
 
           <div className="space-y-4">
-            <figure className={`${KARTU} p-4 sm:p-5`}>
-              <figcaption className={`mb-4 ${JUDUL_KARTU}`}>Per gerbang</figcaption>
-              <BarGerbang data={perGerbangHari} />
-            </figure>
-
             <section aria-labelledby="judul-terbaru" className={`${KARTU} p-4 sm:p-5`}>
               <h3 id="judul-terbaru" className={`mb-3 ${JUDUL_KARTU}`}>
                 Presensi terakhir
@@ -179,7 +170,7 @@ async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) 
                       <span className="min-w-0">
                         <span className="block truncate font-bold">{p.nama}</span>
                         <span className={`block text-xs tabular-nums ${TEKS_REDUP}`}>
-                          {labelJam(p.waktu)} · {namaGerbang.get(p.gerbangId) ?? p.gerbangId}
+                          {labelJam(p.waktu)} WIB
                         </span>
                       </span>
                       <LencanaKategori kategori={kategoriPresensi(p)} />

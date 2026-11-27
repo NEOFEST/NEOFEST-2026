@@ -58,7 +58,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <span aria-hidden="true" className="mt-0.5 font-bold">!</span>
           <span>
             <b>Data contoh.</b> Database belum terhubung: semua angka, nama, dan kode QR di halaman
-            ini buatan, bukan data pengunjung. Kode QR contoh jangan dicetak untuk gerbang.
+            ini buatan, bukan data pengunjung. Kode QR contoh jangan dicetak untuk acara.
           </span>
         </p>
       )}

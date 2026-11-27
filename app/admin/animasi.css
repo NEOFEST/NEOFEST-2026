@@ -16,7 +16,7 @@
   .adm-kartu:nth-child(5) { animation-delay: 240ms; }
   .adm-kartu:nth-child(n + 6) { animation-delay: 300ms; }
 
-  /* Bilah progres & batang gerbang tumbuh dari kiri */
+  /* Bilah progres tumbuh dari kiri */
   .adm-tumbuh-x {
     transform-origin: left center;
     animation: adm-tumbuh-x 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms backwards;

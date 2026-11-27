@@ -17,64 +17,63 @@ export default function Halaman() {
 }
 
 // BELUM: membuat, menonaktifkan, dan mengganti token QR. Butuh database.
+// Presensi hanya di satu titik scan, jadi cukup satu QR per hari festival.
 async function DaftarQr() {
   const sumber = await ambilSumber();
-  const [gerbang, kode] = await Promise.all([sumber.daftarGerbang(), sumber.daftarKodeQr()]);
-  const namaGerbang = new Map(gerbang.map((g) => [g.id, g.nama]));
+  const kode = await sumber.daftarKodeQr();
   const kartu = await Promise.all(
-    kode.map(async (k) => ({ ...k, url: urlPresensi(k.token), svg: await svgQr(urlPresensi(k.token)) })),
+    HARI_FESTIVAL.flatMap((tanggal) => kode.filter((k) => k.tanggal === tanggal)).map(async (k) => ({
+      ...k,
+      url: urlPresensi(k.token),
+      svg: await svgQr(urlPresensi(k.token)),
+    })),
   );
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-end print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <p className={`max-w-xl text-sm ${TEKS_REDUP}`}>
+          Satu titik scan, satu QR per hari. Cetak QR sesuai harinya dan pasang di meja presensi;
+          QR hari lain tidak berlaku.
+        </p>
         <TombolCetak />
       </div>
 
-      {kartu.length === 0 && <p className={`text-sm ${TEKS_REDUP}`}>Belum ada kode QR.</p>}
-
-      {HARI_FESTIVAL.map((tanggal) => {
-        const hari = kartu.filter((k) => k.tanggal === tanggal);
-        if (hari.length === 0) return null;
-        return (
-          <section key={tanggal} aria-labelledby={`qr-${tanggal}`} className="space-y-3">
-            <h2 id={`qr-${tanggal}`} className={`${FONT_JUDUL} text-xl text-[#084973] [text-shadow:0_2px_0_#fff3] sm:text-2xl print:hidden`}>
-              {labelHariKe(tanggal)} · {labelHari(tanggal)}
-            </h2>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:block">
-              {hari.map((k) => (
-                <li
-                  key={k.id}
-                  className={`${KARTU} flex flex-col items-center gap-3 p-5 text-center print:mb-0 print:h-screen print:break-after-page print:justify-center print:rounded-none print:border-0 print:shadow-none`}
+      {kartu.length === 0 ? (
+        <p className={`text-sm ${TEKS_REDUP}`}>Belum ada kode QR.</p>
+      ) : (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 print:block">
+          {kartu.map((k) => (
+            <li
+              key={k.id}
+              className={`${KARTU} flex flex-col items-center gap-3 p-5 text-center print:mb-0 print:h-screen print:break-after-page print:justify-center print:rounded-none print:border-0 print:shadow-none`}
+            >
+              <div>
+                <h2 className={`${FONT_JUDUL} text-2xl text-[#084973] print:text-5xl`}>{labelHariKe(k.tanggal)}</h2>
+                <p className={`text-sm ${TEKS_REDUP} print:text-2xl`}>
+                  {labelHari(k.tanggal)} · {labelJam(k.berlakuMulai)}–{labelJam(k.berlakuSampai)} WIB
+                </p>
+              </div>
+              <div
+                role="img"
+                aria-label={`Kode QR presensi ${labelHariKe(k.tanggal)}`}
+                className="w-48 rounded-[10px] border-2 border-dashed border-[#fecb7c] p-2 print:w-[60vmin] print:border-0"
+                // SVG dibuat oleh pustaka qrcode dari URL kita sendiri.
+                dangerouslySetInnerHTML={{ __html: k.svg }}
+              />
+              <p className={`${FONT_JUDUL} text-base text-[#f3620f] print:text-3xl`}>Pindai untuk presensi NEOFEST 2026</p>
+              <div className="flex w-full flex-col items-center gap-1.5 text-xs print:hidden">
+                <span
+                  className={`rounded-full px-2.5 py-0.5 font-bold ring-1 ${k.aktif ? "bg-[#e9f7ee] text-[#0f7a3a] ring-[#0f7a3a]/30" : "bg-[#f3eee8] text-[#6b5544] ring-[#6b5544]/30"}`}
                 >
-                  <div>
-                    <p className="text-lg font-bold text-[#084973] print:text-3xl">{namaGerbang.get(k.gerbangId) ?? k.gerbangId}</p>
-                    <p className={`text-sm ${TEKS_REDUP}`}>
-                      {labelHari(k.tanggal)} · {labelJam(k.berlakuMulai)}–{labelJam(k.berlakuSampai)} WIB
-                    </p>
-                  </div>
-                  <div
-                    role="img"
-                    aria-label={`Kode QR presensi ${namaGerbang.get(k.gerbangId) ?? ""}`}
-                    className="w-48 rounded-[10px] border-2 border-dashed border-[#fecb7c] p-2 print:w-[60vmin] print:border-0"
-                    // SVG dibuat oleh pustaka qrcode dari URL kita sendiri.
-                    dangerouslySetInnerHTML={{ __html: k.svg }}
-                  />
-                  <p className={`${FONT_JUDUL} text-base text-[#f3620f] print:text-3xl`}>Pindai untuk presensi NEOFEST 2026</p>
-                  <div className="flex w-full flex-col items-center gap-1.5 text-xs print:hidden">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 font-bold ring-1 ${k.aktif ? "bg-[#e9f7ee] text-[#0f7a3a] ring-[#0f7a3a]/30" : "bg-[#f3eee8] text-[#6b5544] ring-[#6b5544]/30"}`}
-                    >
-                      {k.aktif ? "● Aktif" : "○ Nonaktif"}
-                    </span>
-                    <code className={`max-w-full font-[JetBrains_Mono,monospace] break-all ${TEKS_REDUP}`}>{k.url}</code>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+                  {k.aktif ? "● Aktif" : "○ Nonaktif"}
+                </span>
+                <code className={`max-w-full font-[JetBrains_Mono,monospace] break-all ${TEKS_REDUP}`}>{k.url}</code>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

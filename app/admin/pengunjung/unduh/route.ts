@@ -9,10 +9,7 @@ export async function GET(request: NextRequest) {
   if (!sumber) return new Response("Not Found", { status: 404 });
 
   const filter = filterDariParam(Object.fromEntries(request.nextUrl.searchParams));
-  const [gerbang, presensi] = await Promise.all([
-    sumber.daftarGerbang(),
-    sumber.daftarPresensi(filter),
-  ]);
+  const presensi = await sumber.daftarPresensi(filter);
 
   const nama = [
     "presensi-neofest",
@@ -22,7 +19,7 @@ export async function GET(request: NextRequest) {
     .filter(Boolean)
     .join("-");
 
-  return new Response(presensiKeCsv(presensi, gerbang), {
+  return new Response(presensiKeCsv(presensi), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="${nama}.csv"`,

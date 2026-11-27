@@ -1,6 +1,6 @@
 import { tentukanKategori, type Kategori } from "../presensi/kategori";
 import { HARI_FESTIVAL, jamWib } from "./festival";
-import type { FilterPresensi, Gerbang, Presensi, Tanggal } from "./tipe";
+import type { FilterPresensi, Presensi, Tanggal } from "./tipe";
 
 /** Kategori pengunjung dari email akun Google (aturan sama dengan halaman presensi). */
 export function kategoriPresensi(p: Pick<Presensi, "email">): Kategori {
@@ -13,19 +13,14 @@ export type Ringkasan = {
   /** Pengunjung unik (per email) per kategori, semua hari. */
   perKategori: Record<Kategori, number>;
   perHari: { tanggal: Tanggal; jumlah: number; mahasiswa: number; dosen: number; umum: number }[];
-  perGerbang: { gerbang: Gerbang; jumlah: number }[];
 };
 
 /**
  * Agregasi di memori. Cukup untuk ribuan baris; kalau data membesar,
  * pindahkan ke view/RPC Supabase dengan bentuk keluaran yang sama.
  */
-export function hitungRingkasan(
-  presensi: Presensi[],
-  gerbang: Gerbang[],
-): Ringkasan {
+export function hitungRingkasan(presensi: Presensi[]): Ringkasan {
   const perHari = new Map(HARI_FESTIVAL.map((t) => [t, { jumlah: 0, mahasiswa: 0, dosen: 0, umum: 0 }]));
-  const perGerbang = new Map<string, number>(gerbang.map((g) => [g.id, 0]));
   const unik = new Map<string, Kategori>();
 
   for (const p of presensi) {
@@ -35,9 +30,6 @@ export function hitungRingkasan(
     if (hari) {
       hari.jumlah += 1;
       hari[kategori] += 1;
-    }
-    if (perGerbang.has(p.gerbangId)) {
-      perGerbang.set(p.gerbangId, perGerbang.get(p.gerbangId)! + 1);
     }
   }
 
@@ -50,7 +42,6 @@ export function hitungRingkasan(
       umum: [...unik.values()].filter((k) => k === "umum").length,
     },
     perHari: [...perHari].map(([tanggal, h]) => ({ tanggal, ...h })),
-    perGerbang: gerbang.map((g) => ({ gerbang: g, jumlah: perGerbang.get(g.id)! })),
   };
 }
 
@@ -119,7 +110,6 @@ export function saringPresensi(
   return presensi.filter(
     (p) =>
       (!filter.tanggal || p.tanggal === filter.tanggal) &&
-      (!filter.gerbangId || p.gerbangId === filter.gerbangId) &&
       (!filter.kategori || kategoriPresensi(p) === filter.kategori) &&
       (!cari ||
         p.nama.toLowerCase().includes(cari) ||
