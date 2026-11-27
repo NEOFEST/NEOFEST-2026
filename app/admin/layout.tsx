@@ -21,9 +21,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/*
         Latar seperti halaman Program (Figma "Festival Sky"): lukisan langit biru ke
         kuning keemasan + garis awan putih. Menempel di layar (tidak ikut scroll),
-        jadi kartu putih tetap terbaca di atasnya.
+        jadi kartu putih tetap terbaca di atasnya. m-0: space-y di pembungkus memberi
+        margin bawah yang membuat latar berhenti sebelum bawah layar (garis putih).
       */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 bg-[#fde796] print:hidden">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 m-0 bg-[#fde796] print:hidden">
         <Image src="/admin/langit.webp" alt="" fill priority sizes="100vw" className="object-cover object-top" />
         <Image src="/admin/awan-garis.svg" alt="" width={1288} height={3309} className="absolute top-[18%] left-1/2 h-auto w-[140vw] max-w-none -translate-x-1/2 opacity-70 sm:w-[110vw]" />
       </div>
