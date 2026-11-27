@@ -100,3 +100,17 @@ export const sumberContoh: SumberData = {
     return KETERLIBATAN;
   },
 };
+
+/** Pratinjau "belum ada presensi" (sebelum festival / database baru). */
+export const sumberKosong: SumberData = {
+  jenis: "contoh",
+  async daftarPresensi() {
+    return [];
+  },
+  async daftarKodeQr() {
+    return [];
+  },
+  async daftarKeterlibatan() {
+    return KETERLIBATAN.map((k) => ({ ...k, terlibat: 0 }));
+  },
+};
