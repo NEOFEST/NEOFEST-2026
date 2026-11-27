@@ -21,7 +21,7 @@ export default function KartuKeterlibatan({ data, target }: { data: Keterlibatan
       <div className="flex items-start justify-between gap-2">
         <p className={`text-sm ${TEKS_REDUP}`}>{JUDUL[data.jenis]}</p>
         <span
-          className={`adm-pop rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ring-1 ${tercapai ? "bg-[#e9f7ee] text-[#0f7a3a] ring-[#0f7a3a]/30" : "bg-[#fff0e6] text-[#c24a06] ring-[#f3620f]/40"}`}
+          className={`adm-pop rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ring-1 ${tercapai ? "bg-[#e9f7ee] text-[#0f7a3a] ring-[#0f7a3a]/30" : "bg-[#fff0e6] text-[#ba4808] ring-[#f3620f]/40"}`}
         >
           {tercapai ? "Target tercapai" : "Belum tercapai"}
         </span>
