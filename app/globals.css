@@ -50,3 +50,27 @@ body {
 }
 
 .footer-design { position: relative; overflow: hidden; margin-top: -24px; padding-top: 24px; border-radius: 0; border: 0 !important; }
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(8, 73, 115, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(8, 73, 115, 0.52);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(8, 73, 115, 0.35) transparent;
+  }
+}
