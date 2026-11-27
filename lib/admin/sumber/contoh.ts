@@ -1,9 +1,9 @@
 // DATA CONTOH untuk mengembangkan dashboard sebelum database siap.
-// Semua nama, email, dan token di sini buatan: bukan data pengunjung
-// dan bukan kode QR asli. Dibuat dari seed tetap supaya hasilnya selalu sama.
-import { HARI_FESTIVAL } from "../festival";
+// Semua nama dan email di sini buatan: bukan data pengunjung
+// asli. Dibuat dari seed tetap supaya hasilnya selalu sama.
+import { HARI_FESTIVAL, tanggalWib } from "../festival";
 import { saringPresensi } from "../ringkasan";
-import type { Keterlibatan, KodeQr, Presensi, SumberData } from "../tipe";
+import type { HasilScan, Keterlibatan, Presensi, SumberData } from "../tipe";
 
 function acak(seed: number) {
   // mulberry32
@@ -64,17 +64,7 @@ function buatData() {
   });
   presensi.sort((a, b) => b.waktu.localeCompare(a.waktu));
 
-  // Satu titik scan: satu kode QR per hari festival.
-  const kodeQr: KodeQr[] = HARI_FESTIVAL.map((tanggal) => ({
-    id: tanggal,
-    tanggal,
-    token: `contoh-${Math.floor(r() * 2 ** 32).toString(16).padStart(8, "0")}`,
-    berlakuMulai: new Date(`${tanggal}T07:00:00+07:00`).toISOString(),
-    berlakuSampai: new Date(`${tanggal}T22:00:00+07:00`).toISOString(),
-    aktif: true,
-  }));
-
-  return { presensi, kodeQr };
+  return { presensi };
 }
 
 // Angka buatan (termasuk jumlah total). Jumlah prodi, UKM, dan komunitas yang
@@ -85,6 +75,31 @@ const KETERLIBATAN: Keterlibatan[] = [
   { jenis: "komunitas", terlibat: 9, total: 15 },
 ];
 
+// Scan mode contoh: kode berawalan CONTOH- atau PRATINJAU- (tiket pratinjau
+// halaman presensi) dianggap tiket hari ini; CONTOH-HARILAIN = tiket hari lain;
+// selain itu tidak valid. Hanya di memori server, tidak masuk ke daftar.
+const terpindai = new Map<string, Presensi>();
+
+export function scanContoh(kode: string, sekarang = new Date()): HasilScan {
+  const k = kode.trim().toUpperCase();
+  const tanggal = tanggalWib(sekarang);
+  if (k === "CONTOH-HARILAIN") return { status: "hari-lain", tanggal: HARI_FESTIVAL[0] };
+  if (!/^(CONTOH|PRATINJAU)-[A-Z0-9-]{1,60}$/.test(k)) return { status: "tidak-valid" };
+  const kunci = `${tanggal}|${k}`;
+  const lama = terpindai.get(kunci);
+  if (lama) return { status: "sudah", presensi: lama };
+  const n = terpindai.size + 1;
+  const presensi: Presensi = {
+    id: kunci,
+    nama: `Peserta Contoh ${n}`,
+    email: `peserta.contoh${n}@example.com`,
+    tanggal,
+    waktu: sekarang.toISOString(),
+  };
+  terpindai.set(kunci, presensi);
+  return { status: "berhasil", presensi };
+}
+
 let cache: ReturnType<typeof buatData> | undefined;
 const data = () => (cache ??= buatData());
 
@@ -93,8 +108,8 @@ export const sumberContoh: SumberData = {
   async daftarPresensi(filter) {
     return saringPresensi(data().presensi, filter);
   },
-  async daftarKodeQr() {
-    return data().kodeQr;
+  async catatScan(kode) {
+    return scanContoh(kode);
   },
   async daftarKeterlibatan() {
     return KETERLIBATAN;
@@ -107,8 +122,8 @@ export const sumberKosong: SumberData = {
   async daftarPresensi() {
     return [];
   },
-  async daftarKodeQr() {
-    return [];
+  async catatScan(kode) {
+    return scanContoh(kode);
   },
   async daftarKeterlibatan() {
     return KETERLIBATAN.map((k) => ({ ...k, terlibat: 0 }));

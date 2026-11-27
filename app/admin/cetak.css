@@ -1,4 +1,4 @@
-/* Saat mencetak halaman admin (mis. kode QR), sembunyikan navbar dan footer situs. */
+/* Saat mencetak halaman admin, sembunyikan navbar dan footer situs. */
 @media print {
   body > header,
   body > footer {
