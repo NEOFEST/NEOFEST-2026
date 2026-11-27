@@ -1,4 +1,5 @@
-/* Layar galat presensi (LayarGalat.tsx) + petunjuk & tombol "Keluar" di bawah tiket.
+/* Layar galat presensi (LayarGalat.tsx), petunjuk & tombol "Keluar" di bawah tiket,
+   dan nama/email tiket yang sangat panjang (IsiMuat.tsx).
    Kartu, judul, kupu, dan tombol memakai gaya form di presensi.css. */
 
 .ps-galat-kartu {
@@ -91,6 +92,19 @@
 /* Ruang untuk .ps-bawah supaya tidak menutupi tiket di layar pendek. */
 .ps-layar--tiket .ps-tiket-isi {
   padding-bottom: 96px;
+}
+
+/* Kolom isi tiket tetap selebar desain (item grid tidak ikut melebar
+   mengikuti teks), supaya IsiMuat bisa mengukur apakah teksnya muat. */
+.ps-data dd {
+  min-width: 0;
+}
+
+/* Nama/email ekstrem panjang: turun baris daripada mengecil tak terbaca. */
+.ps-data dd.ps-data-bungkus {
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.2;
 }
 
 @media (max-width: 767px) {
