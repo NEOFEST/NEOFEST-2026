@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useEffect, useId, useState } from "react";
 import { PRODI_ITERA, UNIT_NON_PRODI } from "@/content/prodi";
-import { adalahKodeGalat, jenisGalat, type KodeGalat } from "@/lib/presensi/galat";
+import { jenisGalat, type KodeGalat } from "@/lib/presensi/galat";
 import { adalahCivitas, normalisasiEmail, tentukanKategori } from "@/lib/presensi/kategori";
+import { layarPratinjau, sumberPratinjau } from "@/lib/presensi/pratinjau";
 import { ambilTiket, hapusTiket, simpanTiket } from "@/lib/presensi/simpanan";
 import { sumberPresensi, type Akun, type Kehadiran, type Profil, type SumberPresensi } from "@/lib/presensi/sumber";
 import LatarHutan from "./LatarHutan";
@@ -38,15 +39,18 @@ export default function Presensi() {
   }, []);
 
   // Tiket hari ini yang tersimpan di perangkat, atau (hanya `npm run dev`)
-  // pratinjau layar galat: /presensi?pratinjau=galat-bukan-hari-festival dst.
+  // layar pratinjau: ?pratinjau=form-*, tiket-*, galat-* (lib/presensi/pratinjau.ts).
   useEffect(() => {
-    // Awalan "galat-" wajib: ?pratinjau=umum dipakai pratinjau akun (bukan galat "umum").
-    const pratinjau = new URLSearchParams(window.location.search).get("pratinjau")?.match(/^galat-(.+)$/)?.[1];
+    const p = layarPratinjau();
     const tersimpan = ambilTiket();
     const awal: Tahap | null =
-      process.env.NODE_ENV === "development" && adalahKodeGalat(pratinjau)
-        ? { nama: "galat", kode: pratinjau, ulang: () => setTahap({ nama: "login" }) }
-        : tersimpan && { nama: "tiket", ...tersimpan, dariSimpanan: true };
+      p?.layar === "galat"
+        ? { nama: "galat", kode: p.kode, ulang: () => setTahap({ nama: "login" }) }
+        : p?.layar === "form"
+          ? { nama: "form", akun: p.akun }
+          : p?.layar === "tiket"
+            ? { nama: "tiket", akun: p.akun, profil: p.profil, kehadiran: p.kehadiran, dariSimpanan: true }
+            : tersimpan && { nama: "tiket", ...tersimpan, dariSimpanan: true };
     if (!awal) return;
     const id = requestAnimationFrame(() => setTahap(awal));
     return () => cancelAnimationFrame(id);
@@ -83,13 +87,14 @@ export default function Presensi() {
     return (
       <FormDataSekali
         akun={akun}
-        onSelesai={(profil) =>
-          sumberPresensi &&
-          jalankan(async () => {
-            await sumberPresensi!.simpanProfil(profil);
-            await keTiket(sumberPresensi!, akun, profil);
-          })
-        }
+        onSelesai={(profil) => {
+          const sumber = sumberAktif();
+          if (sumber)
+            jalankan(async () => {
+              await sumber.simpanProfil(profil);
+              await keTiket(sumber, akun, profil);
+            });
+        }}
       />
     );
   }
@@ -119,6 +124,11 @@ export default function Presensi() {
   );
 }
 
+/** Sumber data asli; saat `npm run dev` bisa diganti pratinjau (?pratinjau=...). */
+function sumberAktif(): SumberPresensi | null {
+  return sumberPresensi ?? sumberPratinjau();
+}
+
 /* ---------------------------------- Login --------------------------------- */
 
 function Login({ onMasuk }: { onMasuk: (sumber: SumberPresensi, akun: Akun) => void }) {
@@ -127,14 +137,15 @@ function Login({ onMasuk }: { onMasuk: (sumber: SumberPresensi, akun: Akun) => v
 
   async function klikLogin() {
     // Backend belum ada: tampilkan pesan, jangan pura-pura berhasil.
-    if (!sumberPresensi) {
+    const sumber = sumberAktif();
+    if (!sumber) {
       setPesan("Login Google belum aktif. Fitur presensi sedang disiapkan panitia.");
       return;
     }
     setMemuat(true);
     try {
-      const akun = await sumberPresensi.masukGoogle();
-      if (akun) onMasuk(sumberPresensi, { ...akun, email: normalisasiEmail(akun.email) });
+      const akun = await sumber.masukGoogle();
+      if (akun) onMasuk(sumber, { ...akun, email: normalisasiEmail(akun.email) });
     } catch {
       setPesan("Login Google gagal. Coba lagi.");
     } finally {
