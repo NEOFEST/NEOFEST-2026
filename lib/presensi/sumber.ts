@@ -22,11 +22,17 @@ export type Profil = {
   asal?: string;
 };
 
-/** Satu presensi = satu akun per hari festival (PS-04). */
+/**
+ * Tiket harian peserta (PS-04): satu akun satu tiket per hari festival.
+ * Kehadiran baru TERCATAT saat panitia memindai QR tiket ini di /admin/scan.
+ */
 export type Kehadiran = {
-  /** Isi kode QR di tiket. Nanti dibuat backend (mis. id baris attendances). */
+  /**
+   * Isi kode QR di tiket. Dibuat backend: acak/sulit ditebak, unik, dan hanya
+   * berlaku untuk `hari` itu (QR berbeda tiap hari).
+   */
   kode: string;
-  /** Waktu tercatat, ISO 8601. */
+  /** Waktu tiket dibuat, ISO 8601. */
   waktu: string;
   hari: HariFestival;
 };
@@ -38,14 +44,11 @@ export interface SumberPresensi {
   ambilProfil(email: string): Promise<Profil | null>;
   simpanProfil(profil: Profil): Promise<void>;
   /**
-   * Catat kehadiran hari ini; bila sudah tercatat, kembalikan yang lama (PS-04).
-   * `kodeQr` = token dari QR presensi (`/presensi?k=...`, lib/admin/qr.ts di
-   * branch dashboard). Presensi hanya di satu titik scan dengan satu QR per hari;
-   * backend wajib memeriksa token itu (milik hari ini dan masih berlaku) supaya
-   * presensi hanya bisa dilakukan di lokasi. null bila halaman dibuka tanpa
-   * memindai QR.
+   * Tiket hari ini: dibuat bila belum ada, atau kembalikan yang sudah ada.
+   * Peserta tidak memindai QR apa pun; panitia yang memindai QR tiket peserta.
+   * Lempar GalatPresensi("bukan-hari-festival") di luar hari festival (WIB).
    */
-  catatKehadiran(akun: Akun, kodeQr: string | null): Promise<Kehadiran>;
+  tiketHariIni(akun: Akun): Promise<Kehadiran>;
 }
 
 /**

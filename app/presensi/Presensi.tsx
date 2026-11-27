@@ -12,10 +12,12 @@ import LatarHutan from "./LatarHutan";
 import LayarGalat from "./LayarGalat";
 import Tiket from "./Tiket";
 
-// Alur: Login → (pengguna baru) Form data satu kali → Tiket/pass digital.
+// Alur: Login → (pengguna baru) Form data satu kali → Tiket/pass digital berisi
+// QR harian. Peserta tidak memindai apa pun: panitia memindai QR tiket ini di
+// /admin/scan, dan saat itulah kehadiran tercatat.
 // Pengguna yang profilnya sudah ada langsung ke tiket. Tiket hari ini disimpan
 // di perangkat, jadi membuka /presensi lagi langsung menampilkan tiketnya.
-// Kalau ada yang gagal (QR salah, internet putus, ...) tampil LayarGalat.
+// Kalau ada yang gagal (bukan hari festival, internet putus, ...) tampil LayarGalat.
 type Tahap =
   | { nama: "login" }
   | { nama: "form"; akun: Akun }
@@ -37,7 +39,7 @@ export default function Presensi() {
   }, []);
 
   // Tiket hari ini yang tersimpan di perangkat, atau (hanya `npm run dev`)
-  // pratinjau layar galat: /presensi?pratinjau=galat-qr-kedaluwarsa dst.
+  // pratinjau layar galat: /presensi?pratinjau=galat-bukan-hari-festival dst.
   useEffect(() => {
     // Awalan "galat-" wajib: ?pratinjau=umum dipakai pratinjau akun (bukan galat "umum").
     const pratinjau = new URLSearchParams(window.location.search).get("pratinjau")?.match(/^galat-(.+)$/)?.[1];
@@ -61,7 +63,7 @@ export default function Presensi() {
   }
 
   async function keTiket(sumber: SumberPresensi, akun: Akun, profil: Profil) {
-    const kehadiran = await sumber.catatKehadiran(akun, kodeQrDariUrl());
+    const kehadiran = await sumber.tiketHariIni(akun);
     simpanTiket({ akun, profil, kehadiran });
     setTahap({ nama: "tiket", akun, profil, kehadiran });
   }
@@ -100,18 +102,21 @@ export default function Presensi() {
         profil={tahap.profil}
         kehadiran={tahap.kehadiran}
       />
-      {tahap.dariSimpanan && (
-        <button
-          type="button"
-          className="ps-keluar"
-          onClick={() => {
-            hapusTiket();
-            setTahap({ nama: "login" });
-          }}
-        >
-          Bukan akunmu? Keluar
-        </button>
-      )}
+      <div className="ps-bawah">
+        <p className="ps-petunjuk">Tunjukkan QR ini ke panitia</p>
+        {tahap.dariSimpanan && (
+          <button
+            type="button"
+            className="ps-keluar"
+            onClick={() => {
+              hapusTiket();
+              setTahap({ nama: "login" });
+            }}
+          >
+            Bukan akunmu? Keluar
+          </button>
+        )}
+      </div>
     </>
   );
 }
@@ -148,12 +153,6 @@ function percikBintang(tombol: HTMLElement) {
     s.addEventListener("animationend", () => s.remove());
     tombol.appendChild(s);
   }
-}
-
-/** Token QR presensi dari URL (`/presensi?k=...`), atau null bila dibuka tanpa QR. */
-function kodeQrDariUrl(): string | null {
-  const k = new URLSearchParams(window.location.search).get("k")?.trim();
-  return k ? k.slice(0, 200) : null;
 }
 
 /* ---------------------------------- Login --------------------------------- */
