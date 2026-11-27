@@ -1,9 +1,9 @@
 // DATA CONTOH untuk mengembangkan dashboard sebelum database siap.
-// Semua nama, email, gerbang, dan token di sini buatan: bukan data pengunjung
+// Semua nama, email, dan token di sini buatan: bukan data pengunjung
 // dan bukan kode QR asli. Dibuat dari seed tetap supaya hasilnya selalu sama.
 import { HARI_FESTIVAL } from "../festival";
 import { saringPresensi } from "../ringkasan";
-import type { Gerbang, Keterlibatan, KodeQr, Presensi, SumberData } from "../tipe";
+import type { Keterlibatan, KodeQr, Presensi, SumberData } from "../tipe";
 
 function acak(seed: number) {
   // mulberry32
@@ -15,12 +15,6 @@ function acak(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-const GERBANG: Gerbang[] = [
-  { id: "contoh-a", nama: "Gerbang Contoh A" },
-  { id: "contoh-b", nama: "Gerbang Contoh B" },
-  { id: "contoh-c", nama: "Gerbang Contoh C" },
-];
 
 // Bobot kedatangan per jam (08-21 WIB): ramai pagi menjelang siang dan sore.
 const BOBOT_JAM = [3, 6, 9, 8, 5, 4, 5, 7, 9, 8, 6, 4, 3, 2];
@@ -64,24 +58,21 @@ function buatData() {
           umum: `contoh${kode}@example.com`,
         }[jenis],
         tanggal,
-        gerbangId: GERBANG[r() < 0.5 ? 0 : r() < 0.6 ? 1 : 2].id,
         waktu: waktu.toISOString(),
       });
     }
   });
   presensi.sort((a, b) => b.waktu.localeCompare(a.waktu));
 
-  const kodeQr: KodeQr[] = HARI_FESTIVAL.flatMap((tanggal) =>
-    GERBANG.map((g) => ({
-      id: `${tanggal}-${g.id}`,
-      gerbangId: g.id,
-      tanggal,
-      token: `contoh-${Math.floor(r() * 2 ** 32).toString(16).padStart(8, "0")}`,
-      berlakuMulai: new Date(`${tanggal}T07:00:00+07:00`).toISOString(),
-      berlakuSampai: new Date(`${tanggal}T22:00:00+07:00`).toISOString(),
-      aktif: true,
-    })),
-  );
+  // Satu titik scan: satu kode QR per hari festival.
+  const kodeQr: KodeQr[] = HARI_FESTIVAL.map((tanggal) => ({
+    id: tanggal,
+    tanggal,
+    token: `contoh-${Math.floor(r() * 2 ** 32).toString(16).padStart(8, "0")}`,
+    berlakuMulai: new Date(`${tanggal}T07:00:00+07:00`).toISOString(),
+    berlakuSampai: new Date(`${tanggal}T22:00:00+07:00`).toISOString(),
+    aktif: true,
+  }));
 
   return { presensi, kodeQr };
 }
@@ -99,9 +90,6 @@ const data = () => (cache ??= buatData());
 
 export const sumberContoh: SumberData = {
   jenis: "contoh",
-  async daftarGerbang() {
-    return GERBANG;
-  },
   async daftarPresensi(filter) {
     return saringPresensi(data().presensi, filter);
   },
