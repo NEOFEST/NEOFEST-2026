@@ -77,7 +77,20 @@ async function buatPembaca(): Promise<Pembaca> {
   };
 }
 
-export default function PemindaiQr({ contoh }: { contoh: boolean }) {
+/** Pratinjau (?pratinjau=hasil, hanya npm run dev): keempat jenis hasil scan sekaligus. */
+function riwayatContoh(): Catatan[] {
+  // Waktu tetap (Day 1, WIB) supaya render server dan browser sama.
+  const jam = (hhmm: string) => new Date(`2026-12-04T${hhmm}:00+07:00`);
+  const orang = (nama: string, email: string, hhmm: string) => ({ id: email, nama, email, tanggal: "2026-12-04", waktu: jam(hhmm).toISOString() });
+  return [
+    { id: 4, kode: "CONTOH-1", waktu: jam("10:15"), hasil: { status: "berhasil", presensi: orang("Rey Pratinjau", "rey.126135400@student.itera.ac.id", "10:15") } },
+    { id: 3, kode: "CONTOH-2", waktu: jam("10:14"), hasil: { status: "sudah", presensi: orang("Budi Pratinjau", "budi.pratinjau@itera.ac.id", "09:32") } },
+    { id: 2, kode: "CONTOH-HARILAIN", waktu: jam("10:13"), hasil: { status: "hari-lain", tanggal: "2026-12-05" } },
+    { id: 1, kode: "https://bukan-tiket.example", waktu: jam("10:12"), hasil: { status: "tidak-valid" } },
+  ];
+}
+
+export default function PemindaiQr({ contoh, pratinjauHasil = false }: { contoh: boolean; pratinjauHasil?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const kanvasRef = useRef<HTMLCanvasElement | null>(null);
   const aliranRef = useRef<MediaStream | null>(null);
@@ -85,7 +98,7 @@ export default function PemindaiQr({ contoh }: { contoh: boolean }) {
   const prosesRef = useRef<(kode: string) => void>(() => {});
   const hasilRef = useRef<HTMLDivElement>(null);
   const [kamera, setKamera] = useState<"mati" | "menyiapkan" | "menyala" | "ditolak" | "tidak-ada">("mati");
-  const [riwayat, setRiwayat] = useState<Catatan[]>([]);
+  const [riwayat, setRiwayat] = useState<Catatan[]>(() => (pratinjauHasil ? riwayatContoh() : []));
   const [memproses, setMemproses] = useState(false);
   const [manual, setManual] = useState("");
 
