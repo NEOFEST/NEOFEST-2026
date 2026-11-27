@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { presensiKeCsv, selCsv } from "./csv";
-import { HARI_FESTIVAL, jamWib, labelHari, labelHariKe, tanggalWib } from "./festival";
+import { jamWib, labelHari, labelHariKe, tanggalWib } from "./festival";
 import { filterDariParam, filterKeParam, halamanDariParam } from "./filter";
 import {
   hitungPerJam,
@@ -12,7 +12,7 @@ import {
   saringPresensi,
   skalaRapi,
 } from "./ringkasan";
-import { sumberContoh } from "./sumber/contoh";
+import { scanContoh, sumberContoh } from "./sumber/contoh";
 import type { Presensi } from "./tipe";
 
 function p(id: string, tanggal: string, jam: string, email = `${id}@x.id`): Presensi {
@@ -135,10 +135,24 @@ describe("sumber contoh", () => {
     ).toBe(true);
     // ketiga kategori ada supaya kartu dan grafik per kategori bisa dicoba
     expect(new Set(semua.map(kategoriPresensi)).size).toBe(3);
-    const qr = await sumberContoh.daftarKodeQr();
-    expect(qr.every((k) => k.token.startsWith("contoh-"))).toBe(true);
-    // satu titik scan: tepat satu QR per hari festival
-    expect(qr.map((k) => k.tanggal)).toEqual([...HARI_FESTIVAL]);
+  });
+});
+
+describe("scan QR tiket (mode contoh)", () => {
+  const jam = new Date("2026-12-04T03:00:00Z"); // 10.00 WIB Day 1
+  it("tercatat sekali per hari, ulangan = sudah presensi", () => {
+    const a = scanContoh("contoh-uji1", jam);
+    expect(a.status).toBe("berhasil");
+    const b = scanContoh(" CONTOH-UJI1 ", new Date("2026-12-04T05:00:00Z"));
+    expect(b).toEqual({ status: "sudah", presensi: a.status === "berhasil" ? a.presensi : null });
+    expect(scanContoh("CONTOH-UJI1", new Date("2026-12-05T03:00:00Z")).status).toBe("berhasil"); // hari berikutnya
+  });
+
+  it("menolak kode asing dan tiket hari lain", () => {
+    expect(scanContoh("https://contoh.com", jam)).toEqual({ status: "tidak-valid" });
+    expect(scanContoh("", jam)).toEqual({ status: "tidak-valid" });
+    expect(scanContoh("CONTOH-HARILAIN", jam).status).toBe("hari-lain");
+    expect(scanContoh("PRATINJAU-1764800000000", jam).status).toBe("berhasil");
   });
 });
 
