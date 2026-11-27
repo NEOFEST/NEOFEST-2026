@@ -20,7 +20,7 @@ export default function NavAdmin() {
               <Link
                 href={href}
                 aria-current={aktif ? "page" : undefined}
-                className="block rounded-[10px] px-4 py-2 text-center font-bold whitespace-nowrap text-[#084973] transition-colors hover:bg-[#fecb7c]/50 aria-[current=page]:bg-[#f3620f] aria-[current=page]:text-white aria-[current=page]:shadow-[0_3px_0_#b84506]"
+                className="block rounded-[10px] px-4 py-2 text-center font-bold whitespace-nowrap text-[#084973] transition-colors hover:bg-[#fecb7c]/50 aria-[current=page]:bg-[#ba4808] aria-[current=page]:text-white aria-[current=page]:shadow-[0_3px_0_#7f3104]"
               >
                 {label}
               </Link>

@@ -22,7 +22,9 @@ export const TOMBOL_UTAMA = `${TOMBOL} bg-[#084973] text-white shadow-[0_3px_0_#
 export const TOMBOL_KUNING = `${TOMBOL} bg-linear-to-b from-[#ffc20a] to-[#cc9900] text-[#084973] shadow-[0_3px_0_#9a7400] hover:brightness-105`;
 
 /** Aksi sekunder (Perbarui, Reset). */
-export const TOMBOL_GARIS = `${TOMBOL} border-2 border-[#f3620f] bg-white text-[#f3620f] hover:bg-[#fff4ea]`;
+// Teks oranye kecil memakai #ba4808 (oranye NEOFEST sedikit lebih tua) supaya
+// kontrasnya ≥ 4,5:1 (WCAG AA); garis/batang/hiasan tetap #f3620f.
+export const TOMBOL_GARIS = `${TOMBOL} border-2 border-[#f3620f] bg-white text-[#ba4808] hover:bg-[#fff4ea]`;
 
 export const KOLOM_ISIAN =
   "w-full rounded-[10px] border-2 border-[#fecb7c] bg-[#fffaf0] px-3 py-2 text-[#1c1917] placeholder:text-[#a08872] focus:border-[#f3620f] focus:outline-none";
@@ -31,7 +33,7 @@ export const LABEL_ISIAN = "text-xs font-bold uppercase tracking-wider text-[#08
 
 /** Warna per kategori pengunjung, dipakai di kartu, grafik, dan lencana. */
 export const WARNA_KATEGORI = {
-  mahasiswa: { batang: "bg-[#f3620f]", lencana: "bg-[#fff0e6] text-[#c24a06] ring-[#f3620f]/40" },
+  mahasiswa: { batang: "bg-[#f3620f]", lencana: "bg-[#fff0e6] text-[#ba4808] ring-[#f3620f]/40" },
   dosen: { batang: "bg-[#e0a800]", lencana: "bg-[#fff6d6] text-[#7a5800] ring-[#e0a800]/50" },
   umum: { batang: "bg-[#084973]", lencana: "bg-[#e6f0f7] text-[#084973] ring-[#084973]/30" },
 } as const;

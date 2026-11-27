@@ -29,7 +29,7 @@ export default function KartuAngka({
         <AngkaNaik nilai={nilai} />
       </p>
       {keterangan && (
-        <p className={`mt-1 text-xs ${sorot ? "font-bold text-[#f3620f]" : TEKS_REDUP}`}>{keterangan}</p>
+        <p className={`mt-1 text-xs ${sorot ? "font-bold text-[#ba4808]" : TEKS_REDUP}`}>{keterangan}</p>
       )}
     </div>
   );
