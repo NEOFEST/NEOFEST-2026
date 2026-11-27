@@ -22,7 +22,7 @@ const TENGAH_H = "xl:absolute xl:left-1/2 xl:-translate-x-1/2";
 const NILAI = [
   {
     judul: "Eksplorasi",
-    isi: "Semangat tanpa batas dalam membedah rasa ingin tahu. Mendorong keterbukaan untuk menguji hipotesis, menembus batas laboratorium, dan menyuguhkan keilmuan sains- teknologi dalam bentuk aplikasi nyata.",
+    isi: "Semangat tanpa batas dalam membedah rasa ingin tahu. Mendorong keterbukaan untuk menguji hipotesis, menembus batas laboratorium, dan menyuguhkan keilmuan sains-teknologi dalam bentuk aplikasi nyata.",
     gambar: "/tentang/batu-eksplorasi.svg",
     warna: "text-[#ffc20a]",
     judulX: "53.98%",
@@ -31,7 +31,7 @@ const NILAI = [
   },
   {
     judul: "Kreasi",
-    isi: "Kemampuan mengubah konsep abstrak menjadi karya yang terstruktur. Mengapresiasi keberanian berwirausaha secara oisinal, fabrikasi purwarupa mandiri, dan solusi produk kreatif yang dapat dipasarkan.",
+    isi: "Kemampuan mengubah konsep abstrak menjadi karya yang terstruktur. Mengapresiasi keberanian berwirausaha secara orisinal, fabrikasi purwarupa mandiri, dan solusi produk kreatif yang dapat dipasarkan.",
     gambar: "/tentang/batu-kreasi.svg",
     warna: "text-[#084973]",
     judulX: "49.93%",
@@ -62,7 +62,7 @@ const MISI = [
     lebarIsi: "xl:w-[316px]",
   },
   {
-    isi: "Mengapresiasi karya, prestasi, dan bakat mahasiswa melalui pameran, kompetisi, pertunjukkan, serta penghargaan",
+    isi: "Mengapresiasi karya, prestasi, dan bakat mahasiswa melalui pameran, kompetisi, pertunjukan, serta penghargaan",
     posisi: "xl:left-[879px] xl:top-[513px] xl:h-[170px] xl:w-[350px]",
     lebarIsi: "xl:w-[326px]",
   },
@@ -294,7 +294,7 @@ export default function Halaman() {
                 Menjadikan NEOFEST sebagai festival mahasiswa ITERA yang
                 inklusif, kolaboratif, dan inspiratif dalam mengeksplorasi
                 potensi serta merayakan kreativitas, inovasi, bakat, dan
-                prestasi mahasiwa
+                prestasi mahasiswa
               </p>
             </div>
 
