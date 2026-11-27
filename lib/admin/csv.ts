@@ -1,6 +1,6 @@
 import { labelJam } from "./festival";
 import { kategoriPresensi } from "./ringkasan";
-import type { Gerbang, Presensi } from "./tipe";
+import type { Presensi } from "./tipe";
 
 /**
  * Satu sel CSV. Nilai yang diawali = + - @ (atau tab/CR) diberi tanda kutip
@@ -21,17 +21,15 @@ export const LABEL_KATEGORI = {
 /** Urutan tampil kategori di kartu, grafik, filter, dan legenda. */
 export const URUTAN_KATEGORI = ["mahasiswa", "dosen", "umum"] as const;
 
-export function presensiKeCsv(presensi: Presensi[], gerbang: Gerbang[]): string {
-  const namaGerbang = new Map(gerbang.map((g) => [g.id, g.nama]));
+export function presensiKeCsv(presensi: Presensi[]): string {
   const baris = [
-    ["Tanggal", "Jam (WIB)", "Nama", "Email", "Kategori", "Gerbang"],
+    ["Tanggal", "Jam (WIB)", "Nama", "Email", "Kategori"],
     ...presensi.map((p) => [
       p.tanggal,
       labelJam(p.waktu),
       p.nama,
       p.email,
       LABEL_KATEGORI[kategoriPresensi(p)],
-      namaGerbang.get(p.gerbangId) ?? p.gerbangId,
     ]),
   ];
   // BOM supaya Excel membaca UTF-8; CRLF sesuai RFC 4180.

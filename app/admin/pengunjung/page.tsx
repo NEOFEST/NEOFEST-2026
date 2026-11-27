@@ -33,11 +33,7 @@ async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamU
   const sumber = await ambilSumber();
   const param = await searchParams;
   const filter = filterDariParam(param);
-  const [gerbang, presensi] = await Promise.all([
-    sumber.daftarGerbang(),
-    sumber.daftarPresensi(filter),
-  ]);
-  const namaGerbang = new Map(gerbang.map((g) => [g.id, g.nama]));
+  const presensi = await sumber.daftarPresensi(filter);
 
   const jumlahHalaman = Math.max(1, Math.ceil(presensi.length / PER_HALAMAN));
   const halaman = Math.min(halamanDariParam(param), jumlahHalaman);
@@ -54,7 +50,7 @@ async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamU
 
   return (
     <div className="space-y-4">
-      <form method="get" className={`${KARTU} grid gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.6fr)_auto]`}>
+      <form method="get" className={`${KARTU} grid gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[repeat(2,minmax(0,1fr))_minmax(0,1.6fr)_auto]`}>
         <label className="flex flex-col gap-1.5">
           <span className={LABEL_ISIAN}>Hari</span>
           <select name="tanggal" defaultValue={filter.tanggal ?? ""} className={KOLOM_ISIAN}>
@@ -75,18 +71,7 @@ async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamU
             <option value="umum">Umum</option>
           </select>
         </label>
-        <label className="flex flex-col gap-1.5">
-          <span className={LABEL_ISIAN}>Gerbang</span>
-          <select name="gerbang" defaultValue={filter.gerbangId ?? ""} className={KOLOM_ISIAN}>
-            <option value="">Semua gerbang</option>
-            {gerbang.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.nama}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1.5">
+        <label className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-1">
           <span className={LABEL_ISIAN}>Cari nama atau email</span>
           <input
             type="search"
@@ -139,7 +124,7 @@ async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamU
                 </div>
                 <p className={`mt-0.5 text-sm break-all ${TEKS_REDUP}`}>{p.email}</p>
                 <p className="mt-2 text-xs tabular-nums text-[#084973]">
-                  {waktu(p)} · {namaGerbang.get(p.gerbangId) ?? p.gerbangId}
+                  {waktu(p)} WIB
                 </p>
               </li>
             ))}
@@ -154,7 +139,6 @@ async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamU
                   <th scope="col" className="px-4 py-3">Nama</th>
                   <th scope="col" className="px-4 py-3">Email</th>
                   <th scope="col" className="px-4 py-3">Kategori</th>
-                  <th scope="col" className="px-4 py-3">Gerbang</th>
                 </tr>
               </thead>
               <tbody>
@@ -166,7 +150,6 @@ async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamU
                     <td className="px-4 py-2.5">
                       <LencanaKategori kategori={kategoriPresensi(p)} />
                     </td>
-                    <td className="px-4 py-2.5 whitespace-nowrap">{namaGerbang.get(p.gerbangId) ?? p.gerbangId}</td>
                   </tr>
                 ))}
               </tbody>
