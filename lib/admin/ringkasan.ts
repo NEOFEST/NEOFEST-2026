@@ -1,4 +1,4 @@
-import { tentukanKategori, type Kategori } from "../presensi/kategori";
+import { normalisasiEmail, tentukanKategori, type Kategori } from "../presensi/kategori";
 import { HARI_FESTIVAL, jamWib } from "./festival";
 import type { FilterPresensi, Presensi, Tanggal } from "./tipe";
 
@@ -25,7 +25,7 @@ export function hitungRingkasan(presensi: Presensi[]): Ringkasan {
 
   for (const p of presensi) {
     const kategori = kategoriPresensi(p);
-    unik.set(p.email.toLowerCase(), kategori);
+    unik.set(normalisasiEmail(p.email), kategori);
     const hari = perHari.get(p.tanggal);
     if (hari) {
       hari.jumlah += 1;
@@ -33,14 +33,15 @@ export function hitungRingkasan(presensi: Presensi[]): Ringkasan {
     }
   }
 
+  const perKategori: Record<Kategori, number> = { mahasiswa: 0, dosen: 0, umum: 0 };
+  for (const kategori of unik.values()) {
+    perKategori[kategori] += 1;
+  }
+
   return {
     total: presensi.length,
     pengunjungUnik: unik.size,
-    perKategori: {
-      mahasiswa: [...unik.values()].filter((k) => k === "mahasiswa").length,
-      dosen: [...unik.values()].filter((k) => k === "dosen").length,
-      umum: [...unik.values()].filter((k) => k === "umum").length,
-    },
+    perKategori,
     perHari: [...perHari].map(([tanggal, h]) => ({ tanggal, ...h })),
   };
 }
@@ -49,7 +50,10 @@ export function hitungRingkasan(presensi: Presensi[]): Ringkasan {
 export function hitungPerJam(presensi: Presensi[], tanggal: Tanggal): number[] {
   const jam = Array<number>(24).fill(0);
   for (const p of presensi) {
-    if (p.tanggal === tanggal) jam[jamWib(new Date(p.waktu))] += 1;
+    if (p.tanggal !== tanggal) continue;
+    const waktu = new Date(p.waktu);
+    if (Number.isNaN(waktu.getTime())) continue;
+    jam[jamWib(waktu)] += 1;
   }
   return jam;
 }
@@ -65,7 +69,10 @@ export function hitungPerJamKategori(
     umum: Array<number>(24).fill(0),
   };
   for (const p of presensi) {
-    if (p.tanggal === tanggal) hasil[kategoriPresensi(p)][jamWib(new Date(p.waktu))] += 1;
+    if (p.tanggal !== tanggal) continue;
+    const waktu = new Date(p.waktu);
+    if (Number.isNaN(waktu.getTime())) continue;
+    hasil[kategoriPresensi(p)][jamWib(waktu)] += 1;
   }
   return hasil;
 }

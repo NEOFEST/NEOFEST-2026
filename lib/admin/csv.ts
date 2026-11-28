@@ -1,6 +1,6 @@
 import { labelJam } from "./festival";
 import { kategoriPresensi } from "./ringkasan";
-import type { Presensi } from "./tipe";
+import type { FilterPresensi, Presensi, SumberData } from "./tipe";
 
 /**
  * Satu sel CSV. Nilai yang diawali = + - @ (atau tab/CR) diberi tanda kutip
@@ -34,4 +34,17 @@ export function presensiKeCsv(presensi: Presensi[]): string {
   ];
   // BOM supaya Excel membaca UTF-8; CRLF sesuai RFC 4180.
   return "﻿" + baris.map((b) => b.map(selCsv).join(",")).join("\r\n") + "\r\n";
+}
+
+/** Nama berkas unduhan CSV yang aman dan mencerminkan filter aktif. */
+export function namaBerkasCsv(jenis: SumberData["jenis"], filter: FilterPresensi): string {
+  const bagian = [
+    "presensi-neofest",
+    jenis === "contoh" ? "CONTOH" : null,
+    filter.tanggal ?? "semua-hari",
+    filter.kategori ?? null,
+  ]
+    .filter((v): v is string => Boolean(v))
+    .map((v) => v.replace(/[^a-zA-Z0-9-]/g, ""));
+  return `${bagian.join("-")}.csv`;
 }
