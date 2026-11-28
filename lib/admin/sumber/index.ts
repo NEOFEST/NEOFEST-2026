@@ -30,6 +30,23 @@ export function pilihSumber(): SumberData | null {
   return modeDashboard() === "contoh" ? sumberContoh : null;
 }
 
+export type HasilSumberAksi =
+  | { ok: true; sumber: SumberData }
+  | { ok: false; status: 401 | 403 | 404; pesan: string };
+
+/**
+ * Gerbang tunggal untuk Server Actions (/admin/scan) dan Route Handlers
+ * (/admin/pengunjung/unduh). Saat login Google + Supabase dipasang nanti,
+ * pemeriksaan sesi & `cekAksesAdmin(email)` cukup ditambahkan di fungsi ini.
+ */
+export async function ambilSumberAksi(): Promise<HasilSumberAksi> {
+  const sumber = pilihSumber();
+  if (!sumber) {
+    return { ok: false, status: 404, pesan: "Dashboard tertutup" };
+  }
+  return { ok: true, sumber };
+}
+
 /**
  * Untuk halaman: dibaca saat request (bukan saat build); 404 kalau tertutup.
  *

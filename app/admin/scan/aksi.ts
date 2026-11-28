@@ -1,21 +1,27 @@
 "use server";
 
-import { pilihSumber } from "@/lib/admin/sumber";
+import { revalidatePath } from "next/cache";
+import { ambilSumberAksi } from "@/lib/admin/sumber";
+import { normalisasiKodeTiket } from "@/lib/admin/tiket";
 import type { HasilScan } from "@/lib/admin/tipe";
 
 /**
  * Dipanggil halaman Scan QR setiap kali QR tiket peserta terbaca.
  *
  * Server Function bisa dipanggil langsung lewat POST, jadi pemeriksaan akses
- * WAJIB di sini, bukan hanya di tampilan. Sekarang: dashboard tertutup di
- * produksi (pilihSumber() null).
- * BELUM (tim backend): setelah login admin dipasang, cek juga bolehAdmin(email)
- * dari lib/admin/izin.ts sebelum mencatat.
+ * WAJIB lewat `ambilSumberAksi()` di sini, bukan hanya di tampilan.
  */
 export async function catatScan(kode: string): Promise<HasilScan> {
-  const sumber = pilihSumber();
-  if (!sumber) throw new Error("Dashboard tertutup");
-  const bersih = typeof kode === "string" ? kode.trim().slice(0, 200) : "";
+  const akses = await ambilSumberAksi();
+  if (!akses.ok) throw new Error(akses.pesan);
+
+  const bersih = normalisasiKodeTiket(kode);
   if (!bersih) return { status: "tidak-valid" };
-  return sumber.catatScan(bersih);
+
+  const hasil = await akses.sumber.catatScan(bersih);
+  if (hasil.status === "berhasil") {
+    revalidatePath("/admin");
+    revalidatePath("/admin/pengunjung");
+  }
+  return hasil;
 }

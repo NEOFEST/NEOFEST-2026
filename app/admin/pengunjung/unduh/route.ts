@@ -1,29 +1,23 @@
 import { connection, type NextRequest } from "next/server";
-import { presensiKeCsv } from "@/lib/admin/csv";
+import { namaBerkasCsv, presensiKeCsv } from "@/lib/admin/csv";
 import { filterDariParam } from "@/lib/admin/filter";
-import { pilihSumber } from "@/lib/admin/sumber";
+import { ambilSumberAksi } from "@/lib/admin/sumber";
 
 export async function GET(request: NextRequest) {
   await connection(); // selalu saat request, jangan diprerender saat build
-  const sumber = pilihSumber();
-  if (!sumber) return new Response("Not Found", { status: 404 });
+  const akses = await ambilSumberAksi();
+  if (!akses.ok) return new Response(akses.pesan, { status: akses.status });
 
   const filter = filterDariParam(Object.fromEntries(request.nextUrl.searchParams));
-  const presensi = await sumber.daftarPresensi(filter);
-
-  const nama = [
-    "presensi-neofest",
-    sumber.jenis === "contoh" ? "CONTOH" : null,
-    filter.tanggal ?? "semua-hari",
-  ]
-    .filter(Boolean)
-    .join("-");
+  const presensi = await akses.sumber.daftarPresensi(filter);
+  const namaBerkas = namaBerkasCsv(akses.sumber.jenis, filter);
 
   return new Response(presensiKeCsv(presensi), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="${nama}.csv"`,
+      "Content-Disposition": `attachment; filename="${namaBerkas}"`,
       "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
     },
   });
 }
