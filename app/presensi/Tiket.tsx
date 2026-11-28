@@ -1,23 +1,32 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { labelPekan } from "@/lib/presensi/hari";
 import type { Akun, Kehadiran, Profil } from "@/lib/presensi/sumber";
+import IsiMuat from "./IsiMuat";
 import LatarHutan from "./LatarHutan";
 
 // Figma: "Neofest Presence Page - Tiket/Pass Digital" (Mahasiswa ITERA / Umum),
-// desktop dan HP. Ditunjukkan ke panitia penjaga gerbang (PS-04).
+// desktop dan HP. Ditunjukkan ke panitia di titik presensi (PS-04).
 
 const WARNA = {
   mahasiswa: { nama: "oranye", qr: "#F3620F", tag: "Civitas ITERA", kategori: "Civitas Akademika ITERA" },
+  // Dosen/tendik juga civitas ITERA: desain oranye yang sama, label kategori sendiri.
+  dosen: { nama: "oranye", qr: "#F3620F", tag: "Civitas ITERA", kategori: "Dosen/Tendik ITERA" },
   umum: { nama: "biru", qr: "#084973", tag: "Umum", kategori: "Umum" },
 } as const;
 
-/** Kecilkan teks panjang (mis. email kampus) agar tetap satu baris seperti Figma. */
-function skalaTeks(teks: string, muat: number) {
-  return Math.min(1, muat / Math.max(teks.length, 1));
-}
+/** Konfeti sekali saat tiket muncul. Posisi/warna dari indeks (tanpa acak) supaya stabil. */
+const KONFETI = Array.from({ length: 22 }, (_, i) => ({
+  kiri: (i * 41 + 7) % 100,
+  tunda: ((i * 13) % 9) * 0.07,
+  durasi: 1.6 + ((i * 7) % 5) * 0.18,
+  geser: ((i * 29) % 60) - 30,
+  putar: ((i * 53) % 4) * 180 + 200,
+  warna: ["#ffc20a", "#f3620f", "#084973", "#3086ff", "#ffffff"][i % 5],
+  bulat: i % 3 === 0,
+}));
 
 export default function Tiket({
   akun,
@@ -31,6 +40,37 @@ export default function Tiket({
   const w = WARNA[profil.kategori];
   const label = labelPekan(kehadiran.hari);
   const [qr, setQr] = useState("");
+  const [konfeti, setKonfeti] = useState(true);
+  const tiket = useRef<HTMLElement>(null);
+
+  // Konfeti hanya sekali, lalu dibuang dari halaman.
+  useEffect(() => {
+    const t = setTimeout(() => setKonfeti(false), 3200);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Desktop: karcis sedikit miring mengikuti mouse (hanya transform, ringan).
+  function miring(e: React.PointerEvent<HTMLElement>) {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    e.currentTarget.style.setProperty("--ps-miring-x", `${(-y * 8).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--ps-miring-y", `${(x * 10).toFixed(2)}deg`);
+  }
+  function lurus(e: React.PointerEvent<HTMLElement>) {
+    e.currentTarget.style.setProperty("--ps-miring-x", "0deg");
+    e.currentTarget.style.setProperty("--ps-miring-y", "0deg");
+  }
+  // HP: diketuk = karcis bergoyang gembira.
+  function goyang(e: React.PointerEvent<HTMLElement>) {
+    if (e.pointerType === "mouse") return;
+    const el = tiket.current;
+    if (!el) return;
+    el.classList.remove("ps-tiket--goyang");
+    void el.offsetWidth;
+    el.classList.add("ps-tiket--goyang");
+  }
 
   useEffect(() => {
     let batal = false;
@@ -54,7 +94,14 @@ export default function Tiket({
     <div className="ps-layar ps-layar--tiket">
       <LatarHutan />
       <main className="ps-tiket-isi">
-        <article className={`ps-tiket ps-tiket--${w.nama}`} aria-labelledby="ps-tiket-judul">
+        <article
+          ref={tiket}
+          className={`ps-tiket ps-tiket--${w.nama}`}
+          aria-labelledby="ps-tiket-judul"
+          onPointerMove={miring}
+          onPointerLeave={lurus}
+          onPointerUp={goyang}
+        >
           <h1 id="ps-tiket-judul" className="ps-sr">
             Tiket presensi NEOFEST 2026, {label.lengkap}
           </h1>
@@ -94,13 +141,11 @@ export default function Tiket({
           <dl className="ps-data">
             <div>
               <dt>Nama</dt>
-              <dd className="ps-data-nama" style={{ "--ps-skala": skalaTeks(akun.nama, 22) } as React.CSSProperties}>
-                {akun.nama}
-              </dd>
+              <IsiMuat className="ps-data-nama" teks={akun.nama} />
             </div>
             <div>
               <dt>Email</dt>
-              <dd style={{ "--ps-skala": skalaTeks(akun.email, 26) } as React.CSSProperties}>{akun.email}</dd>
+              <IsiMuat teks={akun.email} />
             </div>
             <div>
               <dt>Kategori</dt>
@@ -109,6 +154,27 @@ export default function Tiket({
           </dl>
         </article>
       </main>
+
+      {konfeti && (
+        <div className="ps-konfeti" aria-hidden="true">
+          {KONFETI.map((k, i) => (
+            <span
+              key={i}
+              className={k.bulat ? "ps-konfeti-bulat" : undefined}
+              style={
+                {
+                  left: `${k.kiri}%`,
+                  background: k.warna,
+                  animationDelay: `${0.35 + k.tunda}s`,
+                  animationDuration: `${k.durasi}s`,
+                  "--ps-geser": `${k.geser}vw`,
+                  "--ps-putar": `${k.putar}deg`,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
