@@ -46,7 +46,6 @@ Salin `.env.example` menjadi `.env.local`, lalu isi nilainya. `.env.local` tidak
 | `NEXT_PUBLIC_SUPABASE_URL` | URL proyek Supabase |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key Supabase |
 | `NEXT_PUBLIC_SITE_URL` | Origin situs, mis. `http://localhost:3000` |
-| `DASHBOARD_DATA_CONTOH` | Isi `1` untuk membuka `/admin` dengan data contoh di deploy (mis. preview). Di `npm run dev` otomatis terbuka; di produksi tanpa ini `/admin` 404. |
 
 ## Struktur
 
@@ -54,7 +53,6 @@ Salin `.env.example` menjadi `.env.local`, lalu isi nilainya. `.env.local` tidak
 app/          halaman dan layout
 components/   Navbar, Footer
 content/      data yang diedit tim konten (mis. situs.ts untuk footer)
-lib/admin/    data dashboard admin (/admin): tipe, agregasi, CSV, sumber data
 ```
 
 ## Alur kerja
