@@ -1,0 +1,121 @@
+.programSkyLayer {
+  contain: layout paint;
+}
+
+.programSkyCloud {
+  position: absolute;
+  left: 0;
+  animation-name: programSkyCloudDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.programSkyCloud1 {
+  top: 4%;
+  animation-duration: 55s;
+  animation-delay: -12s;
+}
+
+.programSkyCloud2 {
+  top: 14%;
+  animation-duration: 75s;
+  animation-delay: -38s;
+}
+
+.programSkyCloud3 {
+  top: 42%;
+  animation-duration: 90s;
+  animation-delay: -22s;
+}
+
+.programSkyCloud4 {
+  top: 78%;
+  animation-duration: 65s;
+  animation-delay: -50s;
+}
+
+.programSkyBird {
+  position: absolute;
+  left: 0;
+  animation-name: programSkyBirdGlide;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.programSkyBird1 {
+  top: 7%;
+  opacity: 0.34;
+  animation-duration: 26s;
+  animation-delay: -8s;
+}
+
+.programSkyBird2 {
+  top: 11%;
+  opacity: 0.26;
+  animation-duration: 34s;
+  animation-delay: -19s;
+}
+
+.programSkyBird3 {
+  top: 15%;
+  opacity: 0.32;
+  animation-duration: 30s;
+  animation-delay: -25s;
+}
+
+.programSkyBirdWings {
+  display: block;
+  transform-origin: center;
+  animation: programSkyBirdFlap 0.85s ease-in-out infinite alternate;
+}
+
+.programSkyBirdWingsOffset1 {
+  animation-delay: -0.25s;
+}
+
+.programSkyBirdWingsOffset2 {
+  animation-delay: -0.55s;
+}
+
+@keyframes programSkyCloudDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(-35%, 0, 0);
+  }
+  4% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(110vw, 0, 0);
+  }
+}
+
+@keyframes programSkyBirdGlide {
+  0% {
+    transform: translate3d(-10vw, 24px, 0);
+  }
+  100% {
+    transform: translate3d(110vw, -36px, 0);
+  }
+}
+
+@keyframes programSkyBirdFlap {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .programSkyCloud,
+  .programSkyBird,
+  .programSkyBirdWings {
+    animation: none;
+  }
+}

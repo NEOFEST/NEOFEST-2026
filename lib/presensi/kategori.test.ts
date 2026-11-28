@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import { emailValid, tentukanKategori } from "./kategori";
+
+describe("tentukanKategori", () => {
+  it("mengenali mahasiswa ITERA dan mengambil NIM", () => {
+    expect(tentukanKategori("rey.126135400@student.itera.ac.id")).toEqual({
+      kategori: "mahasiswa",
+      nim: "126135400",
+    });
+  });
+
+  it("tidak peka huruf besar/kecil dan spasi", () => {
+    expect(tentukanKategori("  Rey.126135400@Student.ITERA.ac.id ")).toEqual({
+      kategori: "mahasiswa",
+      nim: "126135400",
+    });
+  });
+
+  it("akun student.itera.ac.id tanpa format nama.nim tetap mahasiswa", () => {
+    expect(tentukanKategori("rey@student.itera.ac.id")).toEqual({
+      kategori: "mahasiswa",
+    });
+  });
+
+  it("gmail biasa termasuk umum", () => {
+    expect(tentukanKategori("rey.126135400@gmail.com")).toEqual({
+      kategori: "umum",
+    });
+  });
+
+  it("domain yang hanya mirip tidak dianggap mahasiswa", () => {
+    expect(tentukanKategori("a.126135400@student.itera.ac.id.evil.com").kategori).toBe("umum");
+    expect(tentukanKategori("a.126135400@fakestudent.itera.ac.id").kategori).toBe("umum");
+  });
+
+  it("dosen/tendik (@itera.ac.id) sementara masuk umum", () => {
+    expect(tentukanKategori("dosen@itera.ac.id").kategori).toBe("umum");
+  });
+});
+
+describe("emailValid", () => {
+  it("menerima email wajar dan menolak yang rusak", () => {
+    expect(emailValid("rey.126135400@student.itera.ac.id")).toBe(true);
+    expect(emailValid("rey@gmail")).toBe(false);
+    expect(emailValid("bukan email")).toBe(false);
+  });
+});
