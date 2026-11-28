@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import GrafikPerJam from "@/components/admin/GrafikPerJam";
 import KartuAngka from "@/components/admin/KartuAngka";
 import KartuKategori from "@/components/admin/KartuKategori";
-import KartuKeterlibatan from "@/components/admin/KartuKeterlibatan";
 import LencanaKategori from "@/components/admin/LencanaKategori";
 import Kerangka from "@/components/admin/Kerangka";
 import Perbarui from "@/components/admin/Perbarui";
@@ -15,7 +14,6 @@ import {
   labelHariKe,
   labelJam,
   tanggalWib,
-  TARGET_KETERLIBATAN,
   TARGET_MAHASISWA,
 } from "@/lib/admin/festival";
 import type { ParamUrl } from "@/lib/admin/filter";
@@ -34,10 +32,7 @@ export default function Halaman({ searchParams }: { searchParams: Promise<ParamU
 async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) {
   const param = await searchParams;
   const sumber = await ambilSumber(param.pratinjau);
-  const [presensi, keterlibatan] = await Promise.all([
-    sumber.daftarPresensi(),
-    sumber.daftarKeterlibatan(),
-  ]);
+  const presensi = await sumber.daftarPresensi();
   const semua = hitungRingkasan(presensi);
 
   // Hari yang dilihat: dari URL; kalau tidak ada, hari ini (saat festival),
@@ -111,22 +106,6 @@ async function Ringkasan({ searchParams }: { searchParams: Promise<ParamUrl> }) 
               />
             ))}
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="judul-ekosistem" className="space-y-3">
-        <div>
-          <h2 id="judul-ekosistem" className={`${FONT_JUDUL} text-xl text-[#084973] [text-shadow:0_2px_0_#fff3] sm:text-2xl`}>
-            Ekosistem Kampus
-          </h2>
-          <p className={`text-sm ${TEKS_REDUP}`}>
-            Keterlibatan Prodi, UKM, dan Komunitas di pameran · target {TARGET_KETERLIBATAN}% masing-masing
-          </p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {keterlibatan.map((k) => (
-            <KartuKeterlibatan key={k.jenis} data={k} target={TARGET_KETERLIBATAN} />
-          ))}
         </div>
       </section>
 
