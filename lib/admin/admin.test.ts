@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { presensiKeCsv, selCsv } from "./csv";
-import { jamWib, tanggalWib } from "./festival";
+import { jamWib, labelHariKe, tanggalWib } from "./festival";
 import { filterDariParam, filterKeParam, halamanDariParam } from "./filter";
-import { hitungPerJam, hitungRingkasan, rentangJam, saringPresensi, skalaRapi } from "./ringkasan";
-import { sumberContoh } from "./sumber/contoh";
+import {
+  hitungPerJam,
+  hitungPerJamKategori,
+  hitungRingkasan,
+  kategoriPresensi,
+  persenKeterlibatan,
+  rentangJam,
+  saringPresensi,
+  skalaRapi,
+} from "./ringkasan";
+import { scanContoh, sumberContoh } from "./sumber/contoh";
 import type { Gerbang, Presensi } from "./tipe";
 
 const gerbang: Gerbang[] = [
@@ -29,6 +38,12 @@ describe("waktu WIB", () => {
     expect(tanggalWib(w)).toBe("2026-12-05");
     expect(jamWib(w)).toBe(0);
   });
+
+  it("menampilkan label hari ke-berapa", () => {
+    expect(labelHariKe("2026-12-04")).toBe("Day 1");
+    expect(labelHariKe("2026-12-05")).toBe("Day 2");
+    expect(labelHariKe("2026-12-11")).toBe("Day 3");
+  });
 });
 
 describe("hitungRingkasan", () => {
@@ -42,7 +57,7 @@ describe("hitungRingkasan", () => {
     const r = hitungRingkasan(data, gerbang);
     expect(r.total).toBe(3);
     expect(r.pengunjungUnik).toBe(2);
-    expect(r.perHari).toEqual([
+    expect(r.perHari.map(({ tanggal, jumlah }) => ({ tanggal, jumlah }))).toEqual([
       { tanggal: "2026-12-04", jumlah: 2 },
       { tanggal: "2026-12-05", jumlah: 1 },
       { tanggal: "2026-12-11", jumlah: 0 },
@@ -87,6 +102,7 @@ describe("filter URL", () => {
     expect(filterDariParam({ tanggal: "2026-12-06", gerbang: "a", cari: " " })).toEqual({
       tanggal: undefined,
       gerbangId: "a",
+      kategori: undefined,
       cari: undefined,
     });
     expect(halamanDariParam({ halaman: "-2" })).toBe(1);
@@ -94,7 +110,7 @@ describe("filter URL", () => {
   });
 
   it("bolak-balik filter <-> param", () => {
-    const f = { tanggal: "2026-12-11", gerbangId: "b", cari: "ani" };
+    const f = { tanggal: "2026-12-11", gerbangId: "b", kategori: "umum" as const, cari: "ani" };
     expect(filterDariParam(Object.fromEntries(filterKeParam(f)))).toEqual(f);
   });
 });
@@ -107,20 +123,100 @@ describe("CSV", () => {
     expect(selCsv("-1")).toBe("'-1");
   });
 
-  it("menulis header, BOM, dan jam WIB", () => {
+  it("menulis header, BOM, jam WIB, dan kategori", () => {
     const csv = presensiKeCsv([p("1", "2026-12-04", "13:05")], gerbang);
-    expect(csv.startsWith("﻿Tanggal,Jam (WIB),Nama,Email,Gerbang\r\n")).toBe(true);
-    expect(csv).toContain("2026-12-04,13.05,Orang 1,1@x.id,A\r\n");
+    expect(csv.startsWith("\uFEFFTanggal,Jam (WIB),Nama,Email,Kategori,Gerbang\r\n")).toBe(true);
+    expect(csv).toContain("2026-12-04,13.05,Orang 1,1@x.id,Umum,A\r\n");
+
+    const tanpaGerbang = presensiKeCsv([
+      p("2", "2026-12-04", "13:05", "a", "rey.126135400@student.itera.ac.id"),
+      p("3", "2026-12-04", "13:05", "a", "dr.sari@itera.ac.id"),
+    ]);
+    expect(tanpaGerbang.startsWith("\uFEFFTanggal,Jam (WIB),Nama,Email,Kategori\r\n")).toBe(true);
+    expect(tanpaGerbang).toContain(",rey.126135400@student.itera.ac.id,Mahasiswa ITERA\r\n");
+    expect(tanpaGerbang).toContain(",dr.sari@itera.ac.id,Dosen/Tendik ITERA\r\n");
   });
 });
 
 describe("sumber contoh", () => {
-  it("satu presensi per orang per hari dan hanya data buatan", async () => {
+  it("satu presensi per orang per hari dan hanya data buatan dari ketiga kategori", async () => {
     const semua = await sumberContoh.daftarPresensi();
     const kunci = new Set(semua.map((x) => `${x.tanggal}|${x.email}`));
     expect(kunci.size).toBe(semua.length);
-    expect(semua.every((x) => x.email.endsWith("@example.com"))).toBe(true);
+    expect(
+      semua.every(
+        (x) =>
+          x.email.endsWith("@example.com") ||
+          /^contoh\.999\d{6}@student\.itera\.ac\.id$/.test(x.email) ||
+          /^contoh\.dosen\d{3}@itera\.ac\.id$/.test(x.email),
+      ),
+    ).toBe(true);
+    expect(new Set(semua.map(kategoriPresensi)).size).toBe(3);
     const qr = await sumberContoh.daftarKodeQr();
     expect(qr.every((k) => k.token.startsWith("contoh-"))).toBe(true);
+  });
+});
+
+describe("scan QR tiket (mode contoh)", () => {
+  const jam = new Date("2026-12-04T03:00:00Z"); // 10.00 WIB Day 1
+  it("tercatat sekali per hari, ulangan = sudah presensi", () => {
+    const a = scanContoh("contoh-uji1", jam);
+    expect(a.status).toBe("berhasil");
+    const b = scanContoh(" CONTOH-UJI1 ", new Date("2026-12-04T05:00:00Z"));
+    expect(b).toEqual({ status: "sudah", presensi: a.status === "berhasil" ? a.presensi : null });
+    expect(scanContoh("CONTOH-UJI1", new Date("2026-12-05T03:00:00Z")).status).toBe("berhasil");
+  });
+
+  it("menolak kode asing dan tiket hari lain", () => {
+    expect(scanContoh("https://contoh.com", jam)).toEqual({ status: "tidak-valid" });
+    expect(scanContoh("", jam)).toEqual({ status: "tidak-valid" });
+    expect(scanContoh("CONTOH-HARILAIN", jam).status).toBe("hari-lain");
+    expect(scanContoh("PRATINJAU-1764800000000", jam).status).toBe("berhasil");
+  });
+});
+
+describe("kategori pengunjung", () => {
+  const data = [
+    p("1", "2026-12-04", "09:10", "a", "rey.126135400@student.itera.ac.id"),
+    p("2", "2026-12-04", "09:40", "a", "budi@gmail.com"),
+    p("4", "2026-12-04", "09:45", "a", "dr.sari@itera.ac.id"),
+    p("3", "2026-12-05", "10:00", "a", "Rey.126135400@student.itera.ac.id"),
+  ];
+
+  it("menghitung pengunjung unik per kategori dan presensi per kategori per hari", () => {
+    const r = hitungRingkasan(data);
+    expect(r.perKategori).toEqual({ mahasiswa: 1, dosen: 1, umum: 1 });
+    expect(r.perHari[0]).toEqual({ tanggal: "2026-12-04", jumlah: 3, mahasiswa: 1, dosen: 1, umum: 1 });
+    expect(r.perHari[1]).toEqual({ tanggal: "2026-12-05", jumlah: 1, mahasiswa: 1, dosen: 0, umum: 0 });
+  });
+
+  it("memisah grafik per jam per kategori", () => {
+    const j = hitungPerJamKategori(data, "2026-12-04");
+    expect(j.mahasiswa[9]).toBe(1);
+    expect(j.umum[9]).toBe(1);
+    expect(j.dosen[9]).toBe(1);
+  });
+
+  it("menyaring per kategori dan membacanya dari URL", () => {
+    expect(saringPresensi(data, { kategori: "umum" }).map((x) => x.id)).toEqual(["2"]);
+    expect(filterDariParam({ kategori: "mahasiswa" }).kategori).toBe("mahasiswa");
+    expect(filterDariParam({ kategori: "dosen" }).kategori).toBe("dosen");
+    expect(saringPresensi(data, { kategori: "dosen" }).map((x) => x.id)).toEqual(["4"]);
+    expect(filterDariParam({ kategori: "tamu" }).kategori).toBeUndefined();
+    expect(filterKeParam({ kategori: "umum" }).toString()).toBe("kategori=umum");
+  });
+});
+
+describe("keterlibatan Prodi/UKM/Komunitas", () => {
+  it("menghitung persen dan membulatkan ke bawah", () => {
+    expect(persenKeterlibatan(32, 40)).toBe(80);
+    expect(persenKeterlibatan(319, 400)).toBe(79);
+    expect(persenKeterlibatan(5, 0)).toBe(0);
+    expect(persenKeterlibatan(50, 40)).toBe(100);
+  });
+
+  it("sumber contoh punya ketiga jenis", async () => {
+    const k = await sumberContoh.daftarKeterlibatan();
+    expect(k.map((x) => x.jenis)).toEqual(["prodi", "ukm", "komunitas"]);
   });
 });
