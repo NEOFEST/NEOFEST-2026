@@ -5,16 +5,15 @@ import { usePathname } from "next/navigation";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 
-const HALAMAN_FIGMA = new Set(["/", "/tentang"]);
-
-export default function Chrome() {
+export default function Chrome({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  if (HALAMAN_FIGMA.has(path)) {
-    return null;
+  if (path === "/") {
+    return <>{children}</>;
   }
   return (
     <>
       <Navbar />
+      {children}
       <Footer />
     </>
   );

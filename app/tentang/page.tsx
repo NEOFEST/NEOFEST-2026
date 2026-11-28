@@ -137,6 +137,7 @@ const TOMBOL = [
     gambar: "/tentang/tombol-program.svg",
     teksTop: "top-[25px]",
     posisi: "xl:left-[412px] xl:top-[168px]",
+    hover: "hover:-translate-y-[6px] focus-visible:-translate-y-[6px]",
   },
   {
     href: "/presensi",
@@ -144,6 +145,7 @@ const TOMBOL = [
     gambar: "/tentang/tombol-presensi.svg",
     teksTop: "top-[29px]",
     posisi: "xl:left-[692px] xl:top-[166px]",
+    hover: "hover:-translate-y-[5px] focus-visible:-translate-y-[5px]",
   },
 ];
 
@@ -191,8 +193,8 @@ export default function Halaman() {
             >
               <span>
                 <span className="text-[#f3620f]">TE</span>
-                <span className="text-[#084973]">NTA</span>
-                <span className="text-[#ffc20a]">NG</span>{" "}
+                <span className="text-[#084973]">NTAN</span>
+                <span className="text-[#ffc20a]">G</span>{" "}
                 <span className="text-[#ffc20a]">NE</span>
                 <span className="text-[#084973]">OFE</span>
                 <span className="text-[#f3620f]">ST</span>
@@ -244,7 +246,7 @@ export default function Halaman() {
                   >
                     <Image src={n.gambar} alt="" fill sizes="377px" />
                   </div>
-                  <div className="absolute inset-0 drop-shadow-[0px_4px_2px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:-translate-y-2 motion-reduce:transition-none">
+                  <div className="absolute inset-0 drop-shadow-[0px_4px_2px_rgba(0,0,0,0.25)] transition-[transform,filter] duration-300 group-hover:-translate-y-2 group-hover:[filter:drop-shadow(-20px_20px_30px_rgba(42,20,6,0.45))_drop-shadow(0px_26px_40px_rgba(42,20,6,0.4))] motion-reduce:transition-none">
                     <Image src={n.gambar} alt="" fill sizes="377px" />
                     {/* Ukuran dalam cqw = px Figma ÷ 376.53, jadi ikut mengecil di HP. */}
                     <h3
@@ -392,7 +394,7 @@ export default function Halaman() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className={`relative block h-[78px] w-[188px] transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 xl:absolute ${t.posisi}`}
+                  className={`relative block h-[78px] w-[188px] transition-transform duration-200 xl:absolute ${t.hover} ${t.posisi}`}
                 >
                   <Image src={t.gambar} alt="" fill sizes="188px" />
                   <span
