@@ -5,6 +5,7 @@
 @font-face { font-family: "Pagkaki"; src: url("/fonts/pagkaki-regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Cinzel Decorative"; src: url("/fonts/CinzelDecorative-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Luckiest Guy"; src: url("/fonts/luckiest-guy.woff2") format("woff2"); font-display: swap; }
 
 /*
  * SEMENTARA: token warna ini bukan dari Figma tim (belum diakses).
