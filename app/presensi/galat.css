@@ -1,0 +1,125 @@
+/* Layar galat presensi (LayarGalat.tsx), petunjuk & tombol "Keluar" di bawah tiket,
+   dan nama/email tiket yang sangat panjang (IsiMuat.tsx).
+   Kartu, judul, kupu, dan tombol memakai gaya form di presensi.css. */
+
+.ps-galat-kartu {
+  gap: calc(28 * var(--u));
+  padding-bottom: calc(44 * var(--u));
+}
+
+.ps-galat-pesan {
+  width: calc(353 * var(--u));
+  font-family: "Averia Libre", serif;
+  font-size: calc(19 * var(--u));
+  line-height: 1.35;
+  text-align: center;
+  color: #3a1f00;
+}
+
+.ps-galat-aksi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  margin-top: calc(8 * var(--u));
+}
+
+.ps-galat-tautan {
+  border: 0;
+  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  background: none;
+  font-family: "Averia Libre", serif;
+  font-weight: 700;
+  font-size: calc(17 * var(--u));
+  color: #f3620f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ps-galat-tautan:focus-visible,
+.ps-keluar:focus-visible {
+  outline: 3px solid #084973;
+  outline-offset: 3px;
+}
+
+/* Di bawah tiket: petunjuk untuk peserta + (tiket dari perangkat) tombol ganti akun. */
+.ps-bawah {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 61;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.ps-petunjuk {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgb(255 243 214 / 0.92);
+  font-family: "Averia Libre", serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+  color: #084973;
+}
+
+.ps-keluar {
+  pointer-events: auto;
+  padding: 7px 16px;
+  border: 2px solid #fff3d6;
+  border-radius: 999px;
+  background: rgb(8 73 115 / 0.85);
+  font-family: "Averia Libre", serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff3d6;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ps-keluar:hover {
+  background: #084973;
+}
+
+/* Ruang untuk .ps-bawah supaya tidak menutupi tiket di layar pendek. */
+.ps-layar--tiket .ps-tiket-isi {
+  padding-bottom: 96px;
+}
+
+/* Kolom isi tiket tetap selebar desain (item grid tidak ikut melebar
+   mengikuti teks), supaya IsiMuat bisa mengukur apakah teksnya muat. */
+.ps-data dd {
+  min-width: 0;
+}
+
+/* Nama/email ekstrem panjang: turun baris daripada mengecil tak terbaca. */
+.ps-data dd.ps-data-bungkus {
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.2;
+}
+
+@media (max-width: 767px) {
+  .ps-galat-kartu {
+    gap: calc(24 * var(--u));
+  }
+
+  .ps-galat-pesan {
+    width: 100%;
+    font-size: calc(18 * var(--u));
+  }
+
+  .ps-galat-kartu h1 {
+    width: 100%;
+    font-size: calc(42 * var(--u));
+    letter-spacing: calc(2 * var(--u));
+  }
+}

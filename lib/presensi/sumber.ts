@@ -16,17 +16,23 @@ export type Akun = {
 export type Profil = {
   email: string;
   kategori: Kategori;
-  /** Diisi mahasiswa ITERA. */
+  /** Diisi civitas ITERA (mahasiswa dan dosen/tendik). */
   prodi?: string;
   /** Diisi pengunjung umum. */
   asal?: string;
 };
 
-/** Satu presensi = satu akun per hari festival (PS-04). */
+/**
+ * Tiket harian peserta (PS-04): satu akun satu tiket per hari festival.
+ * Kehadiran baru TERCATAT saat panitia memindai QR tiket ini di /admin/scan.
+ */
 export type Kehadiran = {
-  /** Isi kode QR di tiket. Nanti dibuat backend (mis. id baris attendances). */
+  /**
+   * Isi kode QR di tiket. Dibuat backend: acak/sulit ditebak, unik, dan hanya
+   * berlaku untuk `hari` itu (QR berbeda tiap hari).
+   */
   kode: string;
-  /** Waktu tercatat, ISO 8601. */
+  /** Waktu tiket dibuat, ISO 8601. */
   waktu: string;
   hari: HariFestival;
 };
@@ -37,8 +43,12 @@ export interface SumberPresensi {
   /** Profil yang sudah pernah diisi, atau null untuk pengguna baru. */
   ambilProfil(email: string): Promise<Profil | null>;
   simpanProfil(profil: Profil): Promise<void>;
-  /** Catat kehadiran hari ini; bila sudah tercatat, kembalikan yang lama. */
-  catatKehadiran(akun: Akun): Promise<Kehadiran>;
+  /**
+   * Tiket hari ini: dibuat bila belum ada, atau kembalikan yang sudah ada.
+   * Peserta tidak memindai QR apa pun; panitia yang memindai QR tiket peserta.
+   * Lempar GalatPresensi("bukan-hari-festival") di luar hari festival (WIB).
+   */
+  tiketHariIni(akun: Akun): Promise<Kehadiran>;
 }
 
 /**
