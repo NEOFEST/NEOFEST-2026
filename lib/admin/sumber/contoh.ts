@@ -1,9 +1,9 @@
 // DATA CONTOH untuk mengembangkan dashboard sebelum database siap.
 // Semua nama, email, gerbang, dan token di sini buatan: bukan data pengunjung
 // dan bukan kode QR asli. Dibuat dari seed tetap supaya hasilnya selalu sama.
-import { HARI_FESTIVAL } from "../festival";
+import { HARI_FESTIVAL, tanggalWib } from "../festival";
 import { saringPresensi } from "../ringkasan";
-import type { Gerbang, KodeQr, Presensi, SumberData } from "../tipe";
+import type { Gerbang, HasilScan, Keterlibatan, KodeQr, Presensi, SumberData } from "../tipe";
 
 function acak(seed: number) {
   // mulberry32
@@ -52,10 +52,16 @@ function buatData() {
       const waktu = new Date(
         `${tanggal}T${dua(pilihJam())}:${dua(Math.floor(r() * 60))}:${dua(Math.floor(r() * 60))}+07:00`,
       );
+      // ±2/3 mahasiswa ITERA, sebagian kecil dosen/tendik, sisanya umum.
+      const jenis = orang <= 600 ? "mahasiswa" : orang <= 680 ? "dosen" : "umum";
       presensi.push({
         id: `${tanggal}-${kode}`,
-        nama: `Pengunjung Contoh ${kode}`,
-        email: `contoh${kode}@example.com`,
+        nama: `${{ mahasiswa: "Mahasiswa", dosen: "Dosen", umum: "Pengunjung" }[jenis]} Contoh ${kode}`,
+        email: {
+          mahasiswa: `contoh.999${kode}000@student.itera.ac.id`,
+          dosen: `contoh.dosen${kode}@itera.ac.id`,
+          umum: `contoh${kode}@example.com`,
+        }[jenis],
         tanggal,
         gerbangId: GERBANG[r() < 0.5 ? 0 : r() < 0.6 ? 1 : 2].id,
         waktu: waktu.toISOString(),
@@ -79,6 +85,39 @@ function buatData() {
   return { presensi, kodeQr };
 }
 
+// Angka buatan (termasuk jumlah total). Jumlah prodi, UKM, dan komunitas yang
+// sebenarnya diisi panitia/backend dari data pendaftaran booth.
+const KETERLIBATAN: Keterlibatan[] = [
+  { jenis: "prodi", terlibat: 34, total: 40 },
+  { jenis: "ukm", terlibat: 21, total: 30 },
+  { jenis: "komunitas", terlibat: 9, total: 15 },
+];
+
+// Scan mode contoh: kode berawalan CONTOH- atau PRATINJAU- dianggap tiket hari ini;
+// CONTOH-HARILAIN = tiket hari lain; selain itu tidak valid.
+const terpindai = new Map<string, Presensi>();
+
+export function scanContoh(kode: string, sekarang = new Date()): HasilScan {
+  const k = kode.trim().toUpperCase();
+  const tanggal = tanggalWib(sekarang);
+  if (k === "CONTOH-HARILAIN") return { status: "hari-lain", tanggal: HARI_FESTIVAL[0] };
+  if (!/^(CONTOH|PRATINJAU)-[A-Z0-9-]{1,60}$/.test(k)) return { status: "tidak-valid" };
+  const kunci = `${tanggal}|${k}`;
+  const lama = terpindai.get(kunci);
+  if (lama) return { status: "sudah", presensi: lama };
+  const n = terpindai.size + 1;
+  const presensi: Presensi = {
+    id: kunci,
+    nama: `Peserta Contoh ${n}`,
+    email: `peserta.contoh${n}@example.com`,
+    tanggal,
+    gerbangId: GERBANG[0].id,
+    waktu: sekarang.toISOString(),
+  };
+  terpindai.set(kunci, presensi);
+  return { status: "berhasil", presensi };
+}
+
 let cache: ReturnType<typeof buatData> | undefined;
 const data = () => (cache ??= buatData());
 
@@ -92,5 +131,31 @@ export const sumberContoh: SumberData = {
   },
   async daftarKodeQr() {
     return data().kodeQr;
+  },
+  async catatScan(kode) {
+    return scanContoh(kode);
+  },
+  async daftarKeterlibatan() {
+    return KETERLIBATAN;
+  },
+};
+
+/** Pratinjau "belum ada presensi" (sebelum festival / database baru). */
+export const sumberKosong: SumberData = {
+  jenis: "contoh",
+  async daftarGerbang() {
+    return GERBANG;
+  },
+  async daftarPresensi() {
+    return [];
+  },
+  async daftarKodeQr() {
+    return [];
+  },
+  async catatScan(kode) {
+    return scanContoh(kode);
+  },
+  async daftarKeterlibatan() {
+    return KETERLIBATAN.map((k) => ({ ...k, terlibat: 0 }));
   },
 };

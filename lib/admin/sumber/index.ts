@@ -2,7 +2,7 @@ import "server-only";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import type { SumberData } from "../tipe";
-import { sumberContoh } from "./contoh";
+import { sumberContoh, sumberKosong } from "./contoh";
 
 /**
  * Mode dashboard:
@@ -11,8 +11,9 @@ import { sumberContoh } from "./contoh";
  * - "tertutup": /admin menjadi 404. Default produksi sampai login admin dan
  *   database terpasang.
  *
- * BELUM: mode "supabase" (data asli) + cek email admin dari allowlist.
- * Saat itu dipasang, pemeriksaan login masuk ke ambilSumber() di bawah.
+ * BELUM: mode "supabase" (data asli) + cek email admin. Daftar emailnya
+ * sudah ada di content/admin.ts dan dicek dengan bolehAdmin() (lib/admin/izin.ts);
+ * saat login dipasang, pemeriksaan itu masuk ke ambilSumber() di bawah.
  */
 export function modeDashboard(): "contoh" | "tertutup" {
   if (
@@ -29,8 +30,21 @@ export function pilihSumber(): SumberData | null {
   return modeDashboard() === "contoh" ? sumberContoh : null;
 }
 
-/** Untuk halaman: dibaca saat request (bukan saat build); 404 kalau tertutup. */
-export async function ambilSumber(): Promise<SumberData> {
+/**
+ * Untuk halaman: dibaca saat request (bukan saat build); 404 kalau tertutup.
+ *
+ * `pratinjau` (dari ?pratinjau=..., HANYA saat `npm run dev`) untuk melihat
+ * tampilan khusus: "kosong" (belum ada presensi), "memuat" (kerangka memuat
+ * selama 4 detik), "galat" (data gagal dimuat).
+ */
+export async function ambilSumber(pratinjau?: string | string[]): Promise<SumberData> {
   await connection();
-  return pilihSumber() ?? notFound();
+  const sumber = pilihSumber() ?? notFound();
+  if (process.env.NODE_ENV === "development") {
+    const p = Array.isArray(pratinjau) ? pratinjau[0] : pratinjau;
+    if (p === "galat") throw new Error("Pratinjau: data dashboard gagal dimuat");
+    if (p === "memuat") await new Promise((selesai) => setTimeout(selesai, 4000));
+    if (p === "kosong") return sumberKosong;
+  }
+  return sumber;
 }
