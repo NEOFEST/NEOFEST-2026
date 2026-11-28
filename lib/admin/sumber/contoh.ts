@@ -3,6 +3,7 @@
 // asli. Dibuat dari seed tetap supaya hasilnya selalu sama.
 import { HARI_FESTIVAL, tanggalWib } from "../festival";
 import { saringPresensi } from "../ringkasan";
+import { kategoriKodeContoh, normalisasiKodeTiket } from "../tiket";
 import type { HasilScan, Keterlibatan, Presensi, SumberData } from "../tipe";
 
 function acak(seed: number) {
@@ -76,23 +77,40 @@ const KETERLIBATAN: Keterlibatan[] = [
 ];
 
 // Scan mode contoh: kode berawalan CONTOH- atau PRATINJAU- (tiket pratinjau
-// halaman presensi) dianggap tiket hari ini; CONTOH-HARILAIN = tiket hari lain;
-// selain itu tidak valid. Hanya di memori server, tidak masuk ke daftar.
+// halaman presensi) dianggap tiket hari ini; CONTOH-MHS- dan CONTOH-DOSEN-
+// mensimulasikan tiket mahasiswa/dosen ITERA; CONTOH-HARILAIN = tiket hari lain;
+// selain itu tidak valid. Tersimpan sementara di memori server dan langsung
+// tampil di daftar presensi selama sesi pengembangan berjalan.
 const terpindai = new Map<string, Presensi>();
 
+/** Reset hasil scan di memori (dipakai pengujian). */
+export function resetScanContoh(): void {
+  terpindai.clear();
+}
+
 export function scanContoh(kode: string, sekarang = new Date()): HasilScan {
-  const k = kode.trim().toUpperCase();
+  const bersih = normalisasiKodeTiket(kode);
+  if (!bersih) return { status: "tidak-valid" };
+  const k = bersih.toUpperCase();
   const tanggal = tanggalWib(sekarang);
-  if (k === "CONTOH-HARILAIN") return { status: "hari-lain", tanggal: HARI_FESTIVAL[0] };
+  if (k === "CONTOH-HARILAIN") {
+    const hariLain = tanggal === HARI_FESTIVAL[0] ? HARI_FESTIVAL[1] : HARI_FESTIVAL[0];
+    return { status: "hari-lain", tanggal: hariLain };
+  }
   if (!/^(CONTOH|PRATINJAU)-[A-Z0-9-]{1,60}$/.test(k)) return { status: "tidak-valid" };
   const kunci = `${tanggal}|${k}`;
   const lama = terpindai.get(kunci);
   if (lama) return { status: "sudah", presensi: lama };
   const n = terpindai.size + 1;
+  const kategori = kategoriKodeContoh(k);
   const presensi: Presensi = {
     id: kunci,
-    nama: `Peserta Contoh ${n}`,
-    email: `peserta.contoh${n}@example.com`,
+    nama: `${{ mahasiswa: "Mahasiswa", dosen: "Dosen", umum: "Peserta" }[kategori]} Contoh ${n}`,
+    email: {
+      mahasiswa: `contoh.999${String(900 + n).padStart(6, "0")}@student.itera.ac.id`,
+      dosen: `contoh.dosen${String(800 + n).padStart(3, "0")}@itera.ac.id`,
+      umum: `peserta.contoh${n}@example.com`,
+    }[kategori],
     tanggal,
     waktu: sekarang.toISOString(),
   };
@@ -106,7 +124,14 @@ const data = () => (cache ??= buatData());
 export const sumberContoh: SumberData = {
   jenis: "contoh",
   async daftarPresensi(filter) {
-    return saringPresensi(data().presensi, filter);
+    // Hasil scan sesi ini ditaruh di urutan teratas (terbaru dulu) supaya
+    // langsung terlihat di /admin/pengunjung bahkan saat uji coba sebelum
+    // tanggal festival (Desember 2026).
+    const gabungan =
+      terpindai.size === 0
+        ? data().presensi
+        : [...[...terpindai.values()].reverse(), ...data().presensi];
+    return saringPresensi(gabungan, filter);
   },
   async catatScan(kode) {
     return scanContoh(kode);

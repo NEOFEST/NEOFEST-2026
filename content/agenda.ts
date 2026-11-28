@@ -1,139 +1,81 @@
-export type AgendaAccent = "navy" | "orange" | "gold";
-
-export type AgendaHeroLetter = {
-  readonly char: string;
-  readonly accent: AgendaAccent;
+export type TahapPekanAcara = {
+  nomor: number;
+  judul: string;
+  deskripsi: string;
+  /** Posisi kartu (260×175) di kanvas Figma 1280×2240 */
+  posisi: string;
+  ukuranJudul?: string;
 };
 
-export type AgendaStopPosition = {
-  /** Persentase horizontal (0-100) pada kanvas roadmap desktop */
-  readonly left: number;
-  /** Persentase vertikal (0-100) pada kanvas roadmap desktop */
-  readonly top: number;
+export type RundownPekan = {
+  judul: string;
+  subjudul: string;
+  /** Posisi kolom (440px) di kanvas Figma 1280×2240 */
+  posisiFrame: string;
+  agenda: string[];
 };
 
-export type AgendaStop = {
-  readonly number: 1 | 2 | 3 | 4 | 5 | 6 | 7;
-  readonly id: string;
-  readonly title: string;
-  readonly desc: string;
-  readonly desktopPos: AgendaStopPosition;
+export type MomenPenting = {
+  judul: [string, string];
+  deskripsi: string;
+  gambar: string;
+  warnaJudul: string;
+  /** Posisi kartu (328×231) di kanvas Figma 1280×2240 */
+  posisi: string;
 };
 
-export type AgendaRundownWeek = {
-  readonly id: string;
-  readonly label: string;
-  readonly subtitle: string;
-  readonly items: readonly string[];
-};
-
-export type AgendaMomentTone = "warm" | "peach" | "sky";
-
-export type AgendaMoment = {
-  readonly id: string;
-  readonly title: string;
-  readonly desc: string;
-  readonly tone: AgendaMomentTone;
-  readonly titleAccent: "navy" | "orange";
-};
-
-export type AgendaContent = {
-  readonly hero: {
-    readonly letters: readonly AgendaHeroLetter[];
-    readonly titleText: string;
-    readonly subtitle: string;
-  };
-  readonly roadmap: {
-    readonly titleFirst: string;
-    readonly titleSecond: string;
-    readonly subtitle: string;
-    readonly stops: readonly AgendaStop[];
-  };
-  readonly rundown: {
-    readonly titleFirst: string;
-    readonly titleSecond: string;
-    readonly weeks: readonly AgendaRundownWeek[];
-  };
-  readonly moments: {
-    readonly titleFirst: string;
-    readonly titleSecond: string;
-    readonly banner: string;
-    readonly items: readonly AgendaMoment[];
-  };
-};
-
-export const agendaHero: AgendaContent["hero"] = {
-  titleText: "AGENDA",
-  letters: [
-    { char: "A", accent: "navy" },
-    { char: "G", accent: "orange" },
-    { char: "E", accent: "navy" },
-    { char: "N", accent: "gold" },
-    { char: "D", accent: "orange" },
-    { char: "A", accent: "navy" },
-  ],
-  subtitle:
-    "Ikuti perjalanan dua pekan penuh kreativitas, kolaborasi, dan perayaan inovasi di NEOFEST!",
-};
-
-export const agendaRoadmapStops: readonly AgendaStop[] = [
+export const TAHAP_PEKAN_ACARA: TahapPekanAcara[] = [
   {
-    number: 1,
-    id: "pra-event",
-    title: "PRA EVENT",
-    desc: "Pembukaan resmi dan kick off dua pekan acara.",
-    desktopPos: { left: 24, top: 23.5 },
+    nomor: 1,
+    judul: "PRA EVENT",
+    deskripsi: "Pembukaan resmi dan kick off dua pekan acara.",
+    posisi: "xl:left-[182px] xl:top-[742px]",
   },
   {
-    number: 2,
-    id: "pembukaan",
-    title: "PEMBUKAAN",
-    desc: "Pembukaan resmi dan kick-off dua pekan acara",
-    desktopPos: { left: 44.5, top: 30 },
+    nomor: 2,
+    judul: "PEMBUKAAN",
+    deskripsi: "Pembukaan resmi dan kick-off dua pekan acara",
+    posisi: "xl:left-[441px] xl:top-[788px]",
   },
   {
-    number: 3,
-    id: "iibfe",
-    title: "IIBFE",
-    desc: "Pembukaan resmi dan kick-off dua pekan acara",
-    desktopPos: { left: 64.5, top: 34 },
+    nomor: 3,
+    judul: "IIBFE",
+    deskripsi: "Pembukaan resmi dan kick-off dua pekan acara",
+    posisi: "xl:left-[696px] xl:top-[812px]",
   },
   {
-    number: 4,
-    id: "itgt",
-    title: "ITGT",
-    desc: "Ajang kompetisi kreativitas dan talenta mahasiswa",
-    desktopPos: { left: 87, top: 44.5 },
+    nomor: 4,
+    judul: "ITGT",
+    deskripsi: "Ajang kompetisi kreativitas dan talenta mahasiswa",
+    posisi: "xl:left-[902px] xl:top-[925px]",
   },
   {
-    number: 5,
-    id: "workshop",
-    title: "WORKSHOP",
-    desc: "Sesi berbagi ilmu, praktik, dan pengembangan diri",
-    desktopPos: { left: 60.5, top: 55 },
+    nomor: 5,
+    judul: "WORKSHOP",
+    deskripsi: "Sesi berbagi ilmu, praktik, dan pengembangan diri",
+    posisi: "xl:left-[641px] xl:top-[979px]",
   },
   {
-    number: 6,
-    id: "booth-interaktif",
-    title: "BOOTH INTERAKTIF",
-    desc: "Coba, mainkan, dan rasakan berbagai karya inovatif",
-    desktopPos: { left: 40.5, top: 61 },
+    nomor: 6,
+    judul: "BOOTH INTERAKTIF",
+    deskripsi: "Coba, mainkan, dan rasakan berbagai karya inovatif",
+    posisi: "xl:left-[394px] xl:top-[1025px]",
+    ukuranJudul: "text-[18.5px]",
   },
   {
-    number: 7,
-    id: "penutupan",
-    title: "PENUTUPAN",
-    desc: "Puncak perayaan, apresiasi, dan penutupan NEOFEST",
-    desktopPos: { left: 24.5, top: 74.5 },
+    nomor: 7,
+    judul: "PENUTUPAN",
+    deskripsi: "Puncak perayaan, apresiasi, dan penutupan NEOFEST",
+    posisi: "xl:left-[203px] xl:top-[1139px]",
   },
 ];
 
-export const agendaRundownWeeks: readonly AgendaRundownWeek[] = [
+export const RUNDOWN_PEKAN: RundownPekan[] = [
   {
-    id: "pekan-1",
-    label: "Pekan 1",
-    subtitle: "(Eksplorasi & Persiapan)",
-    items: [
+    judul: "Pekan 1",
+    subjudul: "(Eksplorasi & Persiapan)",
+    posisiFrame: "xl:left-[160px] xl:top-[1462px] xl:w-[440px]",
+    agenda: [
       "Pra-Event & rangkaian pemanasan",
       "Pembukaan resmi NEOFEST",
       "Workshop seri awal",
@@ -141,10 +83,10 @@ export const agendaRundownWeeks: readonly AgendaRundownWeek[] = [
     ],
   },
   {
-    id: "pekan-2",
-    label: "Pekan 2",
-    subtitle: "(Puncak & Perayaan)",
-    items: [
+    judul: "Pekan 2",
+    subjudul: "(Puncak & Perayaan)",
+    posisiFrame: "xl:left-[680px] xl:top-[1462px] xl:w-[440px]",
+    agenda: [
       "Pelaksanaan utama IIBFE",
       "Babak utama ITGT",
       "Workshop lanjutan",
@@ -154,48 +96,26 @@ export const agendaRundownWeeks: readonly AgendaRundownWeek[] = [
   },
 ];
 
-export const agendaMomentItems: readonly AgendaMoment[] = [
+export const MOMEN_PENTING: MomenPenting[] = [
   {
-    id: "pembukaan-neofest",
-    title: "PEMBUKAAN NEOFEST",
-    desc: "Awal perjalanan dua pekan penuh kreativitas!",
-    tone: "warm",
-    titleAccent: "navy",
+    judul: ["PEMBUKAAN", "NEOFEST"],
+    deskripsi: "Awal perjalanan dua pekan\npenuh kreativitas!",
+    gambar: "/agenda/momen-pembukaan.svg",
+    warnaJudul: "text-[#084973]",
+    posisi: "xl:left-[124px] xl:top-[1916px]",
   },
   {
-    id: "puncak-iibfe-itgt",
-    title: "PUNCAK IIBFE & ITGT",
-    desc: "Sajian utama inovasi, ide bisnis, dan dua talenta mahasiswa",
-    tone: "peach",
-    titleAccent: "navy",
+    judul: ["PUNCAK", "IIBFE & ITGT"],
+    deskripsi: "Sajian utama inovasi, ide bisnis,\ndan dua talenta mahasiswa",
+    gambar: "/agenda/momen-puncak.svg",
+    warnaJudul: "text-[#084973]",
+    posisi: "xl:left-[476px] xl:top-[1916px]",
   },
   {
-    id: "penutupan-apresiasi",
-    title: "PENUTUPAN & APRESIASI",
-    desc: "Rayakan bersama seluruh pencapaian NEOFEST!",
-    tone: "sky",
-    titleAccent: "orange",
+    judul: ["PENUTUPAN &", "APRESIASI"],
+    deskripsi: "Rayakan bersama seluruh\npencapaian NEOFEST!",
+    gambar: "/agenda/momen-penutupan.svg",
+    warnaJudul: "text-[#F3620F]",
+    posisi: "xl:left-[828px] xl:top-[1916px]",
   },
 ];
-
-export const agenda: AgendaContent = {
-  hero: agendaHero,
-  roadmap: {
-    titleFirst: "PEKAN",
-    titleSecond: "ACARA",
-    subtitle:
-      "Rangkaian agenda utama NEOFEST selama dua pekan, dari pembukaan hingga penutupan",
-    stops: agendaRoadmapStops,
-  },
-  rundown: {
-    titleFirst: "RUNDOWN",
-    titleSecond: "PEKAN",
-    weeks: agendaRundownWeeks,
-  },
-  moments: {
-    titleFirst: "MOMEN",
-    titleSecond: "PENTING",
-    banner: "Jangan lewatkan hari-hari spesial berikut!",
-    items: agendaMomentItems,
-  },
-};

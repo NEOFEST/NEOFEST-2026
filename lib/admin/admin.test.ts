@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { presensiKeCsv, selCsv } from "./csv";
-import { jamWib, labelHari, labelHariKe, tanggalWib } from "./festival";
+import { afterEach, describe, expect, it } from "vitest";
+import { namaBerkasCsv, presensiKeCsv, selCsv } from "./csv";
+import { jamWib, labelHari, labelHariKe, labelJam, tanggalWib } from "./festival";
 import { filterDariParam, filterKeParam, halamanDariParam } from "./filter";
 import {
   hitungPerJam,
@@ -12,7 +12,8 @@ import {
   saringPresensi,
   skalaRapi,
 } from "./ringkasan";
-import { scanContoh, sumberContoh } from "./sumber/contoh";
+import { resetScanContoh, scanContoh, sumberContoh } from "./sumber/contoh";
+import { normalisasiKodeTiket } from "./tiket";
 import type { Presensi } from "./tipe";
 
 function p(id: string, tanggal: string, jam: string, email = `${id}@x.id`): Presensi {
@@ -118,9 +119,22 @@ describe("CSV", () => {
     const dsn = presensiKeCsv([p("3", "2026-12-04", "13:05", "dr.sari@itera.ac.id")]);
     expect(dsn).toContain(",dr.sari@itera.ac.id,Dosen/Tendik ITERA\r\n");
   });
+  it("membentuk nama berkas CSV yang aman dan memuat filter kategori", () => {
+    expect(namaBerkasCsv("contoh", {})).toBe("presensi-neofest-CONTOH-semua-hari.csv");
+    expect(namaBerkasCsv("contoh", { tanggal: "2026-12-04", kategori: "mahasiswa" })).toBe(
+      "presensi-neofest-CONTOH-2026-12-04-mahasiswa.csv",
+    );
+    expect(namaBerkasCsv("supabase", { tanggal: "2026-12-11", kategori: "dosen" })).toBe(
+      "presensi-neofest-2026-12-11-dosen.csv",
+    );
+  });
 });
 
 describe("sumber contoh", () => {
+  afterEach(() => {
+    resetScanContoh();
+  });
+
   it("satu presensi per orang per hari dan hanya data buatan", async () => {
     const semua = await sumberContoh.daftarPresensi();
     const kunci = new Set(semua.map((x) => `${x.tanggal}|${x.email}`));
@@ -136,9 +150,25 @@ describe("sumber contoh", () => {
     // ketiga kategori ada supaya kartu dan grafik per kategori bisa dicoba
     expect(new Set(semua.map(kategoriPresensi)).size).toBe(3);
   });
+
+  it("hasil scan baru langsung masuk ke daftarPresensi sumber contoh", async () => {
+    const sebelum = await sumberContoh.daftarPresensi();
+    const hasil = await sumberContoh.catatScan("CONTOH-MHS-99");
+    expect(hasil.status).toBe("berhasil");
+    const sesudah = await sumberContoh.daftarPresensi();
+    expect(sesudah.length).toBe(sebelum.length + 1);
+    if (hasil.status === "berhasil") {
+      expect(kategoriPresensi(hasil.presensi)).toBe("mahasiswa");
+      expect(sesudah[0].id).toBe(hasil.presensi.id);
+    }
+  });
 });
 
 describe("scan QR tiket (mode contoh)", () => {
+  afterEach(() => {
+    resetScanContoh();
+  });
+
   const jam = new Date("2026-12-04T03:00:00Z"); // 10.00 WIB Day 1
   it("tercatat sekali per hari, ulangan = sudah presensi", () => {
     const a = scanContoh("contoh-uji1", jam);
@@ -148,11 +178,31 @@ describe("scan QR tiket (mode contoh)", () => {
     expect(scanContoh("CONTOH-UJI1", new Date("2026-12-05T03:00:00Z")).status).toBe("berhasil"); // hari berikutnya
   });
 
+  it("mendukung simulasi kategori mahasiswa, dosen, dan umum", () => {
+    const mhs = scanContoh("CONTOH-MHS-1", jam);
+    const dsn = scanContoh("CONTOH-DOSEN-1", jam);
+    const umum = scanContoh("CONTOH-UMUM-1", jam);
+    expect(mhs.status === "berhasil" && kategoriPresensi(mhs.presensi)).toBe("mahasiswa");
+    expect(dsn.status === "berhasil" && kategoriPresensi(dsn.presensi)).toBe("dosen");
+    expect(umum.status === "berhasil" && kategoriPresensi(umum.presensi)).toBe("umum");
+  });
+
   it("menolak kode asing dan tiket hari lain", () => {
     expect(scanContoh("https://contoh.com", jam)).toEqual({ status: "tidak-valid" });
     expect(scanContoh("", jam)).toEqual({ status: "tidak-valid" });
-    expect(scanContoh("CONTOH-HARILAIN", jam).status).toBe("hari-lain");
+    const hariLain = scanContoh("CONTOH-HARILAIN", jam);
+    expect(hariLain.status).toBe("hari-lain");
+    if (hariLain.status === "hari-lain") {
+      expect(hariLain.tanggal).not.toBe("2026-12-04");
+    }
     expect(scanContoh("PRATINJAU-1764800000000", jam).status).toBe("berhasil");
+  });
+
+  it("membersihkan karakter kontrol dan batas panjang kode tiket", () => {
+    expect(normalisasiKodeTiket("  CONTOH-1\r\n\t ")).toBe("CONTOH-1");
+    expect(normalisasiKodeTiket("   ")).toBeNull();
+    expect(normalisasiKodeTiket(null)).toBeNull();
+    expect(normalisasiKodeTiket("A".repeat(250))?.length).toBe(200);
   });
 });
 
@@ -193,6 +243,8 @@ describe("label hari", () => {
     expect(labelHari("2026-12-04")).toBe("4 Desember");
     expect(labelHari("2026-12-11")).toBe("11 Desember");
     expect(labelHariKe("2026-12-05")).toBe("Day 2");
+    expect(labelHariKe("2026-11-28")).toBe("Di luar jadwal");
+    expect(labelJam("tidak-valid")).toBe("--.--");
   });
 });
 
