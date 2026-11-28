@@ -17,7 +17,8 @@ export const TARGET_KETERLIBATAN = 80;
 
 /** "Day 1" untuk 4 Des, "Day 2" untuk 5 Des, dst. (sama dengan tiket presensi). */
 export function labelHariKe(tanggal: Tanggal): string {
-  return `Day ${HARI_FESTIVAL.indexOf(tanggal) + 1}`;
+  const idx = HARI_FESTIVAL.indexOf(tanggal);
+  return idx >= 0 ? `Day ${idx + 1}` : "Di luar jadwal";
 }
 
 export function adalahHariFestival(nilai: string | undefined): nilai is Tanggal {
@@ -54,7 +55,9 @@ const FORMAT_HARI = new Intl.DateTimeFormat("id-ID", {
 
 /** "4 Desember" */
 export function labelHari(tanggal: Tanggal): string {
-  return FORMAT_HARI.format(new Date(`${tanggal}T00:00:00Z`));
+  const waktu = new Date(`${tanggal}T00:00:00Z`);
+  if (Number.isNaN(waktu.getTime())) return tanggal;
+  return FORMAT_HARI.format(waktu);
 }
 
 const FORMAT_WAKTU = new Intl.DateTimeFormat("id-ID", {
@@ -66,5 +69,7 @@ const FORMAT_WAKTU = new Intl.DateTimeFormat("id-ID", {
 
 /** "13.05" (WIB) */
 export function labelJam(iso: string): string {
-  return FORMAT_WAKTU.format(new Date(iso));
+  const waktu = new Date(iso);
+  if (Number.isNaN(waktu.getTime())) return "--.--";
+  return FORMAT_WAKTU.format(waktu);
 }
