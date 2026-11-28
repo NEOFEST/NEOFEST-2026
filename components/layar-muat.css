@@ -13,10 +13,19 @@
   background: radial-gradient(120% 90% at 50% 38%, #fff6d6 0%, #ffe9af 48%, #fecb7c 100%);
   font-family: "Averia Libre", serif;
   color: #084973;
-  transition: opacity 0.45s ease, visibility 0.45s;
+  transform-origin: center;
+  transition: opacity 0.1s ease-out, transform 0.1s ease-out, visibility 0.1s;
+}
+.lm-video {
+  display: block;
+  width: min(28vw, 320px);
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
 }
 .lm--selesai {
   opacity: 0;
+  transform: scale(1.04);
   visibility: hidden;
   pointer-events: none;
 }
@@ -65,13 +74,12 @@
   height: 104px;
   margin-bottom: 18px;
 }
-.lm-logo img {
+.lm-logo-video {
   position: relative;
   z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgb(8 73 115 / 0.18));
 }
 .lm-bayang {
   position: absolute;
@@ -191,6 +199,7 @@
 
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
+  .lm-video { width: min(58vw, 280px); max-height: 68vh; }
   .lm-logo { width: 80px; height: 80px; margin-bottom: 16px; }
   .lm-bayang { width: 50px; margin-left: -25px; bottom: -10px; }
   .lm-nama { font-size: 36px; }
