@@ -1,0 +1,1177 @@
+/*
+ * Halaman presensi (Figma "Neofest Presence Page").
+ *
+ * --u = 1px di Figma. Desktop (>= 768px): kanvas 1280px diperbesar/diperkecil
+ * selebar layar. HP: kanvas 401px selebar layar (maks. 1.25x agar tidak raksasa
+ * di tablet kecil). Semua ukuran ditulis calc(<px Figma> * var(--u)).
+ *
+ * Desain tidak memakai navbar/footer situs, jadi halaman ini menutup layar penuh.
+ */
+
+.ps-layar {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+}
+
+/* ---------- Login ---------- */
+
+.ps-layar--login {
+  background: #ffe9af;
+}
+
+.ps-login {
+  --u: calc(100cqw / 1280);
+  position: relative;
+  width: 100%;
+  min-height: max(calc(832 * var(--u)), 100dvh);
+  overflow: hidden;
+}
+
+.ps-login img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ps-langit {
+  top: 0;
+  left: 0;
+  width: calc(1280 * var(--u));
+  height: calc(385 * var(--u));
+}
+
+.ps-gerbang {
+  bottom: 0;
+  left: calc(223.7 * var(--u));
+  width: calc(826 * var(--u));
+  height: calc(551 * var(--u));
+}
+
+.ps-pagar {
+  bottom: 0;
+  left: 0;
+  width: calc(1279 * var(--u));
+  height: calc(450 * var(--u));
+}
+
+.ps-awan-kiri {
+  bottom: 0;
+  left: 0;
+  width: calc(354 * var(--u));
+  height: calc(240 * var(--u));
+}
+
+.ps-awan-kanan {
+  bottom: 0;
+  right: 0;
+  width: calc(361 * var(--u));
+  height: calc(241 * var(--u));
+}
+
+.ps-hp {
+  display: none;
+}
+
+.ps-judul {
+  position: absolute;
+  top: calc(117 * var(--u));
+  left: 50%;
+  width: calc(1114 * var(--u));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  text-align: center;
+  animation: ps-melayang 2s linear infinite;
+}
+
+/* Figma: Frame 43 naik 19px lalu turun, 2 detik, berulang. */
+@keyframes ps-melayang {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  47.52% {
+    translate: 0 calc(-19 * var(--u));
+  }
+}
+
+.ps-judul h1 {
+  /* Figma: kotak 64px tetap; teks yang lebih tinggi (3 baris di HP) meluber
+     ke atas dan bawah, jadi posisi paragraf tidak ikut turun. */
+  height: calc(64 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: Pagkaki, "Averia Libre", serif;
+  font-size: calc(59 * var(--u));
+  line-height: calc(64 * var(--u));
+  letter-spacing: calc(3 * var(--u));
+  text-transform: uppercase;
+  color: #ffc20a;
+  -webkit-text-stroke: calc(1 * var(--u)) rgba(0, 0, 0, 0.45);
+  text-shadow: 0 calc(5 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.25);
+}
+
+.ps-judul h1 .ps-oranye {
+  color: #f3620f;
+}
+
+.ps-judul p {
+  /* Satu baris seperti Figma; mencegah terlipat karena pembulatan di layar lebar. */
+  white-space: nowrap;
+  font-family: "Averia Libre", serif;
+  font-size: calc(36 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: #084973;
+  text-shadow: 0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.5);
+}
+
+.ps-tombol-google {
+  position: absolute;
+  bottom: calc(169 * var(--u));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  padding: calc(20 * var(--u)) calc(17 * var(--u));
+  height: calc(72 * var(--u));
+  border: 0;
+  background: linear-gradient(to bottom, #ffc20a 37.5%, #cc9900);
+  cursor: pointer;
+  transition:
+    translate 150ms ease,
+    filter 150ms ease;
+}
+
+.ps-tombol-google:hover {
+  translate: -50% calc(-3 * var(--u));
+  filter: brightness(1.06);
+}
+
+.ps-tombol-google:active {
+  translate: -50% 0;
+  filter: brightness(0.95);
+}
+
+.ps-tombol-google:focus-visible,
+.ps-tombol:focus-visible,
+.ps-kontrol:focus-visible {
+  outline: 3px solid #084973;
+  outline-offset: 3px;
+}
+
+.ps-tombol-google .ps-logo-google {
+  position: static;
+  width: calc(31 * var(--u));
+  height: calc(32 * var(--u));
+}
+
+.ps-tombol-google span {
+  width: calc(339 * var(--u));
+  font-family: Pagkaki, "Averia Libre", serif;
+  font-size: calc(31 * var(--u));
+  line-height: calc(30 * var(--u));
+  letter-spacing: calc(3 * var(--u));
+  text-transform: uppercase;
+  text-align: center;
+  color: #f3620f;
+  -webkit-text-stroke: calc(1 * var(--u)) rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 767px) {
+  .ps-login {
+    --u: min(calc(100cqw / 401), 1.25px);
+    width: calc(401 * var(--u));
+    /* HP pendek: tombol login tetap terlihat tanpa scroll (judul di atas,
+       gerbang + tombol menempel di bawah layar). */
+    min-height: max(calc(600 * var(--u)), 100dvh);
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  .ps-desktop {
+    display: none;
+  }
+
+  .ps-hp {
+    display: block;
+  }
+
+  .ps-langit-hp {
+    top: 0;
+    left: 0;
+    width: calc(401 * var(--u));
+    height: calc(444 * var(--u));
+  }
+
+  .ps-gerbang-hp {
+    bottom: 0;
+    left: 0;
+    width: calc(401 * var(--u));
+    height: calc(370 * var(--u));
+  }
+
+  /* Figma HP: tanpa animasi. */
+  .ps-judul {
+    top: calc(172 * var(--u));
+    left: calc(22 * var(--u));
+    width: calc(357 * var(--u));
+    transform: none;
+    gap: calc(50 * var(--u));
+    animation: none;
+  }
+
+  .ps-judul h1 {
+    font-size: calc(55 * var(--u));
+    line-height: calc(50 * var(--u));
+  }
+
+  .ps-judul p {
+    white-space: normal;
+    font-size: calc(29 * var(--u));
+    line-height: calc(35 * var(--u));
+  }
+
+  .ps-tombol-google {
+    bottom: calc(90.3 * var(--u));
+    left: calc(51 * var(--u));
+    width: calc(291 * var(--u));
+    translate: 0 0;
+  }
+
+  .ps-tombol-google:hover {
+    translate: 0 calc(-3 * var(--u));
+  }
+
+  .ps-tombol-google:active {
+    translate: 0 0;
+  }
+
+  .ps-tombol-google span {
+    width: calc(214 * var(--u));
+    font-size: calc(28 * var(--u));
+    /* Figma: teks dua baris rata bawah terhadap logo, jadi sedikit lebih rendah. */
+    translate: 0 calc(7 * var(--u));
+  }
+}
+
+/* ---------- Form data satu kali ---------- */
+
+.ps-layar--form {
+  background: #0d2414;
+}
+
+.ps-latar-hutan {
+  position: fixed;
+  inset: 0;
+}
+
+.ps-latar-hutan--redup::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(7.5px);
+}
+
+.ps-form-isi {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding-block: 24px;
+}
+
+.ps-kartu {
+  --u: calc(100cqw / 1280);
+  position: relative;
+  width: calc(413 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(65 * var(--u));
+  padding: calc(100 * var(--u)) calc(27 * var(--u)) calc(50 * var(--u))
+    calc(23 * var(--u));
+  border-radius: calc(30 * var(--u));
+  background: var(--ps-kartu);
+}
+
+.ps-kartu--mahasiswa {
+  --ps-kartu: #fecb7c;
+  --ps-aksen: #f3620f;
+  --ps-judul-atas: #ffc20a;
+  --ps-judul-bawah: #e3a400;
+  --ps-tombol: linear-gradient(to bottom, #ffc20a, #cc9900);
+  --ps-tombol-teks: #f3620f;
+}
+
+.ps-kartu--umum {
+  --ps-kartu: #00a8a7;
+  --ps-aksen: #084973;
+  --ps-judul-atas: #084973;
+  --ps-judul-bawah: #053452;
+  --ps-tombol: linear-gradient(179.22deg, #3086ff 29.727%, #084973 96.868%);
+  --ps-tombol-teks: #084973;
+}
+
+.ps-kupu {
+  position: absolute;
+  top: calc(14 * var(--u));
+  width: calc(60 * var(--u));
+  height: calc(69 * var(--u));
+  pointer-events: none;
+}
+
+.ps-kupu--kiri {
+  left: calc(16 * var(--u));
+  transform: scaleX(-1);
+}
+
+.ps-kupu--kanan {
+  right: calc(18 * var(--u));
+}
+
+.ps-kartu h1 {
+  width: calc(353 * var(--u));
+  min-height: calc(89 * var(--u));
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Pagkaki, "Averia Libre", serif;
+  font-size: calc(50 * var(--u));
+  line-height: calc(45 * var(--u));
+  letter-spacing: calc(3 * var(--u));
+  text-transform: uppercase;
+  text-align: center;
+  /* Figma: isi kuning dengan bayangan dalam + garis tepi hitam 1px. */
+  background: linear-gradient(
+    to bottom,
+    var(--ps-judul-atas) 55%,
+    var(--ps-judul-bawah)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: calc(1 * var(--u)) #000;
+}
+
+.ps-field {
+  width: calc(359 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(11 * var(--u));
+}
+
+.ps-field label {
+  font-family: "Averia Libre", serif;
+  font-size: calc(21 * var(--u));
+  line-height: calc(23 * var(--u));
+  color: #000;
+}
+
+.ps-pilihan {
+  position: relative;
+}
+
+.ps-kontrol {
+  width: 100%;
+  height: calc(60 * var(--u));
+  padding: 0 calc(20 * var(--u)) 0 calc(16 * var(--u));
+  border: calc(3 * var(--u)) solid var(--ps-aksen);
+  border-radius: calc(10 * var(--u));
+  background: var(--ps-kartu);
+  font-family: "Averia Libre", serif;
+  font-size: calc(21 * var(--u));
+  color: var(--ps-aksen);
+  appearance: none;
+}
+
+.ps-kontrol::placeholder {
+  color: var(--ps-aksen);
+  opacity: 0.75;
+}
+
+select.ps-kontrol {
+  padding-right: calc(48 * var(--u));
+  cursor: pointer;
+}
+
+select.ps-kontrol:invalid {
+  color: color-mix(in srgb, var(--ps-aksen) 75%, transparent);
+}
+
+select.ps-kontrol option {
+  color: #1c1917;
+  background: #fff;
+}
+
+input.ps-kontrol {
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  input.ps-kontrol {
+    text-align: left;
+  }
+}
+
+.ps-panah {
+  position: absolute;
+  top: 50%;
+  right: calc(20 * var(--u));
+  width: calc(15 * var(--u));
+  height: calc(13.2 * var(--u));
+  transform: translateY(-50%) scaleY(-1);
+  pointer-events: none;
+}
+
+.ps-galat {
+  font-family: "Averia Libre", serif;
+  font-size: calc(16 * var(--u));
+  line-height: 1.2;
+  color: #7a1500;
+}
+
+.ps-kartu--umum .ps-galat {
+  color: #3d0a00;
+}
+
+.ps-tombol {
+  padding: calc(12 * var(--u)) calc(30 * var(--u));
+  border: 0;
+  background: var(--ps-tombol);
+  font-family: "Averia Libre", serif;
+  font-weight: 700;
+  font-size: calc(21 * var(--u));
+  line-height: 1.2;
+  color: var(--ps-tombol-teks);
+  -webkit-text-stroke: calc(0.75 * var(--u)) rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition:
+    translate 150ms ease,
+    filter 150ms ease;
+}
+
+.ps-tombol:hover:not(:disabled) {
+  translate: 0 calc(-2 * var(--u));
+  filter: brightness(1.07);
+}
+
+.ps-tombol:active:not(:disabled) {
+  translate: 0 0;
+  filter: brightness(0.95);
+}
+
+.ps-tombol:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+  .ps-kartu {
+    --u: min(calc(100cqw / 401), 1.25px);
+    width: calc(352 * var(--u));
+  }
+
+  .ps-kartu--umum {
+    gap: calc(60 * var(--u));
+  }
+
+  .ps-field {
+    width: 100%;
+  }
+
+  /* Label dua baris di HP: jarak baris 30px seperti form umum di Figma. */
+  .ps-field .ps-label-panjang,
+  .ps-kartu--umum .ps-field label {
+    width: calc(294 * var(--u));
+    line-height: calc(30 * var(--u));
+  }
+
+  .ps-kupu {
+    top: calc(15 * var(--u));
+  }
+}
+
+/* ---------- Tiket / pass digital ---------- */
+
+.ps-layar--tiket {
+  background: #1f5a2c;
+}
+
+.ps-tiket-isi {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding-block: 24px;
+}
+
+/* Desktop: karcis 504x527 (Figma "Subtract"); isi diletakkan per koordinat Figma. */
+.ps-tiket {
+  --u: calc(100cqw / 1280);
+  position: relative;
+  /* Figma: karcis 7.5px di bawah titik tengah layar. */
+  margin-top: calc(15 * var(--u));
+  width: calc(504 * var(--u));
+  height: calc(527 * var(--u));
+  color: #000;
+}
+
+.ps-tiket--oranye {
+  --ps-aksen: #f3620f;
+  --ps-pekan: #ffc20a;
+  --ps-tag: rgba(255, 194, 10, 0.5);
+}
+
+.ps-tiket--biru {
+  --ps-aksen: #084973;
+  --ps-pekan: #3086ff;
+  --ps-tag: rgba(48, 134, 255, 0.5);
+}
+
+.ps-tiket > * {
+  position: absolute;
+}
+
+.ps-tiket-latar {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.ps-sobekan {
+  top: calc(40 * var(--u));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  rotate: 180deg;
+}
+
+.ps-sobekan-pekan {
+  width: calc(245 * var(--u));
+  height: calc(25 * var(--u));
+  font-family: Pagkaki, "Averia Libre", serif;
+  font-size: calc(21 * var(--u));
+  line-height: calc(25 * var(--u));
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ps-pekan);
+}
+
+.ps-sobekan-tag {
+  display: flex;
+  gap: calc(14 * var(--u));
+}
+
+.ps-sobekan-tag span {
+  height: calc(30 * var(--u));
+  padding-inline: calc(6 * var(--u));
+  background: var(--ps-tag);
+  font-family: "Averia Libre", serif;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: calc(30 * var(--u));
+  white-space: nowrap;
+  color: var(--ps-aksen);
+}
+
+.ps-garis {
+  top: calc(129.5 * var(--u));
+  left: calc(59.5 * var(--u));
+  width: calc(385 * var(--u));
+  height: calc(3.5 * var(--u));
+  max-width: none;
+}
+
+.ps-qr {
+  top: calc(170 * var(--u));
+  left: calc(37.5 * var(--u));
+  width: calc(138 * var(--u));
+  height: calc(138 * var(--u));
+}
+
+.ps-qr img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.ps-tiket-logo {
+  top: calc(170 * var(--u));
+  left: calc(195.5 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+  filter: drop-shadow(0 calc(3 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.4));
+}
+
+.ps-tiket-logo img {
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+}
+
+.ps-tiket-logo > span {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+
+.ps-tiket-logo-nama {
+  font-family: Pagkaki, "Averia Libre", serif;
+  font-size: calc(26 * var(--u));
+  line-height: calc(19 * var(--u));
+  letter-spacing: calc(3 * var(--u));
+  color: #fff;
+  -webkit-text-stroke: calc(1.6 * var(--u)) rgba(40, 30, 20, 0.75);
+  paint-order: stroke fill;
+}
+
+.ps-tiket-logo-sub {
+  font-family: "Cinzel Decorative", serif;
+  font-weight: 700;
+  font-size: calc(17 * var(--u));
+  line-height: calc(17 * var(--u));
+  letter-spacing: calc(0.55 * var(--u));
+  white-space: nowrap;
+  color: var(--ps-aksen);
+}
+
+.ps-kotak-hari {
+  top: calc(254 * var(--u));
+  left: calc(195.5 * var(--u));
+  width: calc(271 * var(--u));
+  padding: calc(10 * var(--u));
+  border: calc(2 * var(--u)) dashed #da0d1e;
+  font-family: "Averia Libre", serif;
+  font-weight: 700;
+  font-size: calc(21 * var(--u));
+  line-height: calc(30 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+  /* Figma: isi putih kemerahan dengan garis tepi merah. */
+  color: #fff3f3;
+  -webkit-text-stroke: calc(2.4 * var(--u)) #da0d1e;
+  paint-order: stroke fill;
+}
+
+.ps-data {
+  top: calc(345 * var(--u));
+  left: calc(66.5 * var(--u));
+  width: calc(371 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--u));
+  font-family: "Averia Libre", serif;
+  font-size: calc(21 * var(--u));
+  line-height: calc(30 * var(--u));
+}
+
+.ps-data > div {
+  display: grid;
+  grid-template-columns: calc(89 * var(--u)) calc(6 * var(--u)) 1fr;
+  column-gap: 0;
+  align-items: center;
+  min-height: calc(34 * var(--u));
+}
+
+
+.ps-data dd {
+  grid-column: 3;
+  margin-left: calc(11 * var(--u));
+  /* Teks panjang (email kampus) dikecilkan agar tetap satu baris. */
+  font-size: calc(21 * var(--u) * var(--ps-skala, 1));
+  white-space: nowrap;
+}
+
+.ps-data > div::before {
+  content: ":";
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ps-data dt {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ps-data-nama {
+  text-transform: capitalize;
+}
+
+.ps-data-kategori {
+  font-weight: 700;
+  color: var(--ps-aksen);
+}
+
+@media (max-width: 767px) {
+  .ps-tiket {
+    --u: min(calc(100cqw / 401), 1.25px);
+    width: calc(330 * var(--u));
+    height: calc(589 * var(--u));
+    margin-top: 0;
+  }
+
+  .ps-sobekan {
+    top: calc(44 * var(--u));
+    left: calc(165.5 * var(--u));
+  }
+
+  .ps-garis {
+    top: calc(115.5 * var(--u));
+    left: calc(35 * var(--u));
+    width: calc(259 * var(--u));
+  }
+
+  .ps-qr {
+    top: calc(137 * var(--u));
+    left: calc(95.5 * var(--u));
+  }
+
+  /* HP: data ditengah tanpa label, lalu kotak hari, lalu logo (urutan Figma). */
+  .ps-data {
+    top: calc(288.8 * var(--u));
+    left: calc(32 * var(--u));
+    width: calc(266 * var(--u));
+    gap: 0;
+    text-align: center;
+  }
+
+  .ps-data > div {
+    display: block;
+  }
+
+  .ps-data > div::before,
+  .ps-data dt {
+    display: none;
+  }
+
+  .ps-data dd {
+    margin-left: 0;
+    line-height: calc(34 * var(--u));
+  }
+
+  .ps-kotak-hari {
+    top: calc(408.8 * var(--u));
+    left: 50%;
+    translate: -50% 0;
+    width: auto;
+  }
+
+  .ps-tiket-logo {
+    top: calc(480.8 * var(--u));
+    left: calc(52 * var(--u));
+  }
+}
+
+.ps-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Pesan status ---------- */
+
+.ps-pesan {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  width: min(92vw, 460px);
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #084973;
+  color: #fff;
+  font-family: "Averia Libre", serif;
+  font-size: 15px;
+  text-align: center;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-judul {
+    animation: none;
+  }
+
+  .ps-tombol-google,
+  .ps-tombol {
+    transition: none;
+  }
+}
+
+/* =====================================================================
+ * ANIMASI TAMBAHAN (branch FE-Presensi-Animasi, belum disetujui tim desain).
+ * Hanya transform/opacity, tanpa gambar baru. Semua mati bila pengguna
+ * memilih "kurangi animasi". Animasi masuk memakai fill `backwards` supaya
+ * setelah selesai tidak mengunci gaya (hover/klik tetap jalan).
+ * ===================================================================== */
+
+/* Hiasan & interaksi yang tetap ada walau animasi dimatikan */
+.ps-kilau span {
+  position: absolute;
+  /* Font halaman presensi (sama dengan branch FE-Presensi-Aulia), bukan font sistem. */
+  font-family: "Averia Libre", serif;
+  color: #fff;
+  font-size: calc(16 * var(--u));
+  line-height: 1;
+  opacity: 0.75;
+  text-shadow: 0 0 calc(6 * var(--u)) #ffc20a;
+  pointer-events: none;
+}
+.ps-kilau span:nth-child(1) { top: calc(70 * var(--u)); left: calc(170 * var(--u)); }
+.ps-kilau span:nth-child(2) { top: calc(160 * var(--u)); left: calc(1060 * var(--u)); font-size: calc(12 * var(--u)); }
+.ps-kilau span:nth-child(3) { top: calc(270 * var(--u)); left: calc(80 * var(--u)); font-size: calc(11 * var(--u)); }
+.ps-kilau span:nth-child(4) { top: calc(40 * var(--u)); left: calc(770 * var(--u)); font-size: calc(13 * var(--u)); }
+.ps-kilau span:nth-child(5) { top: calc(300 * var(--u)); left: calc(1180 * var(--u)); }
+
+@media (max-width: 767px) {
+  .ps-kilau span:nth-child(1) { top: calc(90 * var(--u)); left: calc(30 * var(--u)); }
+  .ps-kilau span:nth-child(2) { top: calc(130 * var(--u)); left: calc(355 * var(--u)); }
+  .ps-kilau span:nth-child(3) { top: calc(430 * var(--u)); left: calc(18 * var(--u)); }
+  .ps-kilau span:nth-child(4) { top: calc(40 * var(--u)); left: calc(250 * var(--u)); }
+  .ps-kilau span:nth-child(5) { top: calc(470 * var(--u)); left: calc(370 * var(--u)); }
+}
+
+.ps-kupu {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ps-tombol-google .ps-percik {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  translate: -50% -50%;
+  font-family: "Averia Libre", serif;
+  font-size: calc(13 * var(--u));
+  line-height: 1;
+  letter-spacing: 0;
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+}
+
+.ps-pilihan .ps-panah {
+  transition: rotate 250ms ease;
+}
+.ps-pilihan:focus-within .ps-panah {
+  rotate: 180deg;
+}
+
+.ps-kontrol {
+  transition:
+    box-shadow 200ms ease,
+    translate 200ms ease;
+}
+.ps-kontrol:focus {
+  box-shadow: 0 0 0 calc(4 * var(--u)) color-mix(in srgb, var(--ps-aksen) 22%, transparent);
+  translate: 0 calc(-1 * var(--u));
+}
+
+.ps-tiket {
+  transform: perspective(900px) rotateX(var(--ps-miring-x, 0deg)) rotateY(var(--ps-miring-y, 0deg));
+  transition: transform 250ms ease-out;
+}
+
+.ps-qr {
+  overflow: hidden;
+}
+
+.ps-konfeti {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ps-konfeti span {
+  position: absolute;
+  top: -4vh;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+}
+.ps-konfeti .ps-konfeti-bulat {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Login ---- */
+  .ps-judul {
+    animation:
+      ps-judul-masuk 900ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+      ps-melayang 2s linear 900ms infinite;
+  }
+  .ps-judul p {
+    animation: ps-naik 700ms ease-out 350ms backwards;
+  }
+  .ps-tombol-google {
+    animation: ps-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 550ms backwards;
+  }
+  .ps-tombol-google::before {
+    content: "";
+    position: absolute;
+    inset: calc(-4 * var(--u));
+    border: calc(3 * var(--u)) solid #ffc20a;
+    opacity: 0;
+    pointer-events: none;
+    animation: ps-cincin 2.6s ease-out 1.5s infinite;
+  }
+  .ps-tombol-google:active {
+    scale: 0.96;
+  }
+  .ps-tombol-google .ps-percik {
+    animation: ps-percik 700ms ease-out forwards;
+  }
+  .ps-awan-kiri {
+    animation: ps-awan 7s ease-in-out infinite alternate;
+  }
+  .ps-awan-kanan {
+    animation: ps-awan 8s ease-in-out infinite alternate-reverse;
+  }
+  .ps-kilau span {
+    animation: ps-kelip 2.8s ease-in-out infinite;
+  }
+  .ps-kilau span:nth-child(2) { animation-delay: -0.7s; animation-duration: 3.4s; }
+  .ps-kilau span:nth-child(3) { animation-delay: -1.4s; }
+  .ps-kilau span:nth-child(4) { animation-delay: -2.1s; animation-duration: 3.1s; }
+  .ps-kilau span:nth-child(5) { animation-delay: -1s; animation-duration: 2.4s; }
+  .ps-pesan {
+    animation: ps-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  @media (max-width: 767px) {
+    .ps-judul {
+      animation:
+        ps-judul-masuk 900ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+        ps-melayang-hp 3s ease-in-out 900ms infinite;
+    }
+  }
+
+  /* ---- Form ---- */
+  .ps-kartu {
+    animation: ps-kartu-masuk 700ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .ps-kartu h1 {
+    animation: ps-naik 600ms ease-out 250ms backwards;
+  }
+  .ps-field {
+    animation: ps-naik 600ms ease-out 380ms backwards;
+  }
+  .ps-kartu .ps-tombol {
+    animation: ps-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 520ms backwards;
+  }
+  .ps-kartu.ps-geleng {
+    animation: ps-geleng 450ms ease-in-out;
+  }
+  .ps-galat {
+    animation: ps-naik 300ms ease-out;
+  }
+  .ps-kupu {
+    animation:
+      ps-kepak 3.2s ease-in-out infinite,
+      ps-melayang-kupu 2.6s ease-in-out infinite alternate;
+  }
+  .ps-kupu--kanan {
+    animation-delay: -1.1s, -0.8s;
+  }
+  .ps-kupu:hover {
+    animation-duration: 0.9s, 1.3s;
+  }
+  .ps-kupu.ps-kupu--terbang {
+    animation: ps-terbang 1.2s ease-in-out;
+  }
+  .ps-kupu--kiri.ps-kupu--terbang {
+    animation-name: ps-terbang-kiri;
+  }
+  .ps-titik span {
+    animation: ps-titik 1s ease-in-out infinite;
+  }
+  .ps-titik span:nth-child(2) { animation-delay: 0.15s; }
+  .ps-titik span:nth-child(3) { animation-delay: 0.3s; }
+
+  /* ---- Tiket ---- */
+  .ps-tiket {
+    animation: ps-tiket-masuk 950ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  }
+  .ps-tiket.ps-tiket--goyang {
+    animation: ps-tiket-goyang 600ms ease-in-out;
+  }
+  .ps-sobekan-tag span {
+    animation: ps-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) 750ms backwards;
+  }
+  .ps-sobekan-tag span:nth-child(2) {
+    animation-delay: 850ms;
+  }
+  .ps-sobekan-pekan {
+    animation: ps-muncul 500ms ease-out 950ms backwards;
+  }
+  .ps-garis {
+    animation: ps-sobek 650ms ease-out 600ms backwards;
+  }
+  .ps-qr img {
+    animation: ps-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms backwards;
+  }
+  .ps-qr::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.8) 50%, transparent 65%);
+    translate: -130% 0;
+    pointer-events: none;
+    animation: ps-kilap 1.1s ease-in-out 1.6s 2;
+  }
+  .ps-tiket-logo {
+    animation: ps-muncul 500ms ease-out 1.05s backwards;
+  }
+  .ps-kotak-hari {
+    animation: ps-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 1.15s backwards;
+  }
+  .ps-data > div {
+    animation: ps-naik-kiri 450ms ease-out 1s backwards;
+  }
+  .ps-data > div:nth-child(2) { animation-delay: 1.1s; }
+  .ps-data > div:nth-child(3) { animation-delay: 1.2s; }
+  .ps-konfeti span {
+    animation-name: ps-konfeti;
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.6, 1);
+    animation-fill-mode: forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-konfeti {
+    display: none;
+  }
+}
+
+@keyframes ps-judul-masuk {
+  from { opacity: 0; scale: 0.8; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes ps-melayang-hp {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 calc(-8 * var(--u)); }
+}
+@keyframes ps-naik {
+  from { opacity: 0; translate: 0 calc(14 * var(--u)); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes ps-naik-kiri {
+  from { opacity: 0; translate: calc(-14 * var(--u)) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes ps-muncul {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ps-pop {
+  from { opacity: 0; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes ps-cincin {
+  0% { opacity: 0.85; scale: 1; }
+  70%, 100% { opacity: 0; scale: 1.08 1.4; }
+}
+@keyframes ps-percik {
+  from { transform: rotate(var(--sudut)) translateX(0) scale(0.4); opacity: 1; }
+  to { transform: rotate(var(--sudut)) translateX(calc(var(--jarak) * var(--u) * 2.2)) scale(1); opacity: 0; }
+}
+@keyframes ps-awan {
+  from { translate: calc(-7 * var(--u)) 0; }
+  to { translate: calc(7 * var(--u)) calc(-3 * var(--u)); }
+}
+@keyframes ps-kelip {
+  0%, 100% { opacity: 0.2; scale: 0.6; rotate: 0deg; }
+  50% { opacity: 1; scale: 1.15; rotate: 45deg; }
+}
+@keyframes ps-kartu-masuk {
+  from { opacity: 0; scale: 0.85; translate: 0 calc(30 * var(--u)); }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes ps-geleng {
+  0%, 100% { translate: 0 0; }
+  20% { translate: calc(-11 * var(--u)) 0; rotate: -1.5deg; }
+  40% { translate: calc(9 * var(--u)) 0; rotate: 1.2deg; }
+  60% { translate: calc(-6 * var(--u)) 0; rotate: -0.6deg; }
+  80% { translate: calc(4 * var(--u)) 0; }
+}
+@keyframes ps-kepak {
+  0%, 34%, 100% { scale: 1 1; }
+  8%, 24% { scale: 0.45 1; }
+  16% { scale: 1 1; }
+}
+@keyframes ps-melayang-kupu {
+  from { translate: 0 0; }
+  to { translate: 0 calc(-5 * var(--u)); }
+}
+@keyframes ps-terbang {
+  0% { translate: 0 0; rotate: 0deg; scale: 1 1; }
+  15% { scale: 0.45 1; }
+  25% { translate: calc(-16 * var(--u)) calc(-34 * var(--u)); rotate: -18deg; scale: 1 1; }
+  40% { scale: 0.45 1; }
+  55% { translate: calc(-38 * var(--u)) calc(-18 * var(--u)); rotate: 12deg; scale: 1 1; }
+  70% { scale: 0.45 1; }
+  85% { translate: calc(-10 * var(--u)) calc(-6 * var(--u)); rotate: -6deg; scale: 1 1; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes ps-terbang-kiri {
+  0% { translate: 0 0; rotate: 0deg; scale: 1 1; }
+  15% { scale: 0.45 1; }
+  25% { translate: calc(16 * var(--u)) calc(-34 * var(--u)); rotate: 18deg; scale: 1 1; }
+  40% { scale: 0.45 1; }
+  55% { translate: calc(38 * var(--u)) calc(-18 * var(--u)); rotate: -12deg; scale: 1 1; }
+  70% { scale: 0.45 1; }
+  85% { translate: calc(10 * var(--u)) calc(-6 * var(--u)); rotate: 6deg; scale: 1 1; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes ps-titik {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes ps-tiket-masuk {
+  0% { opacity: 0; translate: 0 calc(90 * var(--u)); rotate: -8deg; }
+  60% { opacity: 1; rotate: 2.5deg; }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+@keyframes ps-tiket-goyang {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  20% { rotate: -3.5deg; scale: 1.03; }
+  40% { rotate: 3deg; }
+  60% { rotate: -1.8deg; }
+  80% { rotate: 1deg; }
+}
+@keyframes ps-sobek {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes ps-kilap {
+  from { translate: -130% 0; }
+  to { translate: 130% 0; }
+}
+@keyframes ps-konfeti {
+  0% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  85% { opacity: 1; }
+  100% { opacity: 0; translate: var(--ps-geser) 108vh; rotate: var(--ps-putar); }
+}

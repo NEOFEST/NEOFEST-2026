@@ -1,0 +1,75 @@
+.programWindOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.22) 0%,
+    transparent 12%,
+    transparent 88%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease-out;
+}
+
+.programWindOverlay[data-wind="down"] {
+  opacity: 1;
+  transition: opacity 0.08s ease-in;
+}
+
+.programWindStreak {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  animation: programWindRushUp var(--dur, 0.36s) linear infinite;
+  animation-play-state: paused;
+}
+
+.programWindStreakLight {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.95) 40%,
+    rgba(255, 255, 255, 0.5) 78%,
+    transparent 100%
+  );
+}
+
+.programWindStreakNavy {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(8, 73, 115, 0.11) 40%,
+    rgba(8, 73, 115, 0.04) 78%,
+    transparent 100%
+  );
+}
+
+.programWindOverlay[data-wind="down"] .programWindStreak {
+  animation-play-state: running;
+}
+
+@keyframes programWindRushUp {
+  0% {
+    transform: translate3d(0, 115vh, 0);
+  }
+  100% {
+    transform: translate3d(0, -45vh, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .programWindOverlay[data-wind="down"] {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .programWindOverlay {
+    display: none;
+  }
+}
