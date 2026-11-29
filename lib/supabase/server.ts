@@ -2,8 +2,12 @@
 // Sesi login disimpan di cookie, jadi client ini membaca cookie request.
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 
 export async function buatClientServer() {
+  // Paksa render saat request: Supabase memakai Date.now() untuk cek token
+  // kedaluwarsa, yang dilarang saat prerender (cacheComponents + partialPrefetching).
+  await connection();
   const cookieStore = await cookies();
 
   return createServerClient(

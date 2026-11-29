@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { buatClientServer } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Akun" };
 
-export default async function Akun() {
+// Bagian yang membaca cookie sesi harus di dalam <Suspense> (Cache Components).
+export default function Akun() {
+  return (
+    <>
+      <h1 className="text-3xl font-bold">Akun</h1>
+      <Suspense fallback={<p className="mt-6">Memuat…</p>}>
+        <DataAkun />
+      </Suspense>
+    </>
+  );
+}
+
+async function DataAkun() {
   const supabase = await buatClientServer();
   // getClaims() memverifikasi token; jangan pakai getSession() untuk cek login di server.
   const { data } = await supabase.auth.getClaims();
@@ -18,7 +31,6 @@ export default async function Akun() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">Akun</h1>
       <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
         <dt className="font-bold">Nama</dt>
         <dd>{profil?.nama ?? "-"}</dd>
