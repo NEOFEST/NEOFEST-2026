@@ -1,0 +1,519 @@
+.programHeroDropBottom {
+  display: block;
+  width: fit-content;
+  transform-origin: center bottom;
+  animation: programHeroDropBottomHeavy 1.2s linear 0.04s both;
+}
+
+.programHeroDropMiddle {
+  display: block;
+  width: fit-content;
+  transform-origin: center bottom;
+  animation: programHeroDropMiddleHeavy 1.2s linear 0.04s both;
+}
+
+.programHeroDropTop {
+  display: block;
+  width: fit-content;
+  transform-origin: center bottom;
+  animation: programHeroDropTopHeavy 1.2s linear 0.04s both;
+}
+
+.programHeroSplash {
+  overflow: visible;
+}
+
+.programHeroSplashRippleInner {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: programHeroSplashRipple 0.6s ease-out 0.26s both;
+}
+
+.programHeroSplashRippleMid {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: programHeroSplashRipple 0.66s ease-out 0.3s both;
+}
+
+.programHeroSplashRippleOuter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: programHeroSplashRipple 0.72s ease-out 0.34s both;
+}
+
+.programHeroSplashDrop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: programHeroSplashBurst 0.66s ease-out 0.28s both;
+}
+
+.programHeroSplashDrop1 {
+  --sx: -72px;
+  --sy: -24px;
+  --srot: -28deg;
+  animation-delay: 0.26s;
+  animation-duration: 0.68s;
+}
+
+.programHeroSplashDrop2 {
+  --sx: -54px;
+  --sy: -46px;
+  --srot: -20deg;
+  animation-delay: 0.28s;
+  animation-duration: 0.64s;
+}
+
+.programHeroSplashDrop3 {
+  --sx: -34px;
+  --sy: -38px;
+  --srot: -14deg;
+  animation-delay: 0.3s;
+  animation-duration: 0.62s;
+}
+
+.programHeroSplashDrop4 {
+  --sx: -16px;
+  --sy: -52px;
+  --srot: -6deg;
+  animation-delay: 0.27s;
+  animation-duration: 0.7s;
+}
+
+.programHeroSplashDrop5 {
+  --sx: 6px;
+  --sy: -42px;
+  --srot: 4deg;
+  animation-delay: 0.29s;
+  animation-duration: 0.64s;
+}
+
+.programHeroSplashDrop6 {
+  --sx: 26px;
+  --sy: -50px;
+  --srot: 12deg;
+  animation-delay: 0.26s;
+  animation-duration: 0.72s;
+}
+
+.programHeroSplashDrop7 {
+  --sx: 48px;
+  --sy: -36px;
+  --srot: 20deg;
+  animation-delay: 0.31s;
+  animation-duration: 0.66s;
+}
+
+.programHeroSplashDrop8 {
+  --sx: 68px;
+  --sy: -26px;
+  --srot: 26deg;
+  animation-delay: 0.28s;
+  animation-duration: 0.7s;
+}
+
+.programHeroSplashDrop9 {
+  --sx: -62px;
+  --sy: -10px;
+  --srot: -34deg;
+  animation-delay: 0.32s;
+  animation-duration: 0.62s;
+}
+
+.programHeroSplashDrop10 {
+  --sx: 76px;
+  --sy: -12px;
+  --srot: 34deg;
+  animation-delay: 0.3s;
+  animation-duration: 0.64s;
+}
+
+.programHeroSplashDrop11 {
+  --sx: -42px;
+  --sy: -28px;
+  --srot: -16deg;
+  animation-delay: 0.33s;
+  animation-duration: 0.6s;
+}
+
+.programHeroSplashDrop12 {
+  --sx: -4px;
+  --sy: -30px;
+  --srot: -2deg;
+  animation-delay: 0.34s;
+  animation-duration: 0.58s;
+}
+
+.programHeroSplashDrop13 {
+  --sx: 38px;
+  --sy: -24px;
+  --srot: 18deg;
+  animation-delay: 0.32s;
+  animation-duration: 0.62s;
+}
+
+.programHeroSplashDrop14 {
+  --sx: -78px;
+  --sy: -16px;
+  --srot: -38deg;
+  animation-delay: 0.29s;
+  animation-duration: 0.68s;
+}
+
+.programHeroSplashDrop15 {
+  --sx: 82px;
+  --sy: -18px;
+  --srot: 36deg;
+  animation-delay: 0.27s;
+  animation-duration: 0.7s;
+}
+
+.programHeroArcSplash {
+  overflow: visible;
+}
+
+.programHeroArcDrop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: programHeroArcFly 0.36s cubic-bezier(0.22, 0.65, 0.36, 1) 0.26s both;
+}
+
+.programHeroArcDrop1 {
+  --ax-mid: 9vw;
+  --ay-mid: -20px;
+  --ax-end: 18vw;
+  --ay-end: 108px;
+  --arot: 24deg;
+  animation-delay: 0.26s;
+}
+
+.programHeroArcDrop2 {
+  --ax-mid: 13vw;
+  --ay-mid: -34px;
+  --ax-end: 25vw;
+  --ay-end: 96px;
+  --arot: 16deg;
+  animation-delay: 0.3s;
+}
+
+.programHeroArcDrop3 {
+  --ax-mid: 8vw;
+  --ay-mid: -10px;
+  --ax-end: 15vw;
+  --ay-end: 134px;
+  --arot: 34deg;
+  animation-delay: 0.35s;
+}
+
+.programHeroArcDrop4 {
+  --ax-mid: 15vw;
+  --ay-mid: -28px;
+  --ax-end: 29vw;
+  --ay-end: 124px;
+  --arot: 22deg;
+  animation-delay: 0.4s;
+}
+
+.programHeroArcDrop5 {
+  --ax-mid: 18vw;
+  --ay-mid: -38px;
+  --ax-end: 35vw;
+  --ay-end: 106px;
+  --arot: 14deg;
+  animation-delay: 0.45s;
+}
+
+.programHeroArcDrop6 {
+  --ax-mid: 12vw;
+  --ay-mid: -14px;
+  --ax-end: 23vw;
+  --ay-end: 150px;
+  --arot: 30deg;
+  animation-delay: 0.5s;
+}
+
+.programHeroArcDrop7 {
+  --ax-mid: 17vw;
+  --ay-mid: -22px;
+  --ax-end: 33vw;
+  --ay-end: 146px;
+  --arot: 26deg;
+  animation-delay: 0.54s;
+}
+
+.programHeroDescSwing {
+  transform-origin: 75% center;
+  animation:
+    programHeroDescPendulumSwing 1.45s linear 0.28s both,
+    programHeroDescImpactVibrate 0.55s linear 0.28s both;
+}
+
+.programHeroWordInkHit {
+  opacity: 0;
+  animation: programHeroWordInkBurst 0.14s ease-out both;
+}
+
+.programHeroWordMiniSplash {
+  transform-origin: center bottom;
+  animation: programHeroMiniSplashPop 0.48s ease-out both;
+}
+
+.programHeroJumpChar {
+  --jump-y: -10px;
+  display: inline-block;
+  transform-origin: center bottom;
+  animation: programHeroCharJump 4s cubic-bezier(0.3, 0.85, 0.35, 1) infinite both;
+}
+
+@media (min-width: 768px) {
+  .programHeroJumpChar {
+    --jump-y: -14px;
+  }
+}
+
+@keyframes programHeroDropBottomHeavy {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -140%, 0) scale(0.95, 1.08);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.25);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(0, 4%, 0) perspective(450px) rotateX(8deg) scale(1.06, 0.9);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  60% {
+    transform: translate3d(0, 12%, 0) perspective(450px) rotateX(22deg) scale(1.22, 0.64);
+    animation-timing-function: cubic-bezier(0.18, 0.95, 0.32, 1);
+  }
+  78% {
+    transform: translate3d(0, -10%, 0) perspective(450px) rotateX(-5deg) scale(0.94, 1.09);
+    animation-timing-function: cubic-bezier(0.25, 0.85, 0.35, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) perspective(450px) rotateX(0deg) scale(1, 1);
+  }
+}
+
+@keyframes programHeroDropMiddleHeavy {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -160%, 0) scale(0.94, 1.09);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.25);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(0, 24%, 0) perspective(450px) rotateX(6deg) scale(1.04, 0.92);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  60% {
+    transform: translate3d(0, 68%, 0) perspective(450px) rotateX(16deg) scale(1.16, 0.72);
+    animation-timing-function: cubic-bezier(0.18, 0.95, 0.32, 1);
+  }
+  78% {
+    transform: translate3d(0, -18%, 0) perspective(450px) rotateX(-4deg) scale(0.95, 1.08);
+    animation-timing-function: cubic-bezier(0.25, 0.85, 0.35, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) perspective(450px) rotateX(0deg) scale(1, 1);
+  }
+}
+
+@keyframes programHeroDropTopHeavy {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -240%, 0) scale(0.94, 1.1);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.25);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(0, 78%, 0) perspective(450px) rotateX(4deg) scale(1.02, 0.95);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  60% {
+    transform: translate3d(0, 210%, 0) perspective(450px) rotateX(12deg) scale(1.12, 0.78);
+    animation-timing-function: cubic-bezier(0.18, 0.95, 0.32, 1);
+  }
+  78% {
+    transform: translate3d(0, -36%, 0) perspective(450px) rotateX(-3deg) scale(0.96, 1.07);
+    animation-timing-function: cubic-bezier(0.25, 0.85, 0.35, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) perspective(450px) rotateX(0deg) scale(1, 1);
+  }
+}
+
+@keyframes programHeroSplashRipple {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.25);
+  }
+  22% {
+    opacity: 0.8;
+    transform: scaleX(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.28);
+  }
+}
+
+@keyframes programHeroSplashBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.3);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(calc(var(--sx) * 0.62), var(--sy), 0) rotate(calc(var(--srot) * 0.6)) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx), calc(var(--sy) * 0.25 + 18px), 0) rotate(var(--srot)) scale(0);
+  }
+}
+
+@keyframes programHeroArcFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-14deg) scale(0.45);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  48% {
+    opacity: 0.95;
+    transform: translate3d(var(--ax-mid), var(--ay-mid), 0) rotate(8deg) scale(1.1, 0.85);
+  }
+  88% {
+    opacity: 0.85;
+    transform: translate3d(var(--ax-end), var(--ay-end), 0) rotate(var(--arot)) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--ax-end) + 10px), calc(var(--ay-end) + 8px), 0) rotate(var(--arot)) scale(0.2);
+  }
+}
+
+@keyframes programHeroDescPendulumSwing {
+  0% {
+    rotate: 0deg;
+    animation-timing-function: cubic-bezier(0.22, 0.65, 0.36, 1);
+  }
+  12% {
+    rotate: -3.4deg;
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  34% {
+    rotate: -5.5deg;
+    animation-timing-function: cubic-bezier(0.22, 0.85, 0.32, 1);
+  }
+  54% {
+    rotate: 2.4deg;
+    animation-timing-function: ease-in-out;
+  }
+  72% {
+    rotate: -1.1deg;
+    animation-timing-function: ease-in-out;
+  }
+  86% {
+    rotate: 0.4deg;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes programHeroDescImpactVibrate {
+  0% {
+    translate: 0 0;
+  }
+  14% {
+    translate: 9px -2px;
+  }
+  28% {
+    translate: 6px 1px;
+  }
+  42% {
+    translate: 15px -6px;
+  }
+  56% {
+    translate: 11px -3px;
+  }
+  70% {
+    translate: 13px -5px;
+  }
+  85% {
+    translate: 4px -1px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes programHeroWordInkBurst {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes programHeroMiniSplashPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.3);
+  }
+  28% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(1.4);
+  }
+}
+
+@keyframes programHeroCharJump {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  4% {
+    transform: translate3d(0, 2px, 0) scale(1.06, 0.92);
+  }
+  10% {
+    transform: translate3d(0, var(--jump-y), 0) scale(0.95, 1.08);
+  }
+  15% {
+    transform: translate3d(0, 2px, 0) scale(1.05, 0.94);
+  }
+  19%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .programHeroDropTop,
+  .programHeroDropMiddle,
+  .programHeroDropBottom,
+  .programHeroDescSwing,
+  .programHeroJumpChar {
+    animation: none;
+  }
+
+  .programHeroWordInkHit {
+    animation: none;
+    opacity: 1;
+  }
+
+  .programHeroSplash,
+  .programHeroArcSplash,
+  .programHeroWordMiniSplash {
+    display: none;
+  }
+}
