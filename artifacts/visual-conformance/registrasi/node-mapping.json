@@ -1,0 +1,1658 @@
+{
+  "page": "registrasi",
+  "frameId": "1161:1309",
+  "count": 72,
+  "mapping": [
+    {
+      "nodeId": "layer:latar",
+      "figmaName": null,
+      "figmaType": null,
+      "selector": "[data-figma-node=\"layer:latar\"]",
+      "tag": "img",
+      "text": "",
+      "figmaText": null,
+      "expectedRect": null,
+      "actualRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 3840
+      },
+      "status": "MAPPED_NO_FIGMA_NODE",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3281",
+      "figmaName": "NEOFEST",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3281\"]",
+      "tag": "a",
+      "text": "NEOFEST",
+      "figmaText": "NEOFEST",
+      "expectedRect": {
+        "x": 87,
+        "y": 16.5,
+        "w": 83,
+        "h": 24
+      },
+      "actualRect": {
+        "x": 87,
+        "y": 16.5,
+        "w": 83,
+        "h": 24
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3283",
+      "figmaName": "KM ITERA 2026",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3283\"]",
+      "tag": "a",
+      "text": "KM ITERA 2026",
+      "figmaText": "KM ITERA 2026",
+      "expectedRect": {
+        "x": 87,
+        "y": 35.5,
+        "w": 105,
+        "h": 12
+      },
+      "actualRect": {
+        "x": 87,
+        "y": 35.5,
+        "w": 105,
+        "h": 12
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3286",
+      "figmaName": "Beranda",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3286\"]",
+      "tag": "a",
+      "text": "Beranda",
+      "figmaText": "Beranda",
+      "expectedRect": {
+        "x": 471.49,
+        "y": 24,
+        "w": 45,
+        "h": 16
+      },
+      "actualRect": {
+        "x": 471.48,
+        "y": 24,
+        "w": 45,
+        "h": 16
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3288",
+      "figmaName": "Program",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3288\"]",
+      "tag": "a",
+      "text": "Program",
+      "figmaText": "Program",
+      "expectedRect": {
+        "x": 546.49,
+        "y": 24,
+        "w": 46,
+        "h": 16
+      },
+      "actualRect": {
+        "x": 546.48,
+        "y": 24,
+        "w": 46,
+        "h": 16
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3290",
+      "figmaName": "Agenda",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3290\"]",
+      "tag": "a",
+      "text": "Agenda",
+      "figmaText": "Agenda",
+      "expectedRect": {
+        "x": 622.49,
+        "y": 24,
+        "w": 41,
+        "h": 16
+      },
+      "actualRect": {
+        "x": 622.48,
+        "y": 24,
+        "w": 41,
+        "h": 16
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3292",
+      "figmaName": "Tentang",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3292\"]",
+      "tag": "a",
+      "text": "Tentang",
+      "figmaText": "Tentang",
+      "expectedRect": {
+        "x": 693.49,
+        "y": 24,
+        "w": 43,
+        "h": 16
+      },
+      "actualRect": {
+        "x": 693.48,
+        "y": 24,
+        "w": 43,
+        "h": 16
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3294",
+      "figmaName": "Registrasi",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3294\"]",
+      "tag": "a",
+      "text": "Registrasi",
+      "figmaText": "Registrasi",
+      "expectedRect": {
+        "x": 766.49,
+        "y": 24,
+        "w": 54,
+        "h": 16
+      },
+      "actualRect": {
+        "x": 766.48,
+        "y": 24,
+        "w": 54,
+        "h": 16
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3297",
+      "figmaName": "Text",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3297\"]",
+      "tag": "a",
+      "text": "[Presensi]",
+      "figmaText": "[Presensi]",
+      "expectedRect": {
+        "x": 1117.98,
+        "y": 24,
+        "w": 72.02,
+        "h": 16
+      },
+      "actualRect": {
+        "x": 1117.97,
+        "y": 24,
+        "w": 72.02,
+        "h": 16
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3353",
+      "figmaName": "NEOFEST",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3353\"]",
+      "tag": "a",
+      "text": "NEOFEST",
+      "figmaText": "NEOFEST",
+      "expectedRect": {
+        "x": 151.291,
+        "y": 3684.366,
+        "w": 102,
+        "h": 24
+      },
+      "actualRect": {
+        "x": 151.28,
+        "y": 3684.36,
+        "w": 102,
+        "h": 24
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3355",
+      "figmaName": "KM ITERA 2026",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3355\"]",
+      "tag": "a",
+      "text": "KM ITERA 2026",
+      "figmaText": "KM ITERA 2026",
+      "expectedRect": {
+        "x": 151.291,
+        "y": 3713.366,
+        "w": 144,
+        "h": 12
+      },
+      "actualRect": {
+        "x": 151.28,
+        "y": 3713.36,
+        "w": 144,
+        "h": 12
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3356",
+      "figmaName": "Pesta karya, kompetisi inovasi, dan parade seni tahunan mahasiswa Institut Teknologi Sumatera persembahan resmi Kabinet KM ITERA.",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3356\"]",
+      "tag": "a",
+      "text": "Pesta karya, kompetisi inovasi, dan parade seni tahunan mahasiswa Institut Teknologi Sumatera persembahan resmi Kabinet KM ITERA.",
+      "figmaText": "Pesta karya, kompetisi inovasi, dan parade seni tahunan mahasiswa Institut Teknologi Sumatera persembahan resmi Kabinet KM ITERA.",
+      "expectedRect": {
+        "x": 67.291,
+        "y": 3753,
+        "w": 419,
+        "h": 61
+      },
+      "actualRect": {
+        "x": 67.28,
+        "y": 3753,
+        "w": 419,
+        "h": 61
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3342",
+      "figmaName": "example@mail.com",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3342\"]",
+      "tag": "a",
+      "text": "example@mail.com",
+      "figmaText": "example@mail.com",
+      "expectedRect": {
+        "x": 908.921,
+        "y": 3709.154,
+        "w": 259,
+        "h": 27
+      },
+      "actualRect": {
+        "x": 908.91,
+        "y": 3709.14,
+        "w": 259,
+        "h": 27
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3346;253:174",
+      "figmaName": "@xxx",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3346;253:174\"]",
+      "tag": "a",
+      "text": "@xxx",
+      "figmaText": "@xxx",
+      "expectedRect": {
+        "x": 706.291,
+        "y": 3710.154,
+        "w": 163,
+        "h": 30
+      },
+      "actualRect": {
+        "x": 706.28,
+        "y": 3710.14,
+        "w": 163,
+        "h": 30
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3345",
+      "figmaName": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3345\"]",
+      "tag": "a",
+      "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.",
+      "figmaText": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolor sit amet consectetur adipiscing elit quisque faucibus.",
+      "expectedRect": {
+        "x": 908.291,
+        "y": 3752.154,
+        "w": 327,
+        "h": 32
+      },
+      "actualRect": {
+        "x": 908.28,
+        "y": 3752.14,
+        "w": 327,
+        "h": 32
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3347;253:188",
+      "figmaName": "08123456789",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3347;253:188\"]",
+      "tag": "a",
+      "text": "08123456789",
+      "figmaText": "08123456789",
+      "expectedRect": {
+        "x": 706.291,
+        "y": 3756.154,
+        "w": 199,
+        "h": 27
+      },
+      "actualRect": {
+        "x": 706.28,
+        "y": 3756.14,
+        "w": 199,
+        "h": 27
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3265",
+      "figmaName": "Hero description",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3265\"]",
+      "tag": "span",
+      "text": "Pilih jalur partisipasimu dan jadilah bagian dari NEOFEST",
+      "figmaText": "Pilih jalur partisipasimu dan jadilah bagian dari NEOFEST",
+      "expectedRect": {
+        "x": 213,
+        "y": 452,
+        "w": 855,
+        "h": 52
+      },
+      "actualRect": {
+        "x": 213,
+        "y": 452,
+        "w": 855,
+        "h": 52
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3266",
+      "figmaName": "Hero / Portal Registrasi PAGKAKI original editable",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3266\"]",
+      "tag": "span",
+      "text": "PORTAL REGISTRASI",
+      "figmaText": "PORTAL REGIsTRASI",
+      "expectedRect": {
+        "x": 245,
+        "y": 288,
+        "w": 790,
+        "h": 66.912
+      },
+      "actualRect": {
+        "x": 245,
+        "y": 288,
+        "w": 790,
+        "h": 66.91
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3268",
+      "figmaName": "N",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3268\"]",
+      "tag": "span",
+      "text": "N",
+      "figmaText": "N",
+      "expectedRect": {
+        "x": 432.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "actualRect": {
+        "x": 432.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3269",
+      "figmaName": "E",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3269\"]",
+      "tag": "span",
+      "text": "E",
+      "figmaText": "E",
+      "expectedRect": {
+        "x": 492.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "actualRect": {
+        "x": 492.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3270",
+      "figmaName": "O",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3270\"]",
+      "tag": "span",
+      "text": "O",
+      "figmaText": "O",
+      "expectedRect": {
+        "x": 552.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "actualRect": {
+        "x": 552.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3271",
+      "figmaName": "F",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3271\"]",
+      "tag": "span",
+      "text": "F",
+      "figmaText": "F",
+      "expectedRect": {
+        "x": 612.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "actualRect": {
+        "x": 612.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3272",
+      "figmaName": "E",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3272\"]",
+      "tag": "span",
+      "text": "E",
+      "figmaText": "E",
+      "expectedRect": {
+        "x": 672.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "actualRect": {
+        "x": 672.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3273",
+      "figmaName": "S",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3273\"]",
+      "tag": "span",
+      "text": "S",
+      "figmaText": "S",
+      "expectedRect": {
+        "x": 732.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "actualRect": {
+        "x": 732.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3274",
+      "figmaName": "T",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3274\"]",
+      "tag": "span",
+      "text": "T",
+      "figmaText": "T",
+      "expectedRect": {
+        "x": 792.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "actualRect": {
+        "x": 792.5,
+        "y": 366,
+        "w": 55,
+        "h": 105
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3302",
+      "figmaName": "Category chapter 01",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3302\"]",
+      "tag": "span",
+      "text": "JELAJAHI EKOSISTEM KAMPUS",
+      "figmaText": "JELAJAHI EKOSISTEM KAMPUS",
+      "expectedRect": {
+        "x": 86,
+        "y": 689,
+        "w": 1108,
+        "h": 79
+      },
+      "actualRect": {
+        "x": 86,
+        "y": 689,
+        "w": 1108,
+        "h": 79
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3303",
+      "figmaName": "Subprograms 01",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3303\"]",
+      "tag": "span",
+      "text": "Expo Program Studi • Expo UKM • Expo Komunitas • Tenant IIBFE",
+      "figmaText": "Expo Program Studi • Expo UKM • Expo Komunitas • Tenant IIBFE",
+      "expectedRect": {
+        "x": 130,
+        "y": 773,
+        "w": 1020,
+        "h": 46
+      },
+      "actualRect": {
+        "x": 130,
+        "y": 773,
+        "w": 1020,
+        "h": 46
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3313",
+      "figmaName": "Category chapter 02",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3313\"]",
+      "tag": "span",
+      "text": "TUNJUKKAN BAKAT & KREASIMU",
+      "figmaText": "TUNJUKKAN BAKAT & KREASIMU",
+      "expectedRect": {
+        "x": 86,
+        "y": 1703,
+        "w": 1108,
+        "h": 79
+      },
+      "actualRect": {
+        "x": 86,
+        "y": 1703,
+        "w": 1108,
+        "h": 79
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3314",
+      "figmaName": "Subprograms 02",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3314\"]",
+      "tag": "span",
+      "text": "ITERA Got Talent • Small Stage • Mimbar Seni • Workshop",
+      "figmaText": "ITERA Got Talent • Small Stage • Mimbar Seni • Workshop",
+      "expectedRect": {
+        "x": 130,
+        "y": 1781,
+        "w": 1020,
+        "h": 46
+      },
+      "actualRect": {
+        "x": 130,
+        "y": 1781,
+        "w": 1020,
+        "h": 46
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3324",
+      "figmaName": "Process heading",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3324\"]",
+      "tag": "span",
+      "text": "CARA MENDAFTAR",
+      "figmaText": "CARA MENDAFTAR",
+      "expectedRect": {
+        "x": 229,
+        "y": 2643,
+        "w": 822,
+        "h": 86
+      },
+      "actualRect": {
+        "x": 229,
+        "y": 2643,
+        "w": 822,
+        "h": 86
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3325",
+      "figmaName": "Process summary",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3325\"]",
+      "tag": "span",
+      "text": "Cukup tiga langkah untuk memulai perjalananmu di NEOFEST",
+      "figmaText": "Cukup tiga langkah untuk memulai perjalananmu di NEOFEST",
+      "expectedRect": {
+        "x": 206,
+        "y": 2734,
+        "w": 868,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 206,
+        "y": 2734,
+        "w": 868,
+        "h": 41
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3326;1049:1340",
+      "figmaName": "Number",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3326;1049:1340\"]",
+      "tag": "span",
+      "text": "01",
+      "figmaText": "01",
+      "expectedRect": {
+        "x": 278,
+        "y": 2855,
+        "w": 32,
+        "h": 12
+      },
+      "actualRect": {
+        "x": 278,
+        "y": 2855,
+        "w": 32,
+        "h": 12
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3326;1049:1341",
+      "figmaName": "Title",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3326;1049:1341\"]",
+      "tag": "span",
+      "text": "MASUK GOOGLE",
+      "figmaText": "MASUK GOOGLE",
+      "expectedRect": {
+        "x": 163,
+        "y": 2895,
+        "w": 260,
+        "h": 35
+      },
+      "actualRect": {
+        "x": 163,
+        "y": 2895,
+        "w": 260,
+        "h": 35
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3327;1049:1340",
+      "figmaName": "Number",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3327;1049:1340\"]",
+      "tag": "span",
+      "text": "02",
+      "figmaText": "02",
+      "expectedRect": {
+        "x": 625,
+        "y": 2855,
+        "w": 32,
+        "h": 12
+      },
+      "actualRect": {
+        "x": 625,
+        "y": 2855,
+        "w": 32,
+        "h": 12
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3327;1049:1341",
+      "figmaName": "Title",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3327;1049:1341\"]",
+      "tag": "span",
+      "text": "PILIH KATEGORI",
+      "figmaText": "PILIH KATEGORI",
+      "expectedRect": {
+        "x": 510,
+        "y": 2895,
+        "w": 260,
+        "h": 35
+      },
+      "actualRect": {
+        "x": 510,
+        "y": 2895,
+        "w": 260,
+        "h": 35
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3328;1049:1340",
+      "figmaName": "Number",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3328;1049:1340\"]",
+      "tag": "span",
+      "text": "03",
+      "figmaText": "03",
+      "expectedRect": {
+        "x": 972,
+        "y": 2855,
+        "w": 32,
+        "h": 12
+      },
+      "actualRect": {
+        "x": 972,
+        "y": 2855,
+        "w": 32,
+        "h": 12
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3328;1049:1341",
+      "figmaName": "Title",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3328;1049:1341\"]",
+      "tag": "span",
+      "text": "ISI FORMULIR",
+      "figmaText": "ISI FORMULIR",
+      "expectedRect": {
+        "x": 857,
+        "y": 2895,
+        "w": 260,
+        "h": 35
+      },
+      "actualRect": {
+        "x": 857,
+        "y": 2895,
+        "w": 260,
+        "h": 35
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3332",
+      "figmaName": "Process lead",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"1161:3332\"]",
+      "tag": "span",
+      "text": "Siap bergabung? Mulai dengan masuk ke akun Google",
+      "figmaText": "Siap bergabung? Mulai dengan masuk ke akun Google",
+      "expectedRect": {
+        "x": 249,
+        "y": 3070,
+        "w": 783,
+        "h": 48
+      },
+      "actualRect": {
+        "x": 249,
+        "y": 3070,
+        "w": 783,
+        "h": 48
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3333;1163:1095",
+      "figmaName": "Google label",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3333;1163:1095\"]",
+      "tag": "span",
+      "text": "MASUK DENGAN GOOGLE",
+      "figmaText": "MASUK DENGAN GOOGLE",
+      "expectedRect": {
+        "x": 506,
+        "y": 3156,
+        "w": 315,
+        "h": 44
+      },
+      "actualRect": {
+        "x": 506,
+        "y": 3156,
+        "w": 315,
+        "h": 44
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3308",
+      "figmaName": "KATEGORI 01 / EXPO PROGRAM STUDI",
+      "figmaType": "INSTANCE",
+      "selector": "[data-figma-node=\"1161:3308\"]",
+      "tag": "a",
+      "text": "EXPO PROGRAM STUDIPamerkan inovasi, riset, dan karya Program Studi ITERAPILIH KATEGORI",
+      "figmaText": null,
+      "expectedRect": {
+        "x": 116,
+        "y": 970,
+        "w": 500,
+        "h": 222
+      },
+      "actualRect": {
+        "x": 116,
+        "y": 970,
+        "w": 500,
+        "h": 222
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3308;1048:1166",
+      "figmaName": "Nama Kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3308;1048:1166\"]",
+      "tag": "span",
+      "text": "EXPO PROGRAM STUDI",
+      "figmaText": "EXPO PROGRAM STUDI",
+      "expectedRect": {
+        "x": 161,
+        "y": 1007,
+        "w": 394,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 161,
+        "y": 1006.98,
+        "w": 394,
+        "h": 41
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3308;1048:1167",
+      "figmaName": "Penjelasan",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3308;1048:1167\"]",
+      "tag": "span",
+      "text": "Pamerkan inovasi, riset, dan karya Program Studi ITERA",
+      "figmaText": "Pamerkan inovasi, riset, dan karya Program Studi ITERA",
+      "expectedRect": {
+        "x": 185,
+        "y": 1071,
+        "w": 362,
+        "h": 44
+      },
+      "actualRect": {
+        "x": 185,
+        "y": 1071,
+        "w": 362,
+        "h": 44
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3308;1048:1168",
+      "figmaName": "CTA kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3308;1048:1168\"]",
+      "tag": "span",
+      "text": "PILIH KATEGORI",
+      "figmaText": "PILIH KATEGORI",
+      "expectedRect": {
+        "x": 312,
+        "y": 1139,
+        "w": 110,
+        "h": 26
+      },
+      "actualRect": {
+        "x": 312,
+        "y": 1139,
+        "w": 110,
+        "h": 26
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3309",
+      "figmaName": "KATEGORI 02 / EXPO UKM",
+      "figmaType": "INSTANCE",
+      "selector": "[data-figma-node=\"1161:3309\"]",
+      "tag": "a",
+      "text": "EXPO UKMPerkenalkan kegiatan dan prestasi Unit Kegiatan MahasiswaPILIH KATEGORI",
+      "figmaText": null,
+      "expectedRect": {
+        "x": 664,
+        "y": 970,
+        "w": 500,
+        "h": 222
+      },
+      "actualRect": {
+        "x": 664,
+        "y": 970,
+        "w": 500,
+        "h": 222
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3309;1048:1166",
+      "figmaName": "Nama Kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3309;1048:1166\"]",
+      "tag": "span",
+      "text": "EXPO UKM",
+      "figmaText": "EXPO UKM",
+      "expectedRect": {
+        "x": 709,
+        "y": 1007,
+        "w": 394,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 709,
+        "y": 1006.98,
+        "w": 394,
+        "h": 41
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3309;1048:1167",
+      "figmaName": "Penjelasan",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3309;1048:1167\"]",
+      "tag": "span",
+      "text": "Perkenalkan kegiatan dan prestasi Unit Kegiatan Mahasiswa",
+      "figmaText": "Perkenalkan kegiatan dan prestasi Unit Kegiatan Mahasiswa",
+      "expectedRect": {
+        "x": 733,
+        "y": 1071,
+        "w": 362,
+        "h": 44
+      },
+      "actualRect": {
+        "x": 733,
+        "y": 1071,
+        "w": 362,
+        "h": 44
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3309;1048:1168",
+      "figmaName": "CTA kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3309;1048:1168\"]",
+      "tag": "span",
+      "text": "PILIH KATEGORI",
+      "figmaText": "PILIH KATEGORI",
+      "expectedRect": {
+        "x": 860,
+        "y": 1139,
+        "w": 110,
+        "h": 26
+      },
+      "actualRect": {
+        "x": 860,
+        "y": 1139,
+        "w": 110,
+        "h": 26
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3310",
+      "figmaName": "KATEGORI 03 / EXPO KOMUNITAS",
+      "figmaType": "INSTANCE",
+      "selector": "[data-figma-node=\"1161:3310\"]",
+      "tag": "a",
+      "text": "EXPO KOMUNITASTampilkan proyek, karya dan aktivitas komunitas mahasiswaPILIH KATEGORI",
+      "figmaText": null,
+      "expectedRect": {
+        "x": 116,
+        "y": 1235,
+        "w": 500,
+        "h": 222
+      },
+      "actualRect": {
+        "x": 116,
+        "y": 1234.98,
+        "w": 500,
+        "h": 222
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3310;1048:1166",
+      "figmaName": "Nama Kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3310;1048:1166\"]",
+      "tag": "span",
+      "text": "EXPO KOMUNITAS",
+      "figmaText": "EXPO KOMUNITAS",
+      "expectedRect": {
+        "x": 161,
+        "y": 1272,
+        "w": 394,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 161,
+        "y": 1271.97,
+        "w": 394,
+        "h": 41
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3310;1048:1167",
+      "figmaName": "Penjelasan",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3310;1048:1167\"]",
+      "tag": "span",
+      "text": "Tampilkan proyek, karya dan aktivitas komunitas mahasiswa",
+      "figmaText": "Tampilkan proyek, karya dan aktivitas komunitas mahasiswa",
+      "expectedRect": {
+        "x": 185,
+        "y": 1336,
+        "w": 362,
+        "h": 44
+      },
+      "actualRect": {
+        "x": 185,
+        "y": 1335.98,
+        "w": 362,
+        "h": 44
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3310;1048:1168",
+      "figmaName": "CTA kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3310;1048:1168\"]",
+      "tag": "span",
+      "text": "PILIH KATEGORI",
+      "figmaText": "PILIH KATEGORI",
+      "expectedRect": {
+        "x": 312,
+        "y": 1404,
+        "w": 110,
+        "h": 26
+      },
+      "actualRect": {
+        "x": 312,
+        "y": 1403.98,
+        "w": 110,
+        "h": 26
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3311",
+      "figmaName": "KATEGORI 04 / TENANT IIBFE / BUSINESS EXPO",
+      "figmaType": "INSTANCE",
+      "selector": "[data-figma-node=\"1161:3311\"]",
+      "tag": "a",
+      "text": "TENANT IIBFE / BUSINESS EXPODaftarkan produk, usaha atau kuliner di area IIBFEPILIH KATEGORI",
+      "figmaText": null,
+      "expectedRect": {
+        "x": 664,
+        "y": 1235,
+        "w": 500,
+        "h": 222
+      },
+      "actualRect": {
+        "x": 664,
+        "y": 1234.98,
+        "w": 500,
+        "h": 222
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3311;1048:1166",
+      "figmaName": "Nama Kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3311;1048:1166\"]",
+      "tag": "span",
+      "text": "TENANT IIBFE / BUSINESS EXPO",
+      "figmaText": "TENANT IIBFE / BUSINESS EXPO",
+      "expectedRect": {
+        "x": 709,
+        "y": 1272,
+        "w": 394,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 709,
+        "y": 1271.97,
+        "w": 394,
+        "h": 41
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3311;1048:1167",
+      "figmaName": "Penjelasan",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3311;1048:1167\"]",
+      "tag": "span",
+      "text": "Daftarkan produk, usaha atau kuliner di area IIBFE",
+      "figmaText": "Daftarkan produk, usaha atau kuliner di area IIBFE",
+      "expectedRect": {
+        "x": 733,
+        "y": 1336,
+        "w": 362,
+        "h": 44
+      },
+      "actualRect": {
+        "x": 733,
+        "y": 1335.98,
+        "w": 362,
+        "h": 44
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3311;1048:1168",
+      "figmaName": "CTA kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3311;1048:1168\"]",
+      "tag": "span",
+      "text": "PILIH KATEGORI",
+      "figmaText": "PILIH KATEGORI",
+      "expectedRect": {
+        "x": 860,
+        "y": 1404,
+        "w": 110,
+        "h": 26
+      },
+      "actualRect": {
+        "x": 860,
+        "y": 1403.98,
+        "w": 110,
+        "h": 26
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3319",
+      "figmaName": "KATEGORI 05 / ITERA GOT TALENT (ITGT)",
+      "figmaType": "INSTANCE",
+      "selector": "[data-figma-node=\"1161:3319\"]",
+      "tag": "a",
+      "text": "ITERA GOT TALENT (ITGT)Ikuti panggung kompetisi bakat dan kreativitas mahasiswaPILIH KATEGORI",
+      "figmaText": null,
+      "expectedRect": {
+        "x": 116,
+        "y": 1970,
+        "w": 500,
+        "h": 222
+      },
+      "actualRect": {
+        "x": 116,
+        "y": 1970,
+        "w": 500,
+        "h": 222
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3319;1048:1166",
+      "figmaName": "Nama Kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3319;1048:1166\"]",
+      "tag": "span",
+      "text": "ITERA GOT TALENT (ITGT)",
+      "figmaText": "ITERA GOT TALENT (ITGT)",
+      "expectedRect": {
+        "x": 161,
+        "y": 2007,
+        "w": 394,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 161,
+        "y": 2006.98,
+        "w": 394,
+        "h": 41
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3319;1048:1167",
+      "figmaName": "Penjelasan",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3319;1048:1167\"]",
+      "tag": "span",
+      "text": "Ikuti panggung kompetisi bakat dan kreativitas mahasiswa",
+      "figmaText": "Ikuti panggung kompetisi bakat dan kreativitas mahasiswa",
+      "expectedRect": {
+        "x": 185,
+        "y": 2071,
+        "w": 362,
+        "h": 44
+      },
+      "actualRect": {
+        "x": 185,
+        "y": 2071,
+        "w": 362,
+        "h": 44
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3319;1048:1168",
+      "figmaName": "CTA kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3319;1048:1168\"]",
+      "tag": "span",
+      "text": "PILIH KATEGORI",
+      "figmaText": "PILIH KATEGORI",
+      "expectedRect": {
+        "x": 312,
+        "y": 2139,
+        "w": 110,
+        "h": 26
+      },
+      "actualRect": {
+        "x": 312,
+        "y": 2139,
+        "w": 110,
+        "h": 26
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3320",
+      "figmaName": "KATEGORI 06 / SMALL STAGE",
+      "figmaType": "INSTANCE",
+      "selector": "[data-figma-node=\"1161:3320\"]",
+      "tag": "a",
+      "text": "SMALL STAGEAjukan penampilan dalam sesi panggung kecil NEOFESTPILIH KATEGORI",
+      "figmaText": null,
+      "expectedRect": {
+        "x": 664,
+        "y": 1970,
+        "w": 500,
+        "h": 222
+      },
+      "actualRect": {
+        "x": 664,
+        "y": 1970,
+        "w": 500,
+        "h": 222
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3320;1048:1166",
+      "figmaName": "Nama Kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3320;1048:1166\"]",
+      "tag": "span",
+      "text": "SMALL STAGE",
+      "figmaText": "SMALL STAGE",
+      "expectedRect": {
+        "x": 709,
+        "y": 2007,
+        "w": 394,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 709,
+        "y": 2006.98,
+        "w": 394,
+        "h": 41
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3320;1048:1167",
+      "figmaName": "Penjelasan",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3320;1048:1167\"]",
+      "tag": "span",
+      "text": "Ajukan penampilan dalam sesi panggung kecil NEOFEST",
+      "figmaText": "Ajukan penampilan dalam sesi panggung kecil NEOFEST",
+      "expectedRect": {
+        "x": 733,
+        "y": 2071,
+        "w": 362,
+        "h": 44
+      },
+      "actualRect": {
+        "x": 733,
+        "y": 2071,
+        "w": 362,
+        "h": 44
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3320;1048:1168",
+      "figmaName": "CTA kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3320;1048:1168\"]",
+      "tag": "span",
+      "text": "PILIH KATEGORI",
+      "figmaText": "PILIH KATEGORI",
+      "expectedRect": {
+        "x": 860,
+        "y": 2139,
+        "w": 110,
+        "h": 26
+      },
+      "actualRect": {
+        "x": 860,
+        "y": 2139,
+        "w": 110,
+        "h": 26
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3321",
+      "figmaName": "KATEGORI 07 / MIMBAR SENI",
+      "figmaType": "INSTANCE",
+      "selector": "[data-figma-node=\"1161:3321\"]",
+      "tag": "a",
+      "text": "MIMBAR SENITampilkan karya dan ekspresi bersama komunitas seniPILIH KATEGORI",
+      "figmaText": null,
+      "expectedRect": {
+        "x": 116,
+        "y": 2235,
+        "w": 500,
+        "h": 222
+      },
+      "actualRect": {
+        "x": 116,
+        "y": 2235,
+        "w": 500,
+        "h": 222
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3321;1048:1166",
+      "figmaName": "Nama Kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3321;1048:1166\"]",
+      "tag": "span",
+      "text": "MIMBAR SENI",
+      "figmaText": "MIMBAR SENI",
+      "expectedRect": {
+        "x": 161,
+        "y": 2272,
+        "w": 394,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 161,
+        "y": 2271.98,
+        "w": 394,
+        "h": 41
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3321;1048:1167",
+      "figmaName": "Penjelasan",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3321;1048:1167\"]",
+      "tag": "span",
+      "text": "Tampilkan karya dan ekspresi bersama komunitas seni",
+      "figmaText": "Tampilkan karya dan ekspresi bersama komunitas seni",
+      "expectedRect": {
+        "x": 185,
+        "y": 2336,
+        "w": 362,
+        "h": 44
+      },
+      "actualRect": {
+        "x": 185,
+        "y": 2336,
+        "w": 362,
+        "h": 44
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3321;1048:1168",
+      "figmaName": "CTA kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3321;1048:1168\"]",
+      "tag": "span",
+      "text": "PILIH KATEGORI",
+      "figmaText": "PILIH KATEGORI",
+      "expectedRect": {
+        "x": 312,
+        "y": 2404,
+        "w": 110,
+        "h": 26
+      },
+      "actualRect": {
+        "x": 312,
+        "y": 2404,
+        "w": 110,
+        "h": 26
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3322",
+      "figmaName": "KATEGORI 08 / WORKSHOP",
+      "figmaType": "INSTANCE",
+      "selector": "[data-figma-node=\"1161:3322\"]",
+      "tag": "a",
+      "text": "WORKSHOPIkuti kegiatan pembelajaran dan praktik interaktifPILIH KATEGORI",
+      "figmaText": null,
+      "expectedRect": {
+        "x": 664,
+        "y": 2235,
+        "w": 500,
+        "h": 222
+      },
+      "actualRect": {
+        "x": 664,
+        "y": 2235,
+        "w": 500,
+        "h": 222
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3322;1048:1166",
+      "figmaName": "Nama Kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3322;1048:1166\"]",
+      "tag": "span",
+      "text": "WORKSHOP",
+      "figmaText": "WORKSHOP",
+      "expectedRect": {
+        "x": 709,
+        "y": 2272,
+        "w": 394,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 709,
+        "y": 2271.98,
+        "w": 394,
+        "h": 41
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3322;1048:1167",
+      "figmaName": "Penjelasan",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3322;1048:1167\"]",
+      "tag": "span",
+      "text": "Ikuti kegiatan pembelajaran dan praktik interaktif",
+      "figmaText": "Ikuti kegiatan pembelajaran dan praktik interaktif",
+      "expectedRect": {
+        "x": 733,
+        "y": 2336,
+        "w": 362,
+        "h": 44
+      },
+      "actualRect": {
+        "x": 733,
+        "y": 2336,
+        "w": 362,
+        "h": 44
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "I1161:3322;1048:1168",
+      "figmaName": "CTA kategori",
+      "figmaType": "TEXT",
+      "selector": "[data-figma-node=\"I1161:3322;1048:1168\"]",
+      "tag": "span",
+      "text": "PILIH KATEGORI",
+      "figmaText": "PILIH KATEGORI",
+      "expectedRect": {
+        "x": 860,
+        "y": 2404,
+        "w": 110,
+        "h": 26
+      },
+      "actualRect": {
+        "x": 860,
+        "y": 2404,
+        "w": 110,
+        "h": 26
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    },
+    {
+      "nodeId": "1161:3333",
+      "figmaName": "HOVER AKTIF / Masuk dengan Google",
+      "figmaType": "INSTANCE",
+      "selector": "[data-figma-node=\"1161:3333\"]",
+      "tag": "a",
+      "text": "",
+      "figmaText": null,
+      "expectedRect": {
+        "x": 424,
+        "y": 3143,
+        "w": 432,
+        "h": 71
+      },
+      "actualRect": {
+        "x": 424,
+        "y": 3143,
+        "w": 432,
+        "h": 71
+      },
+      "status": "MAPPED",
+      "source": "ATTRIBUTE"
+    }
+  ]
+}

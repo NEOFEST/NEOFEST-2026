@@ -1,5 +1,5 @@
 // Lapisan visual dari Figma frame 1042:3295 (kanvas 1280x3840, origin 14703,-86).
-// PNG transparan tanpa teks; region navbar (y<66) & footer (y>3640) alpha=0.
+// PNG transparan tanpa teks; navbar dan footer termasuk lapisan, teks jadi HTML overlay.
 
 export type LapisanRegistrasi = {
   id: string;

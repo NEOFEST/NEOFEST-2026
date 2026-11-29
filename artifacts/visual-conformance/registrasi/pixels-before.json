@@ -1,0 +1,15 @@
+{
+  "status": "SIZE_MISMATCH",
+  "expected": "artifacts/visual-conformance/registrasi/expected.png",
+  "actual": "artifacts/visual-conformance/registrasi/before.png",
+  "expected_size": [2560, 7680],
+  "actual_size": [2560, 8104],
+  "note": "Screenshot sebelum perbaikan memiliki footer global ekstra 212 CSS px. Comparator menolak membandingkan ukuran berbeda; tidak ada resize baseline.",
+  "diagnostic_crop_only": {
+    "description": "Aktual dipotong ke batas frame hanya untuk diagnostik; expected tidak diubah.",
+    "total_pixels": 19660800,
+    "raw_mismatched_pixels": 19302433,
+    "raw_mismatch_ratio": 0.98177251,
+    "mean_absolute_error_rgb": 14.145411
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "page": "tentang",
+  "frameId": "645:2592",
+  "count": 20,
+  "mapping": [
+    {
+      "nodeId": "645:2853",
+      "figmaName": "Eyebrow",
+      "figmaType": "TEXT",
+      "selector": "p.font-pagkaki.text-[18px].tracking-[1.61px]",
+      "tag": "p",
+      "text": "KENALI CERITA DI BALIK FESTIVAL",
+      "figmaText": "KENALI CERITA DI BALIK FESTIVAL",
+      "expectedRect": {
+        "x": 396,
+        "y": 224,
+        "w": 489,
+        "h": 34
+      },
+      "actualRect": {
+        "x": 396,
+        "y": 224,
+        "w": 489,
+        "h": 34
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2855",
+      "figmaName": "Tagline",
+      "figmaType": "TEXT",
+      "selector": "p.mt-3.font-averia.leading-[1.15]",
+      "tag": "p",
+      "text": "Explore  •  Create  •  Celebrate",
+      "figmaText": "Explore  •  Create  •  Celebrate",
+      "expectedRect": {
+        "x": 429,
+        "y": 334,
+        "w": 423,
+        "h": 26
+      },
+      "actualRect": {
+        "x": 429,
+        "y": 334,
+        "w": 423,
+        "h": 26
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2857",
+      "figmaName": "Perihal description",
+      "figmaType": "TEXT",
+      "selector": "p.mx-auto.mt-10.max-w-[841px]",
+      "tag": "p",
+      "text": "NEOFEST adalah festival puncak Kabinet KM ITERA yang menjadi ruang kolaborasi, apresiasi, serta pengembangan kreativitas mahasiswa. Mengusung semangat Jelajahi, Ciptakan, dan Rayakan, NEOFEST mempertemukan inovasi, kewirausahaan, karya seni, dan pengalaman bersama.",
+      "figmaText": "NEOFEST adalah festival puncak Kabinet KM ITERA yang menjadi ruang kolaborasi, apresiasi, serta pengembangan kreativitas mahasiswa. Mengusung semangat Jelajahi, Ciptakan, dan Rayakan, NEOFEST mempertemukan inovasi, kewirausahaan, karya seni, dan pengalaman bersama.",
+      "expectedRect": {
+        "x": 220,
+        "y": 436,
+        "w": 841,
+        "h": 136
+      },
+      "actualRect": {
+        "x": 220,
+        "y": 436,
+        "w": 841,
+        "h": 136
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2859",
+      "figmaName": "Section headline",
+      "figmaType": "TEXT",
+      "selector": "h2.font-pagkaki.text-[40px].leading-none",
+      "tag": "h2",
+      "text": "TIGA NILAI FONDASI",
+      "figmaText": "TIGA NILAI FONDASI",
+      "expectedRect": {
+        "x": 68,
+        "y": 887,
+        "w": 1040,
+        "h": 79
+      },
+      "actualRect": {
+        "x": 68,
+        "y": 887,
+        "w": 1040,
+        "h": 79
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2862",
+      "figmaName": "Section title",
+      "figmaType": "TEXT",
+      "selector": "h2.text-center.font-pagkaki.text-[48px]",
+      "tag": "h2",
+      "text": "VISI & MISI",
+      "figmaText": "VISI & MISI",
+      "expectedRect": {
+        "x": 111,
+        "y": 1620,
+        "w": 1060,
+        "h": 64
+      },
+      "actualRect": {
+        "x": 111,
+        "y": 1620,
+        "w": 1060,
+        "h": 64
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2863",
+      "figmaName": "Section intro",
+      "figmaType": "TEXT",
+      "selector": "p.mt-3.text-center.font-averia",
+      "tag": "p",
+      "text": "Menjadi ruang kolaborasi yang berkelanjutan",
+      "figmaText": "Menjadi ruang kolaborasi yang berkelanjutan",
+      "expectedRect": {
+        "x": 449,
+        "y": 1670,
+        "w": 383,
+        "h": 36
+      },
+      "actualRect": {
+        "x": 449,
+        "y": 1670,
+        "w": 383,
+        "h": 36
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2865",
+      "figmaName": "Vision name",
+      "figmaType": "TEXT",
+      "selector": "h3.font-pagkaki.text-[26px].leading-[34px]",
+      "tag": "h3",
+      "text": "VISI NEOFEST",
+      "figmaText": "VISI NEOFEST",
+      "expectedRect": {
+        "x": 148,
+        "y": 1793,
+        "w": 211,
+        "h": 41
+      },
+      "actualRect": {
+        "x": 148,
+        "y": 1793,
+        "w": 211,
+        "h": 41
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2867",
+      "figmaName": "Mission heading",
+      "figmaType": "TEXT",
+      "selector": "h3.mt-12.text-center.font-pagkaki",
+      "tag": "h3",
+      "text": "5 MISI UTAMA NEOFEST",
+      "figmaText": "5 MISI UTAMA NEOFEST",
+      "expectedRect": {
+        "x": 825,
+        "y": 1929,
+        "w": 379,
+        "h": 37
+      },
+      "actualRect": {
+        "x": 825,
+        "y": 1929,
+        "w": 379,
+        "h": 37
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "I645:2868;513:368",
+      "figmaName": "Mission number",
+      "figmaType": "TEXT",
+      "selector": "h4.font-pagkaki.text-[22px].leading-[25px]",
+      "tag": "h4",
+      "text": "MISI 01",
+      "figmaText": "MISI 01",
+      "expectedRect": {
+        "x": 99,
+        "y": 2000,
+        "w": 302,
+        "h": 34
+      },
+      "actualRect": {
+        "x": 99,
+        "y": 2000,
+        "w": 302,
+        "h": 34
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "I645:2868;513:369",
+      "figmaName": "Official copy placeholder",
+      "figmaType": "TEXT",
+      "selector": "p.mt-2.font-averia.leading-[1.15]",
+      "tag": "p",
+      "text": "Mewadahi mahasiswa ITERA untuk mengeksplorasi dan menampilkan potensi, karya, inovasi, bakat, serta kreativitas melalui Neo Festival",
+      "figmaText": "Mewadahi mahasiswa ITERA untuk mengeksplorasi dan menampilkan potensi, karya, inovasi, bakat, serta kreativitas melalui Neo Festival",
+      "expectedRect": {
+        "x": 89,
+        "y": 2042,
+        "w": 312,
+        "h": 147
+      },
+      "actualRect": {
+        "x": 89,
+        "y": 2042,
+        "w": 300,
+        "h": 78.19
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2874",
+      "figmaName": "Section heading",
+      "figmaType": "TEXT",
+      "selector": "h2.text-center.font-pagkaki.text-[34px]",
+      "tag": "h2",
+      "text": "TUJUAN, SASARAN & OUTPUT",
+      "figmaText": "TUJUAN, SASARAN & OUTPUT",
+      "expectedRect": {
+        "x": 50,
+        "y": 2500,
+        "w": 1180,
+        "h": 74
+      },
+      "actualRect": {
+        "x": 50,
+        "y": 2500,
+        "w": 1180,
+        "h": 74
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "I645:2876;513:403",
+      "figmaName": "Title",
+      "figmaType": "TEXT",
+      "selector": "h3.font-pagkaki.text-[24px].leading-[32px]",
+      "tag": "h3",
+      "text": "MENUNJUKKAN",
+      "figmaText": "MENUNJUKKAN",
+      "expectedRect": {
+        "x": 177,
+        "y": 2662,
+        "w": 305,
+        "h": 47
+      },
+      "actualRect": {
+        "x": 177,
+        "y": 2662,
+        "w": 305,
+        "h": 47
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2880",
+      "figmaName": "Card title",
+      "figmaType": "TEXT",
+      "selector": "h3.font-pagkaki.text-[24px].leading-[31px]",
+      "tag": "h3",
+      "text": "SASARAN PENGUNJUNG",
+      "figmaText": "SASARAN PENGUNJUNG",
+      "expectedRect": {
+        "x": 152,
+        "y": 2840,
+        "w": 494,
+        "h": 43
+      },
+      "actualRect": {
+        "x": 152,
+        "y": 2840,
+        "w": 494,
+        "h": 43
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2887",
+      "figmaName": "CTA kicker",
+      "figmaType": "TEXT",
+      "selector": "p.font-pagkaki.text-[18px].text-[#ffc20a]",
+      "tag": "p",
+      "text": "PERJALANANNYA BELUM BERAKHIR",
+      "figmaText": "PERJALANANNYA BELUM BERAKHIR",
+      "expectedRect": {
+        "x": 476,
+        "y": 3118,
+        "w": 329,
+        "h": 32
+      },
+      "actualRect": {
+        "x": 476,
+        "y": 3118,
+        "w": 329,
+        "h": 32
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2888",
+      "figmaName": "CTA title",
+      "figmaType": "TEXT",
+      "selector": "h2.mt-3.font-pagkaki.text-[34px]",
+      "tag": "h2",
+      "text": "JELAJAHI NEOFEST LEBIH JAUH",
+      "figmaText": "JELAJAHI NEOFEST LEBIH JAUH",
+      "expectedRect": {
+        "x": 84,
+        "y": 3166,
+        "w": 1112,
+        "h": 57
+      },
+      "actualRect": {
+        "x": 84,
+        "y": 3166,
+        "w": 1112,
+        "h": 57
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "645:2889",
+      "figmaName": "CTA intro",
+      "figmaType": "TEXT",
+      "selector": "p.mx-auto.mt-3.max-w-[650px]",
+      "tag": "p",
+      "text": "Temukan kegiatan yang sesuai denganmu dan bergabunglah pada hari festival.",
+      "figmaText": "Temukan kegiatan yang sesuai denganmu dan bergabunglah pada hari festival.",
+      "expectedRect": {
+        "x": 315,
+        "y": 3217,
+        "w": 650,
+        "h": 39
+      },
+      "actualRect": {
+        "x": 315,
+        "y": 3217,
+        "w": 650,
+        "h": 39
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "I645:2890;514:227",
+      "figmaName": "LIHAT PROGRAM",
+      "figmaType": "TEXT",
+      "selector": "span.absolute.inset-x-0.top-[25px]",
+      "tag": "span",
+      "text": "Lihat Program",
+      "figmaText": "Lihat Program",
+      "expectedRect": {
+        "x": 396,
+        "y": 3303,
+        "w": 219,
+        "h": 38
+      },
+      "actualRect": {
+        "x": 412,
+        "y": 3303,
+        "w": 188,
+        "h": 20
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "I645:2891;514:237",
+      "figmaName": "PRESENSI SEKARANG",
+      "figmaType": "TEXT",
+      "selector": "span.absolute.inset-x-0.top-[29px]",
+      "tag": "span",
+      "text": "Presensi Sekarang",
+      "figmaText": "Presensi Sekarang",
+      "expectedRect": {
+        "x": 663,
+        "y": 3305,
+        "w": 246,
+        "h": 38
+      },
+      "actualRect": {
+        "x": 692,
+        "y": 3305,
+        "w": 188,
+        "h": 20
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "I645:2894;647:390",
+      "figmaName": "Eksplorasi",
+      "figmaType": "TEXT",
+      "selector": "h3.absolute.-translate-x-1/2.-translate-y-1/2",
+      "tag": "h3",
+      "text": "Eksplorasi",
+      "figmaText": "Eksplorasi",
+      "expectedRect": {
+        "x": 223.235,
+        "y": 1106.472,
+        "w": 106,
+        "h": 28
+      },
+      "actualRect": {
+        "x": 228.62,
+        "y": 1106.45,
+        "w": 95.23,
+        "h": 28
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    },
+    {
+      "nodeId": "I645:2894;647:391",
+      "figmaName": "Semangat tanpa batas dalam membedah rasa ingin tahu. Mendorong keterbukaan untuk menguji hipotesis, menembus batas laboratorium, dan menyuguhkan keilmuan sains- teknologi dalam bentuk aplikasi nyata.",
+      "figmaType": "TEXT",
+      "selector": "p.absolute.top-[32.69%].left-[11.48%]",
+      "tag": "p",
+      "text": "Semangat tanpa batas dalam membedah rasa ingin tahu. Mendorong keterbukaan untuk menguji hipotesis, menembus batas laboratorium, dan menyuguhkan keilmuan sains- teknologi dalam bentuk aplikasi nyata.",
+      "figmaText": "Semangat tanpa batas dalam membedah rasa ingin tahu. Mendorong keterbukaan untuk menguji hipotesis, menembus batas laboratorium, dan menyuguhkan keilmuan sains- teknologi dalam bentuk aplikasi nyata.",
+      "expectedRect": {
+        "x": 116.235,
+        "y": 1146.472,
+        "w": 291,
+        "h": 122
+      },
+      "actualRect": {
+        "x": 116.22,
+        "y": 1146.45,
+        "w": 290.97,
+        "h": 121.98
+      },
+      "status": "MAPPED_BY_TEXT",
+      "source": "TEXT_MATCH"
+    }
+  ]
+}

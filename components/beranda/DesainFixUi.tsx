@@ -23,10 +23,10 @@ const HERO_NEOFEST = new Set([
 ]);
 
 const BATU_PILAR = [
-  { id: "pameran-ekosistem", label: "Pameran Ekosistem Kampus", x: 49, y: 2273, w: 240, h: 240, shadow: "-20px 20px 30px rgba(42,20,6,0.28)" },
-  { id: "pameran-inovasi", label: "Pameran Inovasi & Bisnis", x: 344, y: 2247, w: 250, h: 240, shadow: "-15px 25px 30px rgba(42,20,6,0.28)" },
-  { id: "panggung-karya", label: "Panggung Karya & Perayaan", x: 641, y: 2273, w: 270, h: 240, shadow: "15px 25px 30px rgba(42,20,6,0.28)" },
-  { id: "wahana-interaktif", label: "Wahana Interaktif", x: 966, y: 2217, w: 250, h: 240, shadow: "15px 25px 30px rgba(42,20,6,0.28)" },
+  { id: "pameran-ekosistem", node: "633:2215", label: "Pameran Ekosistem Kampus", x: 49, y: 2273, w: 240, h: 240, shadow: "-20px 20px 30px rgba(42,20,6,0.28)" },
+  { id: "pameran-inovasi", node: "633:2216", label: "Pameran Inovasi & Bisnis", x: 344, y: 2247, w: 250, h: 240, shadow: "-15px 25px 30px rgba(42,20,6,0.28)" },
+  { id: "panggung-karya", node: "633:2217", label: "Panggung Karya & Perayaan", x: 641, y: 2273, w: 270, h: 240, shadow: "15px 25px 30px rgba(42,20,6,0.28)" },
+  { id: "wahana-interaktif", node: "633:2218", label: "Wahana Interaktif", x: 966, y: 2217, w: 250, h: 240, shadow: "15px 25px 30px rgba(42,20,6,0.28)" },
 ];
 
 const TOMBOL = new Set(["I633:2213;471:183", "I633:2212;451:70", "I633:2214;460:75"]);
@@ -128,7 +128,7 @@ function styleEntri(e: (typeof teksFixUi)[number]): React.CSSProperties {
     top: `${(e.y / 3595) * 100}%`,
     width: `${(e.w / 1280) * 100}%`,
     height: `${(e.h / 3595) * 100}%`,
-    fontSize: `min(${(e.fs / 1280) * 100}vw, ${e.fs}px)`,
+    fontSize: `${(e.fs / 1280) * 100}vw`,
     color: WARNA_GELAP.has(e.id) ? "#84654F" : e.color,
     ...(e.teks.includes("\n") ? { whiteSpace: "pre-line" } : {}),
   };
@@ -173,7 +173,7 @@ function styleEntri(e: (typeof teksFixUi)[number]): React.CSSProperties {
 export default function DesainFixUi() {
   return (
     <section aria-label="Beranda NEOFEST — ilustrasi langit senja, gunung, dan gua">
-      <div className="relative mx-auto w-full max-w-[1280px] aspect-[1280/3595] overflow-hidden">
+      <div className="relative mx-[calc(50%-50vw)] w-screen aspect-[1280/3595] overflow-hidden">
         {/* Kartu foto hero: latar lebih solid sesuai acuan visual. */}
         <div
           aria-hidden
@@ -189,6 +189,7 @@ export default function DesainFixUi() {
         {lapisanFixUi.map((l) => (
           <Image
             key={l.id}
+            data-figma-node={`layer:${l.id}`}
             src={l.src}
             alt=""
             width={l.w}
@@ -225,6 +226,7 @@ export default function DesainFixUi() {
               return (
                 <span
                   key={e.id}
+                  data-figma-node={e.id}
                   className="absolute text-center font-bold leading-none"
                   style={styleEntri(e)}
                 >
@@ -237,6 +239,7 @@ export default function DesainFixUi() {
               return (
                 <Link
                   key={e.id}
+                  data-figma-node={e.id}
                   href={NAVBAR_TAUTAN[e.id]}
                   className="absolute inline-flex items-center justify-center text-center leading-none transition-colors hover:opacity-80"
                   style={styleEntri(e)}
@@ -250,6 +253,7 @@ export default function DesainFixUi() {
               return (
                 <a
                   key={e.id}
+                  data-figma-node={e.id}
                   href={KONTAK_FOOTER[e.id]}
                   className="absolute text-center leading-tight hover:underline"
                   {...(KONTAK_FOOTER[e.id].startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -267,6 +271,7 @@ export default function DesainFixUi() {
               return (
                 <Link
                   key={e.id}
+                  data-figma-node={e.id}
                   href={hrefTombol(e.id)}
                   aria-label={e.teks}
                   className={`absolute inline-flex items-center justify-center rounded-full border-0 px-6 py-2 font-bold ${BAYANGAN_TOMBOL} transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${warna ?? ""}`}
@@ -281,6 +286,7 @@ export default function DesainFixUi() {
             return (
               <Tag
                 key={e.id}
+                data-figma-node={e.id}
                 className={`absolute text-center ${
                   H2.has(e.id) || H3.has(e.id) ? "font-bold" : ""
                 } leading-relaxed`}
@@ -300,6 +306,7 @@ export default function DesainFixUi() {
           {BATU_PILAR.map((b) => (
             <Link
               key={b.id}
+              data-figma-node={b.node}
               href="/program"
               aria-label={b.label}
               title={b.label}

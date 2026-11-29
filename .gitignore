@@ -54,3 +54,10 @@ tests/visual-regression/*.png
 
 # artefak asep (lokal)
 .spec-engine/
+
+# DVC: bukti raster dan dump Figma besar disimpan lokal; script, laporan,
+# dan ringkasan yang bisa direproduksi tetap ikut ke repository.
+artifacts/visual-conformance/source/figma-file.json
+artifacts/visual-conformance/source/*-expected-raw.png
+artifacts/visual-conformance/*/*.png
+!artifacts/visual-conformance/REPORT.md

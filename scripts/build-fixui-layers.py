@@ -36,13 +36,19 @@ SCALE = 2
 LAYER_DEFS = [
     ("langit", "daun", [240, 241, 242, 243, 245, 246, 248, 249, 252, 253, 256,
                         260, 261, 262, 264, 265, 266, 267, 268, 273, 274, 275], []),
-    ("pulau", "daun", [316, 373, 265, 266, 267, 268], []),
+    # Urutan mengikuti document order Figma: vektor dekoratif (265-268)
+    # berada di bawah foto (316), lalu kartu (373) di atasnya.
+    ("pulau", "daun", [265, 266, 267, 268, 316, 373], []),
     ("badge", "daun", [306], []),
     ("tombol", "daun", [2211, 2214], []),
     ("pekan-bg", "utuh", [285], []),
     ("cave-ribbon", "utuh", [216, 218, 219], []),
     ("papan", "utuh", [286, 290], []),
-    ("gua", "daun", [215, 216, 218, 219, 222, 235, 236, 237, 276, 284], []),
+    # Group 12 (221-234) menyimpan pita coklat dan gua. 221 adalah langit biru
+    # dan sudah ada di lapisan `langit`, jadi sengaja dikecualikan.
+    ("gua", "daun", [215, 216, 217, 218, 219,
+                     222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234,
+                     235, 236, 237, 238, 239, 276, 284], []),
     ("batu", "daun", [2215, 2216, 2217, 2218], []),
     ("sponsor", "daun", [379, 2209, 2204], []),
     ("footer", "daun", [318], []),

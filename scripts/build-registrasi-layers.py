@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export lapisan PNG transparan dari Figma node 1042:3295 dan tulis manifest.
+"""Export lapisan PNG transparan dari Figma node 1161:1309 dan tulis manifest.
 
 Walk pohon dalam urutan dokumen (parent sebelum children). Kumpulkan items:
 - VECTOR/RECTANGLE/ELLIPSE visible + absoluteBoundingBox -> diekspor via API images.
@@ -21,8 +21,8 @@ from urllib.request import Request, urlopen
 from PIL import Image, ImageDraw
 
 FILE_KEY = "M3uHjnNa8EHBtVehLF5sXd"
-NODE_ID = "1042:3295"
-FRAME_X, FRAME_Y = 14703, -86
+NODE_ID = "1161:1309"
+FRAME_X, FRAME_Y = 5493, 95
 W, H = 1280, 3840
 SCALE = 2
 OUT = "public/images/registrasi-fixui/layers"
@@ -152,12 +152,8 @@ def main():
             a = round(f.get("opacity", 1) * 255)
             draw.rectangle([dx, dy, dx + rw, dy + rh], fill=(r, g, b, a))
 
-    # MASKING: alpha = 0 untuk navbar (y < 66*SCALE) dan footer (y > 3640*SCALE).
-    alpha = canvas.split()[3]
-    mask = ImageDraw.Draw(alpha)
-    mask.rectangle([0, 0, W2 - 1, 66 * SCALE - 1], fill=0)
-    mask.rectangle([0, 3640 * SCALE + 1, W2 - 1, H2 - 1], fill=0)
-    canvas.putalpha(alpha)
+    # Frame terbaru memuat navbar dan footer sebagai vektor di dalam frame,
+    # jadi tidak ada region yang disembunyikan. Teks tetap jadi HTML overlay.
 
     canvas = canvas.resize((W, H), Image.LANCZOS)
     out_path = os.path.join(OUT, "latar.png")
@@ -165,8 +161,8 @@ def main():
     print(f"Saved {out_path} {canvas.size} {canvas.mode}")
 
     lines = [
-        "// Lapisan visual dari Figma frame 1042:3295 (kanvas 1280x3840, origin 14703,-86).",
-        "// PNG transparan tanpa teks; region navbar (y<66) & footer (y>3640) alpha=0.",
+        "// Lapisan visual dari Figma frame 1161:1309 (kanvas 1280x3840, origin 5493,95).",
+        "// PNG transparan tanpa teks; navbar dan footer termasuk lapisan, teks jadi HTML overlay.",
         "",
         "export type LapisanRegistrasi = {",
         "  id: string;",

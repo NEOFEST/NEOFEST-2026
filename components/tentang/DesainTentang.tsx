@@ -65,6 +65,7 @@ export default function DesainTentang() {
         {lapisanTentang.map((l) => (
           <Image
             key={l.id}
+            data-figma-node={`layer:${l.id}`}
             src={l.src}
             alt=""
             width={l.w}
@@ -98,6 +99,7 @@ export default function DesainTentang() {
               return (
                 <Link
                   key={e.id}
+                  data-figma-node={e.id}
                   href={NAVBAR_TAUTAN[e.id]}
                   className="absolute inline-flex items-center justify-center text-center leading-none transition-colors hover:opacity-80"
                   style={styleEntri(e)}
@@ -111,6 +113,7 @@ export default function DesainTentang() {
               return (
                 <Link
                   key={e.id}
+                  data-figma-node={e.id}
                   href={CTA_TAUTAN[e.id]}
                   className="absolute inline-flex items-center justify-center rounded-full border-0 px-6 py-2 text-center font-bold transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2"
                   style={styleEntri(e)}
@@ -124,6 +127,7 @@ export default function DesainTentang() {
             return (
               <Tag
                 key={e.id}
+                data-figma-node={e.id}
                 className={`absolute text-center leading-relaxed ${
                   H1.has(e.id) || H2.has(e.id) ? "font-bold" : ""
                 }`}
