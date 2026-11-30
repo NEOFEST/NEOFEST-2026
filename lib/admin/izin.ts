@@ -6,25 +6,21 @@ export type HasilAksesAdmin =
   | { diizinkan: false; alasan: "belum-masuk" | "bukan-admin" };
 
 /**
- * Gabungan daftar email admin bawaan (`content/admin.ts`) dengan tambahan
- * opsional dari environment variable `ADMIN_EMAILS` (dipisahkan koma),
- * supaya panitia bisa menambah akun staf tanpa mengubah kode.
+ * Daftar email panitia tidak ada di repo dan tidak di-environment variable.
+ * Sumber kebenarannya adalah tabel `admins` di Supabase yang diisi lewat SQL
+ * Editor, lalu dibaca lewat RPC `is_admin()` setelah login Google.
+ *
+ * Fungsi di sini hanya pembantu murni untuk membandingkan daftar email yang
+ * sudah diperoleh server. Bawaan sengaja kosong supaya tidak ada akun yang
+ * tidak sengaja terverifikasi hanya karena ada di source code.
  */
-export function ambilDaftarEmailAdmin(tambahanEnv = process.env.ADMIN_EMAILS): string[] {
-  const ekstra = (tambahanEnv ?? "")
-    .split(",")
-    .map((e) => normalisasiEmail(e))
-    .filter(Boolean);
-  return [...new Set([...EMAIL_ADMIN.map(normalisasiEmail), ...ekstra])];
+export function daftarEmailAdminBawaan(): string[] {
+  return EMAIL_ADMIN.map(normalisasiEmail).filter(Boolean);
 }
 
-/**
- * Apakah email ini boleh membuka /admin. Dipanggil di server setelah login
- * Google (belum aktif: dipersiapkan untuk `ambilSumber()` & `ambilSumberAksi()`).
- */
 export function bolehAdmin(
   email: string | null | undefined,
-  daftar: readonly string[] = ambilDaftarEmailAdmin(),
+  daftar: readonly string[] = daftarEmailAdminBawaan(),
 ): boolean {
   if (!email) return false;
   const bersih = normalisasiEmail(email);
@@ -32,12 +28,10 @@ export function bolehAdmin(
   return daftar.some((e) => normalisasiEmail(e) === bersih);
 }
 
-/**
- * Evaluasi akses admin yang memberi alasan penolakan jelas untuk HTTP 401 vs 403.
- */
+/** Evaluasi akses admin yang memberi alasan penolakan jelas untuk HTTP 401 vs 403. */
 export function cekAksesAdmin(
   email: string | null | undefined,
-  daftar: readonly string[] = ambilDaftarEmailAdmin(),
+  daftar: readonly string[] = daftarEmailAdminBawaan(),
 ): HasilAksesAdmin {
   const bersih = email ? normalisasiEmail(email) : "";
   if (!bersih) return { diizinkan: false, alasan: "belum-masuk" };

@@ -11,9 +11,10 @@ import { sumberContoh, sumberKosong } from "./contoh";
  * - "tertutup": /admin menjadi 404. Default produksi sampai login admin dan
  *   database terpasang.
  *
- * BELUM: mode "supabase" (data asli) + cek email admin. Daftar emailnya
- * sudah ada di content/admin.ts dan dicek dengan bolehAdmin() (lib/admin/izin.ts);
- * saat login dipasang, pemeriksaan itu masuk ke ambilSumber() di bawah.
+ * BELUM: mode "supabase" (data asli) + cek admin. Daftar email panitia tidak
+ * disimpan di repo/env; isinya lewat tabel `admins` di Supabase (SQL Editor)
+ * dan dicek lewat RPC `is_admin()` setelah login Google. Saat login dipasang,
+ * pemeriksaan itu masuk ke ambilSumber() di bawah.
  */
 export function modeDashboard(): "contoh" | "tertutup" {
   if (
@@ -37,7 +38,7 @@ export type HasilSumberAksi =
 /**
  * Gerbang tunggal untuk Server Actions (/admin/scan) dan Route Handlers
  * (/admin/pengunjung/unduh). Saat login Google + Supabase dipasang nanti,
- * pemeriksaan sesi & `cekAksesAdmin(email)` cukup ditambahkan di fungsi ini.
+ * pemeriksaan sesi & RPC `is_admin()` cukup ditambahkan di fungsi ini.
  */
 export async function ambilSumberAksi(): Promise<HasilSumberAksi> {
   const sumber = pilihSumber();
