@@ -25,7 +25,7 @@ export default function RootLayout({
           <BilahNavigasi />
         </Suspense>
         <Navbar />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-8 pt-[calc(77px+2rem)]">
           {children}
         </main>
         <Footer />
