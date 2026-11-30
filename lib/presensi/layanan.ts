@@ -2,6 +2,7 @@
 import { buatClientBrowser } from "../supabase/client";
 import { GalatPresensi } from "./galat";
 import { cariHariFestival, tanggalWib } from "./hari";
+import { tentukanKategori } from "./kategori";
 import type { Akun, Kehadiran, Profil, SumberPresensi } from "./sumber";
 
 /**
@@ -66,9 +67,10 @@ export async function ambilProfilSupabase(email: string): Promise<Profil | null>
  * Memanggil fungsi RPC `simpan_profil_pengunjung` yang aman.
  */
 export async function simpanProfilSupabase(profil: Profil): Promise<void> {
+  const { kategori: kategoriValid } = tentukanKategori(profil.email);
   const supabase = buatClientBrowser();
   const { error } = await supabase.rpc("simpan_profil_pengunjung", {
-    p_kategori: profil.kategori,
+    p_kategori: kategoriValid,
     p_prodi: profil.prodi ?? null,
     p_asal: profil.asal ?? null,
   });
