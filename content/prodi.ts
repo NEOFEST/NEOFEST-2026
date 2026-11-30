@@ -1,0 +1,48 @@
+// Pilihan "Program Studi" di form presensi mahasiswa ITERA.
+// PERLU DICEK PANITIA: daftar ini disusun dari informasi umum, bukan dari data
+// resmi ITERA. Tambah, hapus, atau ganti nama di sini saja; form ikut berubah.
+/** Pilihan tambahan khusus dosen/tendik yang tidak berada di bawah prodi. */
+export const UNIT_NON_PRODI = "Unit Kerja Non-Prodi (Biro/UPT/Lembaga)";
+
+export const PRODI_ITERA: string[] = [
+  "Arsitektur",
+  "Arsitektur Lanskap",
+  "Biologi",
+  "Desain Komunikasi Visual",
+  "Farmasi",
+  "Fisika",
+  "Kimia",
+  "Matematika",
+  "Pariwisata",
+  "Perencanaan Wilayah dan Kota",
+  "Rekayasa Instrumentasi dan Automasi",
+  "Rekayasa Kehutanan",
+  "Rekayasa Kosmetik",
+  "Rekayasa Minyak dan Gas",
+  "Rekayasa Tata Kelola Air Terpadu",
+  "Sains Aktuaria",
+  "Sains Atmosfer dan Keplanetan",
+  "Sains Data",
+  "Sains Lingkungan Kelautan",
+  "Teknik Biomedis",
+  "Teknik Biosistem",
+  "Teknik Elektro",
+  "Teknik Fisika",
+  "Teknik Geofisika",
+  "Teknik Geologi",
+  "Teknik Geomatika",
+  "Teknik Industri",
+  "Teknik Informatika",
+  "Teknik Kelautan",
+  "Teknik Kimia",
+  "Teknik Lingkungan",
+  "Teknik Material",
+  "Teknik Mesin",
+  "Teknik Perkeretaapian",
+  "Teknik Pertambangan",
+  "Teknik Sipil",
+  "Teknik Sistem Energi",
+  "Teknik Telekomunikasi",
+  "Teknologi Industri Pertanian",
+  "Teknologi Pangan",
+];
