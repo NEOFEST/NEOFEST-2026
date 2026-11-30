@@ -61,11 +61,7 @@ export default function RootLayout({
   return (
     <html lang="id" className={`h-full antialiased ${pagkaki.variable} ${averia.variable} ${kreon.variable} ${cinzel.variable} ${jetbrains.variable} ${texturina.variable}`}>
       <body className="flex min-h-full flex-col">
-        <Chrome>
-          <main className="mx-auto w-full max-w-[1280px] flex-1">
-            {children}
-          </main>
-        </Chrome>
+        <Chrome>{children}</Chrome>
       </body>
     </html>
   );
