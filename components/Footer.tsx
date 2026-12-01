@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 function Icon({ type }: { type: "instagram" | "mail" | "whatsapp" | "location" }) {
   const paths = {
@@ -28,6 +31,7 @@ function Icon({ type }: { type: "instagram" | "mail" | "whatsapp" | "location" }
       </>
     ),
   }[type];
+
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8">
       {paths}
@@ -45,8 +49,15 @@ function Contact({ icon, children }: { icon: "instagram" | "mail" | "whatsapp" |
 }
 
 export default function Footer() {
+  const pathname = usePathname();
+  const latarHalaman = pathname === "/program"
+    ? { backgroundColor: "#fde299", backgroundImage: "url('/images/Bg-halaman.jpeg')" }
+    : pathname === "/tentang"
+      ? { backgroundColor: "#2a1f24", backgroundImage: "url('/tentang/latar-gua.svg')" }
+      : undefined;
+
   return (
-    <footer className="footer-design relative mt-auto text-[#052E49]">
+    <footer className="footer-design relative mt-auto bg-cover bg-bottom bg-no-repeat text-[#052E49]" style={latarHalaman}>
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 block h-full w-full" viewBox="0 0 100 220" preserveAspectRatio="none" fill="none">
         <defs>
           <linearGradient id="footer-surface" x1="0" y1="0" x2="0" y2="1">
