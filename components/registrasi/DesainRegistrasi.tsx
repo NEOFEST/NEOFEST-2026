@@ -267,9 +267,7 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
                 className="registrasi-sec-sub registrasi-pos text-[#3B6328]"
                 style={posVars(subEkosistem, { lh: 1.3 })}
               >
-                <span className="sky-dew-surface inline-block px-5 py-1">
-                  <SkyFloatCopy text={subEkosistem.teks} dewAccents />
-                </span>
+                <SkyFloatCopy text={subEkosistem.teks} />
               </p>
               <RegistrasiWindTrack
                 id="mobile-vine-1"
@@ -295,9 +293,7 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
                 className="registrasi-sec-sub registrasi-pos text-[#A63300]"
                 style={posVars(subBakat, { lh: 1.3 })}
               >
-                <span className="sky-dew-surface inline-block px-5 py-1">
-                  <SkyFloatCopy text={subBakat.teks} dewAccents />
-                </span>
+                <SkyFloatCopy text={subBakat.teks} />
               </p>
               <RegistrasiWindTrack
                 id="mobile-vine-2"
@@ -324,9 +320,7 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
                 className="registrasi-sec-sub registrasi-pos text-[#173521]"
                 style={posVars(subCara, { lh: 1.3 })}
               >
-                <span className="sky-dew-surface inline-block px-5 py-1">
-                  <SkyFloatCopy text={subCara.teks} dewAccents />
-                </span>
+                <SkyFloatCopy text={subCara.teks} />
               </p>
 
               <div className="registrasi-steps-grid">
@@ -376,9 +370,7 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
                 className="registrasi-google-prompt registrasi-pos"
                 style={posVars(ajakanGoogle, { lh: 1.3 })}
               >
-                <span className="sky-dew-surface inline-block px-5 py-1">
-                  <SkyFloatCopy text={ajakanGoogle.teks} dewAccents />
-                </span>
+                <SkyFloatCopy text={ajakanGoogle.teks} withShadow={false} />
               </p>
 
               <Link

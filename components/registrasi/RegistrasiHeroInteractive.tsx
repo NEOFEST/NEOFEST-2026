@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { SkyDewAccents } from "@/components/SkyFloatText";
 
 type TeksEntri = {
   id: string;
@@ -226,40 +225,37 @@ export function RegistrasiHeroInteractive({
         style={subStyle}
       >
         <span className="sr-only">{subHero.teks}</span>
-        <span aria-hidden="true" className="registrasi-sub-swing inline-block">
-          <span className="sky-dew-surface sky-dew-surface--card sky-float-shadow-copy relative inline-block px-5 py-1.5">
-            <SkyDewAccents />
-            {subWords.map((word, index) => {
-              const delay = SUB_WORD_DELAYS[index % SUB_WORD_DELAYS.length];
-              const pulseCount = subPulses[index] ?? 0;
-              return (
-                <span key={`${word}-${index}`}>
-                  {index > 0 ? " " : null}
+        <span aria-hidden="true" className="registrasi-sub-swing sky-float-shadow-copy inline-block">
+          {subWords.map((word, index) => {
+            const delay = SUB_WORD_DELAYS[index % SUB_WORD_DELAYS.length];
+            const pulseCount = subPulses[index] ?? 0;
+            return (
+              <span key={`${word}-${index}`}>
+                {index > 0 ? " " : null}
+                <span
+                  onClick={() => triggerSubWord(index)}
+                  style={{ "--sfi": index } as React.CSSProperties}
+                  className={`registrasi-sub-word sky-float-token relative inline-block ${
+                    pulseCount > 0 ? "registrasi-sub-word--pop" : ""
+                  }`}
+                >
+                  <span className="text-[#084973]/22">{word}</span>
                   <span
-                    onClick={() => triggerSubWord(index)}
-                    style={{ "--sfi": index } as React.CSSProperties}
-                    className={`registrasi-sub-word sky-float-token relative inline-block ${
-                      pulseCount > 0 ? "registrasi-sub-word--pop" : ""
-                    }`}
+                    className="registrasi-word-ink-hit pointer-events-none absolute inset-0 select-none text-[#084973] transition-colors duration-200"
+                    style={{ animationDelay: `${delay}s` }}
                   >
-                    <span className="text-[#084973]/22">{word}</span>
-                    <span
-                      className="registrasi-word-ink-hit pointer-events-none absolute inset-0 select-none text-[#084973] transition-colors duration-200"
-                      style={{ animationDelay: `${delay}s` }}
-                    >
-                      {word}
-                    </span>
-                    {SUB_MINI_SPLASH_INDICES.has(index) ? (
-                      <RegistrasiMiniSplash delay={`${Math.max(0.32, delay - 0.05).toFixed(2)}s`} />
-                    ) : null}
-                    {pulseCount > 0 ? (
-                      <CharClickSparkle key={`wspark-${index}-${pulseCount}`} color="#F3620F" />
-                    ) : null}
+                    {word}
                   </span>
+                  {SUB_MINI_SPLASH_INDICES.has(index) ? (
+                    <RegistrasiMiniSplash delay={`${Math.max(0.32, delay - 0.05).toFixed(2)}s`} />
+                  ) : null}
+                  {pulseCount > 0 ? (
+                    <CharClickSparkle key={`wspark-${index}-${pulseCount}`} color="#F3620F" />
+                  ) : null}
                 </span>
-              );
-            })}
-          </span>
+              </span>
+            );
+          })}
         </span>
       </p>
     </>

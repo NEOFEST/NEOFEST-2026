@@ -27,7 +27,7 @@
 }
 
 .registrasi-band-cara {
-  background: linear-gradient(180deg, #dceca6 0%, #a9cf72 34%, #5a8f41 100%);
+  background: linear-gradient(180deg, #dceca6 0%, #b8cf6a 56%, #8dab4e 100%);
   padding-bottom: 3.75rem;
 }
 
@@ -238,7 +238,7 @@
 .registrasi-card--active .registrasi-card-cta {
   border-radius: 9999px;
   background: #084973;
-  padding: 0.25rem 1rem;
+  padding: 0.36rem 1rem 0.18rem;
   color: #ffc20a;
 }
 
@@ -325,18 +325,22 @@
 .registrasi-google-prompt {
   margin: 0 auto 1.25rem;
   max-width: 36rem;
-  border-radius: 0.75rem;
-  background: rgba(253, 243, 205, 0.9);
-  padding: 0.5rem 1rem;
+  background: transparent;
+  padding: 0 0.75rem;
   text-align: center;
   font-family: var(--font-averia), "Averia Libre", serif;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.35;
-  color: #084973;
+  color: #042338;
+  text-shadow:
+    0 2px 5px rgba(255, 194, 10, 0.96),
+    0 0 12px rgba(255, 232, 138, 0.84);
 }
 
 .registrasi-google-btn {
+  position: relative;
+  overflow: hidden;
   margin: 0 auto;
   display: flex;
   min-height: 52px;
@@ -349,12 +353,29 @@
   background: #ffc20a;
   padding: 0.75rem 1.5rem;
   box-shadow: 0 7px 13px rgba(97, 87, 31, 0.22);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: registrasiGoogleFloat 4.8s ease-in-out infinite;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.registrasi-google-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.65s ease;
+  pointer-events: none;
 }
 
 .registrasi-google-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 11px 18px rgba(97, 87, 31, 0.28);
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 11px 18px rgba(97, 87, 31, 0.3);
+}
+
+.registrasi-google-btn:hover::after {
+  transform: translateX(320%) skewX(-18deg);
 }
 
 .registrasi-google-text {
@@ -500,8 +521,14 @@
   }
 
   .registrasi-card--active {
-    background: rgba(255, 215, 75, 0.28);
-    box-shadow: 0 0 0 3px #084973, 0 10px 24px rgba(8, 73, 115, 0.22);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .registrasi-card--active .registrasi-dew-blob-body {
+    filter:
+      drop-shadow(0 0 8px rgba(255, 194, 10, 0.78))
+      drop-shadow(0 0 3px rgba(8, 73, 115, 0.75));
   }
 
   .registrasi-card-title,
@@ -523,7 +550,7 @@
   }
 
   .registrasi-card--active .registrasi-card-cta {
-    padding: calc(3 * 100vw / 1280) calc(12 * 100vw / 1280);
+    padding: calc(5 * 100vw / 1280) calc(12 * 100vw / 1280) calc(1 * 100vw / 1280);
   }
 
   .registrasi-step-daun {
@@ -569,7 +596,10 @@
     border-radius: 0;
     padding: 0;
     max-width: none;
-    text-shadow: 0 3px 4px rgba(255, 194, 10, 1);
+    color: #052e4a;
+    text-shadow:
+      0 3px 4px rgba(255, 194, 10, 1),
+      0 0 10px rgba(255, 226, 118, 0.82);
   }
 
   .registrasi-google-btn {
@@ -1360,6 +1390,16 @@
   }
 }
 
+@keyframes registrasiGoogleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .registrasi-lantern-aura,
   .registrasi-lantern-beam,
@@ -1380,7 +1420,8 @@
   .registrasi-dew-leaf-tr,
   .registrasi-dew-bead,
   .registrasi-wind-track-dashes,
-  .registrasi-wind-track-breeze {
+  .registrasi-wind-track-breeze,
+  .registrasi-google-btn {
     animation: none;
   }
 
