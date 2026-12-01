@@ -53,13 +53,13 @@ export const TAHAP_PEKAN_ACARA: TahapPekanAcara[] = [
     nomor: 5,
     judul: "WORKSHOP",
     deskripsi: "Sesi berbagi ilmu, praktik, dan pengembangan diri",
-    posisi: "xl:left-[641px] xl:top-[979px]",
+    posisi: "xl:left-[641px] xl:top-[997px]",
   },
   {
     nomor: 6,
     judul: "BOOTH INTERAKTIF",
     deskripsi: "Coba, mainkan, dan rasakan berbagai karya inovatif",
-    posisi: "xl:left-[394px] xl:top-[1025px]",
+    posisi: "xl:left-[394px] xl:top-[1043px]",
     ukuranJudul: "text-[18.5px]",
   },
   {
