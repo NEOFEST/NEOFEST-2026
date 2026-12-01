@@ -1,10 +1,5 @@
-// Email yang boleh membuka dashboard admin (/admin). PRD AD-01: "akses dibatasi
-// hanya untuk email panitia". Admin memakai akun ITERA; satu pengecualian non-ITERA.
-//
-// UNTUK TIM BACKEND: daftar ini dipakai `bolehAdmin()` (lib/admin/izin.ts) dan
-// HARUS dicek di server setelah login Google, bukan hanya di tampilan.
-// Tambah akun ITERA staf lain di sini setelah dikumpulkan.
-export const EMAIL_ADMIN: string[] = [
-  "aulia.125140204@student.itera.ac.id",
-  "guritasayangrere@gmail.com",
-];
+// Daftar email panitia TIDAK disimpan di repo, berkas migrasi, seed, atau contoh.
+// Isiannya dimasukkan lewat Supabase SQL Editor ke tabel public.admins.
+// Pemeriksaan admin di server memakai RPC public.is_admin() (0003_admin.sql).
+// Berkas ini sengaja berisi daftar kosong: jangan diisi dengan email siapa pun.
+export const EMAIL_ADMIN: readonly string[] = [];
