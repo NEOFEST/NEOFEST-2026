@@ -9,9 +9,9 @@ import BilahNavigasi from "@/components/BilahNavigasi";
 
 // Chrome publik (LayarMuat, bilah progres, Navbar, Footer) dipakai konsisten
 // di semua halaman publik seperti layout dev; sedangkan kanvas full-bleed
-// (/, /registrasi, /agenda) mengisi lebar penuh di bawah fixed Navbar (77px).
+// (/ dan /registrasi) mengisi lebar penuh di bawah fixed Navbar (77px).
 function isFullBleed(path: string): boolean {
-  return path === "/" || path === "/registrasi" || path === "/agenda";
+  return path === "/" || path === "/registrasi";
 }
 
 export default function Chrome({

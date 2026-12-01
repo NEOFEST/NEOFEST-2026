@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function Halaman() {
   return (
     <div
-      className={`relative left-1/2 -ml-[50vw] -my-8 w-screen overflow-x-clip bg-[#fde299] bg-[url('/images/Bg-halaman.jpeg')] bg-top bg-no-repeat pb-24 font-[Averia_Libre,serif] ${PROGRAM_TEXT_STYLES.body}`}
+      className={`relative left-1/2 -ml-[50vw] -my-8 w-screen overflow-x-clip bg-[#fde299] bg-[url('/images/Bg-halaman.webp')] bg-top bg-no-repeat pb-24 font-[Averia_Libre,serif] ${PROGRAM_TEXT_STYLES.body}`}
       style={{ backgroundSize: "100% 100%" }}
     >
       <ProgramSkyAmbient />

@@ -3,18 +3,15 @@ export type TahapPekanAcara = {
   judul: string;
   deskripsi: string;
   /** Posisi kartu (260×175) di kanvas Figma 1280×2240 */
-  x: number;
-  y: number;
-  ukuranJudulFs?: number;
+  posisi: string;
+  ukuranJudul?: string;
 };
 
 export type RundownPekan = {
   judul: string;
   subjudul: string;
   /** Posisi kolom (440px) di kanvas Figma 1280×2240 */
-  x: number;
-  y: number;
-  w: number;
+  posisiFrame: string;
   agenda: string[];
 };
 
@@ -24,8 +21,7 @@ export type MomenPenting = {
   gambar: string;
   warnaJudul: string;
   /** Posisi kartu (328×231) di kanvas Figma 1280×2240 */
-  x: number;
-  y: number;
+  posisi: string;
 };
 
 export const TAHAP_PEKAN_ACARA: TahapPekanAcara[] = [
@@ -33,51 +29,44 @@ export const TAHAP_PEKAN_ACARA: TahapPekanAcara[] = [
     nomor: 1,
     judul: "PRA EVENT",
     deskripsi: "Pembukaan resmi dan kick off dua pekan acara.",
-    x: 182,
-    y: 742,
+    posisi: "xl:left-[182px] xl:top-[742px]",
   },
   {
     nomor: 2,
     judul: "PEMBUKAAN",
     deskripsi: "Pembukaan resmi dan kick-off dua pekan acara",
-    x: 441,
-    y: 788,
+    posisi: "xl:left-[441px] xl:top-[788px]",
   },
   {
     nomor: 3,
     judul: "IIBFE",
     deskripsi: "Pembukaan resmi dan kick-off dua pekan acara",
-    x: 696,
-    y: 812,
+    posisi: "xl:left-[696px] xl:top-[812px]",
   },
   {
     nomor: 4,
     judul: "ITGT",
     deskripsi: "Ajang kompetisi kreativitas dan talenta mahasiswa",
-    x: 902,
-    y: 925,
+    posisi: "xl:left-[902px] xl:top-[925px]",
   },
   {
     nomor: 5,
     judul: "WORKSHOP",
     deskripsi: "Sesi berbagi ilmu, praktik, dan pengembangan diri",
-    x: 641,
-    y: 979,
+    posisi: "xl:left-[641px] xl:top-[997px]",
   },
   {
     nomor: 6,
     judul: "BOOTH INTERAKTIF",
     deskripsi: "Coba, mainkan, dan rasakan berbagai karya inovatif",
-    x: 394,
-    y: 1025,
-    ukuranJudulFs: 18.5,
+    posisi: "xl:left-[394px] xl:top-[1043px]",
+    ukuranJudul: "text-[18.5px]",
   },
   {
     nomor: 7,
     judul: "PENUTUPAN",
     deskripsi: "Puncak perayaan, apresiasi, dan penutupan NEOFEST",
-    x: 203,
-    y: 1139,
+    posisi: "xl:left-[203px] xl:top-[1139px]",
   },
 ];
 
@@ -85,9 +74,7 @@ export const RUNDOWN_PEKAN: RundownPekan[] = [
   {
     judul: "Pekan 1",
     subjudul: "(Eksplorasi & Persiapan)",
-    x: 160,
-    y: 1462,
-    w: 440,
+    posisiFrame: "xl:left-[160px] xl:top-[1462px] xl:w-[440px]",
     agenda: [
       "Pra-Event & rangkaian pemanasan",
       "Pembukaan resmi NEOFEST",
@@ -98,9 +85,7 @@ export const RUNDOWN_PEKAN: RundownPekan[] = [
   {
     judul: "Pekan 2",
     subjudul: "(Puncak & Perayaan)",
-    x: 680,
-    y: 1462,
-    w: 440,
+    posisiFrame: "xl:left-[680px] xl:top-[1462px] xl:w-[440px]",
     agenda: [
       "Pelaksanaan utama IIBFE",
       "Babak utama ITGT",
@@ -117,23 +102,20 @@ export const MOMEN_PENTING: MomenPenting[] = [
     deskripsi: "Awal perjalanan dua pekan\npenuh kreativitas!",
     gambar: "/agenda/momen-pembukaan.svg",
     warnaJudul: "text-[#084973]",
-    x: 124,
-    y: 1916,
+    posisi: "xl:left-[124px] xl:top-[1916px]",
   },
   {
     judul: ["PUNCAK", "IIBFE & ITGT"],
     deskripsi: "Sajian utama inovasi, ide bisnis,\ndan dua talenta mahasiswa",
     gambar: "/agenda/momen-puncak.svg",
     warnaJudul: "text-[#084973]",
-    x: 476,
-    y: 1916,
+    posisi: "xl:left-[476px] xl:top-[1916px]",
   },
   {
     judul: ["PENUTUPAN &", "APRESIASI"],
     deskripsi: "Rayakan bersama seluruh\npencapaian NEOFEST!",
     gambar: "/agenda/momen-penutupan.svg",
-    warnaJudul: "text-[#B83B00]",
-    x: 828,
-    y: 1916,
+    warnaJudul: "text-[#F3620F]",
+    posisi: "xl:left-[828px] xl:top-[1916px]",
   },
 ];
