@@ -52,22 +52,22 @@ export function AmbientAgenda() {
       </div>
 
       {/* Kupu-kupu NEOFEST beterbangan di bukit hijau Pekan Acara */}
-      <div className="ag-kupu-1 absolute top-[24%] left-[3%] xl:top-[690px] xl:left-[95px]">
+      <div className="ag-kupu-1 absolute top-[24%] left-[3%] md:top-[690px] md:left-[95px]">
         <Image
           src="/presensi/kupu-oranye.svg"
           alt=""
           width={42}
           height={48}
-          className="h-auto w-8 sm:w-9 xl:w-[42px]"
+          className="h-auto w-8 sm:w-9 md:w-[42px]"
         />
       </div>
-      <div className="ag-kupu-2 absolute top-[38%] right-[3%] xl:top-[860px] xl:right-auto xl:left-[1135px]">
+      <div className="ag-kupu-2 absolute top-[38%] right-[3%] md:top-[860px] md:right-auto md:left-[1135px]">
         <Image
           src="/presensi/kupu-biru.svg"
           alt=""
           width={38}
           height={44}
-          className="h-auto w-7 sm:w-8 xl:w-[38px]"
+          className="h-auto w-7 sm:w-8 md:w-[38px]"
         />
       </div>
     </div>

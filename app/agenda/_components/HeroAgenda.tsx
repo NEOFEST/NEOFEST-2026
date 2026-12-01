@@ -14,11 +14,11 @@ export function HeroAgenda() {
   return (
     <header
       id="hero-agenda"
-      className="relative z-10 mx-auto max-w-3xl px-4 pt-6 pb-11 text-center md:px-0 md:pt-2 md:pb-4 lg:pt-0 lg:pb-0 xl:absolute xl:top-[85px] xl:left-0 xl:h-[486px] xl:w-[1280px] xl:max-w-none"
+      className="relative z-10 mx-auto max-w-3xl px-4 pt-6 pb-11 text-center md:absolute md:top-[85px] md:left-0 md:h-[486px] md:w-[1280px] md:max-w-none md:p-0"
     >
       <div
         data-bird-cloud="hero"
-        className="relative z-10 mx-auto flex h-[112px] w-full max-w-[330px] items-center justify-center sm:h-[145px] sm:max-w-[460px] md:h-[155px] md:max-w-[490px] lg:h-[185px] lg:max-w-[600px] xl:absolute xl:top-[58px] xl:left-[340px] xl:h-[185px] xl:w-[600px]"
+        className="relative z-10 mx-auto flex h-[112px] w-full max-w-[330px] items-center justify-center sm:h-[145px] sm:max-w-[460px] md:absolute md:top-[58px] md:left-[340px] md:h-[185px] md:w-[600px] md:max-w-none"
       >
         <Image
           src="/agenda/awan-hero.svg"
@@ -31,7 +31,7 @@ export function HeroAgenda() {
         />
         <h1
           aria-label="AGENDA"
-          className="ag-font-pagkaki relative z-10 flex items-center justify-center text-[40px] leading-none tracking-[0.06em] uppercase sm:text-[52px] md:text-[56px] lg:text-[65px] xl:absolute xl:top-[37px] xl:left-0 xl:h-[110px] xl:w-[600px]"
+          className="ag-font-pagkaki relative z-10 flex items-center justify-center text-[40px] leading-none tracking-[0.06em] uppercase sm:text-[52px] md:absolute md:top-[37px] md:left-0 md:h-[110px] md:w-[600px] md:text-[65px]"
         >
           {HURUF_AGENDA.map((item, idx) => (
             <span
@@ -45,7 +45,7 @@ export function HeroAgenda() {
         </h1>
       </div>
 
-      <p className="ag-font-averia ag-hero-subjudul relative z-10 mx-auto mt-1.5 max-w-[320px] text-[13px] leading-[1.35] font-bold whitespace-pre-line text-[#084973] sm:mt-2 sm:max-w-[520px] sm:text-[17px] md:max-w-[640px] md:text-[19px] md:leading-[1.3] lg:max-w-[848px] lg:text-[23px] xl:absolute xl:top-[228px] xl:left-[216px] xl:mt-0 xl:h-[79px] xl:w-[848px]">
+      <p className="ag-font-averia ag-hero-subjudul relative z-10 mx-auto mt-1.5 max-w-[320px] text-[13px] leading-[1.35] font-bold whitespace-pre-line text-[#084973] sm:mt-2 sm:max-w-[520px] sm:text-[17px] md:absolute md:top-[228px] md:left-[216px] md:mt-0 md:h-[79px] md:w-[848px] md:max-w-none md:text-[23px] md:leading-[1.3]">
         {"Ikuti perjalanan dua pekan penuh kreativitas, kolaborasi,\ndan perayaan inovasi di NEOFEST!"}
       </p>
     </header>

@@ -9,14 +9,15 @@ const CloudLogoCompanion = dynamic(
   { ssr: false },
 );
 
-const DESKTOP_QUERY = "(min-width: 768px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const MOBILE_QUERY = "(max-width: 767px)";
 
-const PROGRAM_CONFIG: CloudLogoCompanionProps = {
-  mode: "navbar-prestretch",
-  originSelector: "header img",
+const PROGRAM_DESKTOP_CONFIG: CloudLogoCompanionProps = {
+  mode: "handoff",
+  originSelector: "#empat-pilar",
   triggerRatio: 0.82,
   groupHopIntervalMs: 3200,
+  allowMobile: true,
   anchorOffset: { rightRatio: 0.14, rightMaxPx: 24, bottomOffsetPx: 4 },
   perchFocusZone: { center: 0.42, min: 0.18, max: 0.72 },
   holdUntilOffscreenRule: {
@@ -25,34 +26,56 @@ const PROGRAM_CONFIG: CloudLogoCompanionProps = {
   },
 };
 
-function subscribeDesktopMotion(onStoreChange: () => void): () => void {
-  const desktopMq = window.matchMedia(DESKTOP_QUERY);
+const PROGRAM_MOBILE_CONFIG: CloudLogoCompanionProps = {
+  mode: "handoff",
+  originSelector: "#empat-pilar",
+  triggerRatio: 0.78,
+  groupHopIntervalMs: 3200,
+  allowMobile: true,
+  anchorOffset: { rightRatio: 0.12, rightMaxPx: 18, bottomOffsetPx: 4 },
+  perchFocusZone: { center: 0.42, min: 0.18, max: 0.72 },
+  holdUntilOffscreenRule: {
+    nextPerchId: "iibfe-subtitle",
+    holdPerchId: "ekosistem-kampus",
+  },
+};
+
+type CompanionViewportMode = "off" | "mobile" | "desktop";
+
+function subscribeViewportMode(onStoreChange: () => void): () => void {
   const reducedMq = window.matchMedia(REDUCED_MOTION_QUERY);
-  desktopMq.addEventListener("change", onStoreChange);
+  const mobileMq = window.matchMedia(MOBILE_QUERY);
   reducedMq.addEventListener("change", onStoreChange);
+  mobileMq.addEventListener("change", onStoreChange);
   return () => {
-    desktopMq.removeEventListener("change", onStoreChange);
     reducedMq.removeEventListener("change", onStoreChange);
+    mobileMq.removeEventListener("change", onStoreChange);
   };
 }
 
-function getDesktopMotionSnapshot(): boolean {
-  return (
-    window.matchMedia(DESKTOP_QUERY).matches &&
-    !window.matchMedia(REDUCED_MOTION_QUERY).matches
-  );
+function getViewportModeSnapshot(): CompanionViewportMode {
+  if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return "off";
+  return window.matchMedia(MOBILE_QUERY).matches ? "mobile" : "desktop";
 }
 
-function getServerSnapshot(): boolean {
-  return false;
+function getServerSnapshot(): CompanionViewportMode {
+  return "off";
 }
 
 export function ProgramCloudLogo() {
-  const shouldRender = useSyncExternalStore(
-    subscribeDesktopMotion,
-    getDesktopMotionSnapshot,
+  const viewportMode = useSyncExternalStore(
+    subscribeViewportMode,
+    getViewportModeSnapshot,
     getServerSnapshot,
   );
 
-  return shouldRender ? <CloudLogoCompanion {...PROGRAM_CONFIG} /> : null;
+  if (viewportMode === "off") return null;
+
+  return (
+    <CloudLogoCompanion
+      {...(viewportMode === "mobile"
+        ? PROGRAM_MOBILE_CONFIG
+        : PROGRAM_DESKTOP_CONFIG)}
+    />
+  );
 }

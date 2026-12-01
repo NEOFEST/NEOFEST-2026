@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ProgramAccent } from "@/content/program";
+import ctaStyles from "./ProgramCtaButton.module.css";
 
 export const PROGRAM_CONTAINER =
   "mx-auto w-full max-w-[1400px] px-6 sm:px-10 lg:px-16";
@@ -67,6 +68,13 @@ export function WaveDivider({ variant, className = "" }: WaveDividerProps) {
   );
 }
 
+const CTA_BADGE_BG: Record<ProgramAccent, string> = {
+  green: "bg-[#648e42]",
+  navy: "bg-[#084973]",
+  teal: "bg-[#17919c]",
+  orange: "bg-[#ef4827]",
+};
+
 type CtaLinkProps = {
   href: string;
   label: string;
@@ -79,33 +87,58 @@ export function CtaLink({
   href,
   label,
   accent,
-  underline = false,
   className = "",
 }: CtaLinkProps) {
   const { text, stroke } = ACCENT_STYLES[accent];
+  const ctaLinkClass = ctaStyles?.ctaLink ?? "ctaLink";
+  const ctaBadgeClass = ctaStyles?.ctaBadge ?? "ctaBadge";
+  const ctaArrowClass = ctaStyles?.ctaArrow ?? "ctaArrow";
+  const ctaCurveClass = ctaStyles?.ctaCurve ?? "ctaCurve";
 
   return (
     <Link
       href={href}
-      className={`group inline-flex flex-col items-start font-[Pagkaki,serif] text-2xl uppercase tracking-[0.04em] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-3xl md:text-[2.25rem] lg:text-[2.5rem] ${text} ${className}`.trim()}
+      className={`group relative inline-flex min-h-[44px] select-none flex-col items-center justify-center rounded-lg px-2 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#084973] focus-visible:ring-offset-2 ${ctaLinkClass} ${text} ${className}`.trim()}
     >
-      <span>{label}</span>
-      {underline ? (
-        <svg
-          viewBox="0 0 220 14"
-          preserveAspectRatio="none"
+      <span className="inline-flex items-center gap-2.5 md:gap-3">
+        <span className="font-[Pagkaki,serif] text-[18px] uppercase leading-none tracking-[0.04em] sm:text-[20px] md:text-[24px]">
+          {label}
+        </span>
+        <span
           aria-hidden="true"
-          fill="none"
-          className="mt-1 h-4 w-[124%] self-center transition-transform duration-200 group-hover:scale-x-105"
+          className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#fffdf7] md:h-8 md:w-8 ${CTA_BADGE_BG[accent]} ${ctaBadgeClass}`}
         >
-          <path
-            d="M 4 10 Q 110 2, 216 9"
-            stroke={stroke}
-            strokeWidth={3.5}
-            strokeLinecap="round"
-          />
-        </svg>
-      ) : null}
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+            className={`h-3.5 w-3.5 md:h-4 md:w-4 ${ctaArrowClass}`}
+          >
+            <path
+              d="M4 10H16M16 10L11 5M16 10L11 15"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </span>
+
+      <svg
+        viewBox="0 0 220 14"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        fill="none"
+        className={`mt-1.5 h-3 w-full self-center ${ctaCurveClass}`}
+      >
+        <path
+          d="M 4 10 Q 110 2, 216 9"
+          stroke={stroke}
+          strokeWidth={3.5}
+          strokeLinecap="round"
+        />
+      </svg>
     </Link>
   );
 }

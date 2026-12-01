@@ -43,6 +43,8 @@ export type CloudLogoCompanionProps = {
     readonly min: number;
     readonly max: number;
   };
+  /** Opsional: izinkan aktif di layar mobile (< 768px) */
+  allowMobile?: boolean;
   /** Opsional: tahan logo di holdPerchId sampai tertutup batas atas layar sebelum pindah ke nextPerchId */
   holdUntilOffscreenRule?: {
     readonly nextPerchId: string;
@@ -164,6 +166,7 @@ export default function CloudLogoCompanion({
   groupHopIntervalMs = 3200,
   anchorOffset = DEFAULT_ANCHOR_OFFSET,
   perchFocusZone = DEFAULT_FOCUS_ZONE,
+  allowMobile = false,
   holdUntilOffscreenRule,
 }: CloudLogoCompanionProps) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -178,7 +181,7 @@ export default function CloudLogoCompanion({
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.innerWidth < 768) return;
+    if (!allowMobile && window.innerWidth < 768) return;
 
     const svgEl = svgRef.current;
     const tetherGroup = tetherGroupRef.current;
@@ -531,7 +534,7 @@ export default function CloudLogoCompanion({
       const scrollDelta = currentScrollY - lastScrollY;
       lastScrollY = currentScrollY;
 
-      if (window.innerWidth < 768) {
+      if (!allowMobile && window.innerWidth < 768) {
         targetSvgOpacity = 0;
         targetLogoOpacity = 0;
         isDetached = false;
@@ -1139,6 +1142,54 @@ export default function CloudLogoCompanion({
       }
     };
 
+    const resetToOriginDom = () => {
+      const originRect = originEl?.getBoundingClientRect();
+      currentX = originRect
+        ? originRect.left
+        : mode === "handoff"
+          ? window.innerWidth * 0.45
+          : 48;
+      currentY = originRect
+        ? mode === "handoff"
+          ? originRect.top
+          : Math.max(4, originRect.top)
+        : mode === "handoff"
+          ? window.innerHeight * 0.4
+          : 20;
+      targetX = currentX;
+      targetY = currentY;
+      currentAnchorX = currentX + LOGO_SIZE / 2;
+      currentAnchorY = mode === "handoff" ? currentY : originRect ? originRect.bottom : 0;
+      targetAnchorX = currentAnchorX;
+      targetAnchorY = currentAnchorY;
+      currentSvgOpacity = 0;
+      targetSvgOpacity = 0;
+      currentLogoOpacity = 0;
+      targetLogoOpacity = 0;
+      logoVelX = 0;
+      logoVelY = 0;
+      swingAngle = 0;
+      swingVelocity = 0;
+      logoWrap.style.pointerEvents = "none";
+      logoWrap.classList.remove(
+        hangingCls,
+        restingCls,
+        draggingCls,
+        pushedCls,
+        landedCls,
+      );
+      writeDom(
+        `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) rotate(0deg)`,
+        "0",
+        "0",
+        "rotate(0deg)",
+        `translate(${currentAnchorX.toFixed(1)}, ${currentAnchorY.toFixed(1)})`,
+        "",
+        "4",
+        "6",
+      );
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
     document.addEventListener("visibilitychange", handleVisibilityChange);
@@ -1146,6 +1197,7 @@ export default function CloudLogoCompanion({
     logoWrap.addEventListener("pointerleave", handlePointerLeave);
     logoWrap.addEventListener("pointerdown", handlePointerDown);
 
+    resetToOriginDom();
     updateTargets();
     if (isDetached) {
       ensureLoop();
@@ -1153,6 +1205,17 @@ export default function CloudLogoCompanion({
         scheduleGroupHop();
       }
     }
+
+    // Sinkronkan ulang 1 frame setelah mount (antisipasi scroll-to-top asinkron saat pindah rute)
+    const mountSyncRafId = window.requestAnimationFrame(() => {
+      updateTargets();
+      if (!isDetached) {
+        stopLoop();
+        resetToOriginDom();
+      } else {
+        ensureLoop();
+      }
+    });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -1162,13 +1225,14 @@ export default function CloudLogoCompanion({
       logoWrap.removeEventListener("pointerenter", handlePointerEnter);
       logoWrap.removeEventListener("pointerleave", handlePointerLeave);
       logoWrap.removeEventListener("pointerdown", handlePointerDown);
-      logoWrap.style.pointerEvents = "none";
       clearGroupHop();
       stopLoop();
+      window.cancelAnimationFrame(mountSyncRafId);
       if (puffRafId !== null) window.cancelAnimationFrame(puffRafId);
       if (animRafId !== null) window.cancelAnimationFrame(animRafId);
       if (idleTimer !== null) window.clearTimeout(idleTimer);
       if (snapTimer !== null) window.clearTimeout(snapTimer);
+      resetToOriginDom();
     };
   }, [
     mode,
@@ -1177,13 +1241,14 @@ export default function CloudLogoCompanion({
     groupHopIntervalMs,
     anchorOffset,
     perchFocusZone,
+    allowMobile,
     holdUntilOffscreenRule,
   ]);
 
   return (
     <div
       aria-hidden="true"
-      className={`${cloudClass("cloudCompanionOverlay")} hidden md:block`}
+      className={`${cloudClass("cloudCompanionOverlay")} ${allowMobile ? "block" : "hidden md:block"}`}
     >
       <svg
         ref={svgRef}
@@ -1214,16 +1279,18 @@ export default function CloudLogoCompanion({
             strokeDasharray="10 6"
           />
           <g ref={anchorCloudRef}>
-            <ellipse
-              cx="0"
-              cy="2"
-              rx="22"
-              ry="8.5"
-              fill="rgba(255, 255, 255, 0.95)"
-            />
-            <circle cx="-11" cy="-2" r="9.5" fill="rgba(255, 255, 255, 0.97)" />
-            <circle cx="0" cy="-6" r="11.5" fill="rgba(255, 255, 255, 0.99)" />
-            <circle cx="12" cy="-2" r="9" fill="rgba(255, 255, 255, 0.96)" />
+            <g className={cloudClass("cloudCompanionAnchorCloud")}>
+              <ellipse
+                cx="0"
+                cy="2"
+                rx="22"
+                ry="8.5"
+                fill="rgba(255, 255, 255, 0.95)"
+              />
+              <circle cx="-11" cy="-2" r="9.5" fill="rgba(255, 255, 255, 0.97)" />
+              <circle cx="0" cy="-6" r="11.5" fill="rgba(255, 255, 255, 0.99)" />
+              <circle cx="12" cy="-2" r="9" fill="rgba(255, 255, 255, 0.96)" />
+            </g>
           </g>
         </g>
 

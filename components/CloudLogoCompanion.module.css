@@ -89,6 +89,18 @@
   display: block;
 }
 
+@media (max-width: 767px) {
+  .cloudCompanionLogoImg {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto;
+  }
+
+  .cloudCompanionAnchorCloud {
+    transform: scale(0.68);
+  }
+}
+
 .cloudCompanionLogoPushed .cloudCompanionLogoImg {
   transform-origin: center top;
   animation: cloudCompanionLogoPushSquish 0.24s ease-out;

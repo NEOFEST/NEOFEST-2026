@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { programPillars } from "@/content/program";
 import { PillarSection } from "./_components/PillarSection";
 import { ProgramClosing } from "./_components/ProgramClosing";
@@ -17,16 +18,29 @@ export const metadata: Metadata = {
 export default function Halaman() {
   return (
     <div
-      className={`relative left-1/2 -ml-[50vw] -my-8 w-screen overflow-x-clip bg-[#fde299] bg-[url('/images/Bg-halaman.webp')] bg-top bg-no-repeat pb-24 font-[Averia_Libre,serif] ${PROGRAM_TEXT_STYLES.body}`}
-      style={{ backgroundSize: "100% 100%" }}
+      className={`relative left-1/2 -ml-[50vw] -my-8 w-screen overflow-x-clip bg-[#fde299] bg-center bg-no-repeat pb-24 font-[Averia_Libre,serif] md:bg-[url('/images/Bg-halaman.webp')] md:bg-cover ${PROGRAM_TEXT_STYLES.body}`}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 md:hidden"
+      >
+        <Image
+          src="/images/Bg-ProgramMobile.webp"
+          alt=""
+          width={1024}
+          height={4128}
+          priority
+          unoptimized
+          className="h-full w-full object-cover object-center select-none"
+        />
+      </div>
       <ProgramSkyAmbient />
       <ProgramScrollWind />
       <ProgramCloudLogo />
       <div className="relative z-10">
         <ProgramHero />
-        {programPillars.map((pillar) => (
-          <PillarSection key={pillar.id} pillar={pillar} />
+        {programPillars.map((pillar, index) => (
+          <PillarSection key={pillar.id} pillar={pillar} index={index} />
         ))}
         <ProgramClosing />
       </div>
