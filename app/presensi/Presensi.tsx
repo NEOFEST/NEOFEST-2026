@@ -51,9 +51,18 @@ export default function Presensi() {
           : p?.layar === "tiket"
             ? { nama: "tiket", akun: p.akun, profil: p.profil, kehadiran: p.kehadiran, dariSimpanan: true }
             : tersimpan && { nama: "tiket", ...tersimpan, dariSimpanan: true };
-    if (!awal) return;
-    const id = requestAnimationFrame(() => setTahap(awal));
-    return () => cancelAnimationFrame(id);
+    if (awal) {
+      const id = requestAnimationFrame(() => setTahap(awal));
+      return () => cancelAnimationFrame(id);
+    }
+
+    const sumber = sumberAktif();
+    if (sumber?.ambilAkunAktif) {
+      sumber.ambilAkunAktif().then((akun) => {
+        if (akun) masuk(sumber, { ...akun, email: normalisasiEmail(akun.email) });
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /** Jalankan satu langkah; kalau gagal tampilkan LayarGalat dengan tombol ulang. */
