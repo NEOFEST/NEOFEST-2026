@@ -2,7 +2,7 @@
 // Semua nama dan email di sini buatan: bukan data pengunjung
 // asli. Dibuat dari seed tetap supaya hasilnya selalu sama.
 import { HARI_FESTIVAL, tanggalWib } from "../festival";
-import { ambilDaftarEmailAdmin, validasiEmailAdmin } from "../izin";
+import { daftarEmailAdminBawaan, validasiEmailAdmin } from "../izin";
 import { saringPresensi } from "../ringkasan";
 import { kategoriKodeContoh, normalisasiKodeTiket } from "../tiket";
 import type { Admin, HasilScan, HasilTambahAdmin, Keterlibatan, Presensi, SumberData } from "../tipe";
@@ -127,7 +127,7 @@ export function resetAdminContoh(): void {
 }
 
 export function daftarAdminContoh(): Admin[] {
-  const bawaan: Admin[] = ambilDaftarEmailAdmin().map((email) => ({
+  const bawaan: Admin[] = daftarEmailAdminBawaan().map((email) => ({
     email,
     sumber: "bawaan",
   }));
@@ -142,7 +142,7 @@ export function tambahAdminContoh(
   const bersih = validasiEmailAdmin(email);
   if (!bersih) return { status: "email-tidak-valid" };
 
-  const bawaan = ambilDaftarEmailAdmin();
+  const bawaan = daftarEmailAdminBawaan();
   if (bawaan.includes(bersih)) {
     return { status: "sudah-ada", admin: { email: bersih, sumber: "bawaan" } };
   }

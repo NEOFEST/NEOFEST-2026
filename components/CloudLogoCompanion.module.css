@@ -1,0 +1,170 @@
+.cloudCompanionOverlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.cloudCompanionSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cloudCompanionTetherConnected {
+  opacity: 1;
+  transition: opacity 0.22s ease-in;
+}
+
+.cloudCompanionTetherCut {
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+
+.cloudCompanionSnapPuff {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cloudCompanionSnapPuffActive {
+  animation: cloudCompanionSnapPuffBurst 0.42s ease-out forwards;
+}
+
+.cloudCompanionLogoWrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 54px;
+  height: 54px;
+  opacity: 0;
+  transform-origin: center center;
+  pointer-events: none;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.cloudCompanionLogoWrap::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 9999px;
+}
+
+.cloudCompanionLogoWrap:active,
+.cloudCompanionLogoDragging {
+  cursor: grabbing;
+}
+
+.cloudCompanionLogoWrap:hover .cloudCompanionLogoImg {
+  filter: drop-shadow(0 3px 6px rgba(8, 73, 115, 0.22));
+}
+
+.cloudCompanionLogoWrap:hover:not(.cloudCompanionLogoHanging):not(.cloudCompanionLogoResting)
+  .cloudCompanionLogoImg {
+  transform: scale(1.06);
+  transition: transform 0.16s ease-out;
+}
+
+.cloudCompanionLogoDragging .cloudCompanionLogoImg {
+  transform: scale(1.08);
+  transition: transform 0.14s ease-out;
+}
+
+.cloudCompanionSwingPivot {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% -14px;
+}
+
+.cloudCompanionLogoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cloudCompanionLogoPushed .cloudCompanionLogoImg {
+  transform-origin: center top;
+  animation: cloudCompanionLogoPushSquish 0.24s ease-out;
+}
+
+.cloudCompanionLogoLanded .cloudCompanionLogoImg {
+  transform-origin: center bottom;
+  animation: cloudCompanionLogoSquish 0.3s ease-out;
+}
+
+.cloudCompanionLogoHanging .cloudCompanionLogoImg {
+  transform-origin: center top;
+  animation: cloudCompanionGentleHangSway 2.8s ease-in-out infinite;
+}
+
+.cloudCompanionLogoResting .cloudCompanionLogoImg {
+  transform-origin: center bottom;
+  transform: scale(1.06, 0.94) rotate(3deg);
+  transition: transform 0.22s ease-out;
+}
+
+@keyframes cloudCompanionLogoPushSquish {
+  0% {
+    transform: scale(1.16, 0.82);
+  }
+  55% {
+    transform: scale(0.95, 1.06);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes cloudCompanionLogoSquish {
+  0% {
+    transform: scale(1, 1);
+  }
+  35% {
+    transform: scale(1.1, 0.88);
+  }
+  70% {
+    transform: scale(0.97, 1.03);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes cloudCompanionSnapPuffBurst {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes cloudCompanionGentleHangSway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloudCompanionOverlay {
+    display: none;
+  }
+
+  .cloudCompanionLogoImg,
+  .cloudCompanionSnapPuff {
+    animation: none;
+  }
+}

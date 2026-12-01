@@ -12,6 +12,9 @@ import type { HasilTambahAdmin } from "@/lib/admin/tipe";
 export async function tambahAdmin(email: string, nama?: string): Promise<HasilTambahAdmin> {
   const akses = await ambilSumberAksi();
   if (!akses.ok) throw new Error(akses.pesan);
+  if (!akses.sumber.tambahAdmin) {
+    throw new Error("Fitur tambah admin belum tersedia di mode ini");
+  }
 
   const hasil = await akses.sumber.tambahAdmin(email, nama);
   if (hasil.status === "berhasil") {

@@ -19,7 +19,7 @@ export default function Halaman({ searchParams }: { searchParams: Promise<ParamU
 async function KelolaAdmin({ searchParams }: { searchParams: Promise<ParamUrl> }) {
   const { pratinjau } = await searchParams;
   const sumber = await ambilSumber(pratinjau);
-  const daftar = await sumber.daftarAdmin();
+  const daftar = (await sumber.daftarAdmin?.()) ?? [];
 
   return (
     <div className="space-y-6">

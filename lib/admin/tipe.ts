@@ -73,7 +73,7 @@ export interface SumberData {
   catatScan(kode: string): Promise<HasilScan>;
   daftarKeterlibatan(): Promise<Keterlibatan[]>;
   /** Daftar email admin yang diizinkan mengakses dashboard. */
-  daftarAdmin(): Promise<Admin[]>;
+  daftarAdmin?(): Promise<Admin[]>;
   /** Tambah akun admin baru lewat dashboard. */
-  tambahAdmin(email: string, nama?: string): Promise<HasilTambahAdmin>;
+  tambahAdmin?(email: string, nama?: string): Promise<HasilTambahAdmin>;
 }
