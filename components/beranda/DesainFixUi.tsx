@@ -240,7 +240,7 @@ export default function DesainFixUi() {
 
   return (
     <section aria-label="Beranda NEOFEST: ilustrasi langit senja, gunung, dan gua">
-      <div className="beranda-canvas">
+      <div className="beranda-canvas relative z-0 isolate mb-[-18px] lg:mb-0">
         <div className="beranda-inner">
           {/* Lapisan latar vektor SVG murni dari Figma 633:214 (sky, clouds, hills, cavern) */}
           <Image

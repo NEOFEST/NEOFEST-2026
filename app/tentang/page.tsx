@@ -138,7 +138,6 @@ const TOMBOL = [
     gambar: "/tentang/tombol-program.svg",
     teksTop: "top-[25px]",
     posisi: "xl:left-[412px] xl:top-[168px]",
-    hover: "hover:-translate-y-[6px] focus-visible:-translate-y-[6px]",
   },
   {
     href: "/presensi",
@@ -146,7 +145,6 @@ const TOMBOL = [
     gambar: "/tentang/tombol-presensi.svg",
     teksTop: "top-[29px]",
     posisi: "xl:left-[692px] xl:top-[166px]",
-    hover: "hover:-translate-y-[5px] focus-visible:-translate-y-[5px]",
   },
 ];
 
@@ -160,7 +158,7 @@ export default function Halaman() {
 
   return (
     // Keluar dari <main> (max-w-5xl, py-8) supaya latar gua penuh selebar layar.
-    <div className={`${fontTentang} -mt-[3px] -mb-8 xl:ml-[-16px] xl:w-[1280px] bg-[#2a1f24]`}>
+    <div className={`${fontTentang} -my-8 mx-[calc(50%-50vw)] bg-[#2a1f24]`}>
       {/*
         Mulai xl, kanvas Figma 1280px diperbesar proporsional sampai selebar layar
         (1600px = 125%), jadi sisi kiri-kanan gua tidak terpotong.
@@ -201,8 +199,8 @@ export default function Halaman() {
             >
               <span>
                 <span className="ta-huruf text-[#f3620f]" style={{ "--i": 0 } as React.CSSProperties}>TE</span>
-                <span className="ta-huruf text-[#084973]" style={{ "--i": 1 } as React.CSSProperties}>NTAN</span>
-                <span className="ta-huruf text-[#ffc20a]" style={{ "--i": 2 } as React.CSSProperties}>G</span>{" "}
+                <span className="ta-huruf text-[#084973]" style={{ "--i": 1 } as React.CSSProperties}>NTA</span>
+                <span className="ta-huruf text-[#ffc20a]" style={{ "--i": 2 } as React.CSSProperties}>NG</span>{" "}
                 <span className="ta-huruf text-[#ffc20a]" style={{ "--i": 3 } as React.CSSProperties}>NE</span>
                 <span className="ta-huruf text-[#084973]" style={{ "--i": 4 } as React.CSSProperties}>OFE</span>
                 <span className="ta-huruf text-[#f3620f]" style={{ "--i": 5 } as React.CSSProperties}>ST</span>
@@ -255,7 +253,7 @@ export default function Halaman() {
                   >
                     <Image src={n.gambar} alt="" fill sizes="377px" />
                   </div>
-                  <div className="ta-batu-isi absolute inset-0 drop-shadow-[0px_4px_2px_rgba(0,0,0,0.25)] transition-[transform,filter] duration-300 group-hover:-translate-y-2 group-hover:[filter:drop-shadow(-20px_20px_30px_rgba(42,20,6,0.45))_drop-shadow(0px_26px_40px_rgba(42,20,6,0.4))] motion-reduce:transition-none">
+                  <div className="ta-batu-isi absolute inset-0 drop-shadow-[0px_4px_2px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:-translate-y-2 motion-reduce:transition-none">
                     <Image src={n.gambar} alt="" fill sizes="377px" />
                     {/* Ukuran dalam cqw = px Figma ÷ 376.53, jadi ikut mengecil di HP. */}
                     <h3
@@ -403,7 +401,7 @@ export default function Halaman() {
                 <Link
                   key={t.href}
                   href={t.href}
-                  className={`ta-tombol ${t.href === "/presensi" ? "ta-colek" : ""} relative block h-[78px] w-[188px] transition-transform duration-200 xl:absolute ${t.hover} ${t.posisi}`}
+                  className={`ta-tombol ${t.href === "/presensi" ? "ta-colek" : ""} relative block h-[78px] w-[188px] transition-transform duration-200 hover:-translate-y-1 focus-visible:-translate-y-1 xl:absolute ${t.posisi}`}
                 >
                   <Image src={t.gambar} alt="" fill sizes="188px" />
                   <span

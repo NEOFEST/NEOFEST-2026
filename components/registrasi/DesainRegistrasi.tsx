@@ -183,7 +183,7 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
 
   return (
     <section aria-label="Portal Registrasi NEOFEST">
-      <div className="registrasi-canvas">
+      <div className="registrasi-canvas relative z-0 isolate mb-[-18px] lg:mb-0">
         <div className="registrasi-inner">
           {lapisanRegistrasi.map((l) => {
             const desktopLayerStyle: React.CSSProperties = {

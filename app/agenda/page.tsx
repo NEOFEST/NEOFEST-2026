@@ -41,7 +41,7 @@ export default function Halaman() {
   });
 
   return (
-    <div className="agenda-canvas ag-font-averia text-[#084973]">
+    <div className="agenda-canvas ag-font-averia relative z-0 isolate mb-[-18px] text-[#084973] lg:mb-0">
       <AgendaCloudLogo />
       <div className="agenda-inner">
         {/* Latar ilustrasi penuh asli dari Figma (1280×2240) hanya untuk kanvas proporsional desktop */}
