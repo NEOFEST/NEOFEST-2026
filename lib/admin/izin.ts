@@ -18,6 +18,16 @@ export function ambilDaftarEmailAdmin(tambahanEnv = process.env.ADMIN_EMAILS): s
   return [...new Set([...EMAIL_ADMIN.map(normalisasiEmail), ...ekstra])];
 }
 
+const POLA_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Normalisasi dan validasi format email admin; mengembalikan `null` bila tidak valid. */
+export function validasiEmailAdmin(email: string | null | undefined): string | null {
+  if (!email) return null;
+  const bersih = normalisasiEmail(email);
+  if (!bersih || !POLA_EMAIL.test(bersih)) return null;
+  return bersih;
+}
+
 /**
  * Apakah email ini boleh membuka /admin. Dipanggil di server setelah login
  * Google (belum aktif: dipersiapkan untuk `ambilSumber()` & `ambilSumberAksi()`).

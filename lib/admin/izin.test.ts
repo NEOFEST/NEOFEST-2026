@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { ambilDaftarEmailAdmin, bolehAdmin, cekAksesAdmin } from "./izin";
+import { beforeEach, describe, expect, it } from "vitest";
+import { ambilDaftarEmailAdmin, bolehAdmin, cekAksesAdmin, validasiEmailAdmin } from "./izin";
+import { daftarAdminContoh, resetAdminContoh, tambahAdminContoh } from "./sumber/contoh";
 
 describe("bolehAdmin", () => {
   const daftar = ["aulia.125140204@student.itera.ac.id", "guritasayangrere@gmail.com"];
@@ -39,5 +40,39 @@ describe("bolehAdmin", () => {
       diizinkan: true,
       email: "aulia.125140204@student.itera.ac.id",
     });
+  });
+});
+
+describe("validasiEmailAdmin & tambahAdminContoh", () => {
+  beforeEach(() => {
+    resetAdminContoh();
+  });
+
+  it("menormalisasi dan memvalidasi format email admin", () => {
+    expect(validasiEmailAdmin("  Staff.Baru@Student.ITERA.ac.id ")).toBe("staff.baru@student.itera.ac.id");
+    expect(validasiEmailAdmin("bukan-email")).toBeNull();
+    expect(validasiEmailAdmin("   ")).toBeNull();
+  });
+
+  it("menambahkan admin baru ke daftar contoh dan menolak duplikat", () => {
+    const gagal = tambahAdminContoh("tidak-valid");
+    expect(gagal).toEqual({ status: "email-tidak-valid" });
+
+    const duplikatBawaan = tambahAdminContoh("AULIA.125140204@student.itera.ac.id");
+    expect(duplikatBawaan.status).toBe("sudah-ada");
+
+    const berhasil = tambahAdminContoh("  panitia.baru@student.itera.ac.id ", "Budi");
+    expect(berhasil.status).toBe("berhasil");
+    if (berhasil.status === "berhasil") {
+      expect(berhasil.admin.email).toBe("panitia.baru@student.itera.ac.id");
+      expect(berhasil.admin.nama).toBe("Budi");
+      expect(berhasil.admin.sumber).toBe("tambahan");
+    }
+
+    const duplikatTambahan = tambahAdminContoh("panitia.baru@student.itera.ac.id");
+    expect(duplikatTambahan.status).toBe("sudah-ada");
+
+    const daftar = daftarAdminContoh();
+    expect(daftar[0]?.email).toBe("panitia.baru@student.itera.ac.id");
   });
 });
