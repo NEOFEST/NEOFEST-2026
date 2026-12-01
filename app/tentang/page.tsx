@@ -160,7 +160,7 @@ export default function Halaman() {
 
   return (
     // Keluar dari <main> (max-w-5xl, py-8) supaya latar gua penuh selebar layar.
-    <div className={`${fontTentang} -mt-[3px] -mb-8 mx-[calc(50%-50vw)] bg-[#2a1f24]`}>
+    <div className={`${fontTentang} -mt-[3px] -mb-8 xl:ml-[-16px] xl:w-[1280px] bg-[#2a1f24]`}>
       {/*
         Mulai xl, kanvas Figma 1280px diperbesar proporsional sampai selebar layar
         (1600px = 125%), jadi sisi kiri-kanan gua tidak terpotong.

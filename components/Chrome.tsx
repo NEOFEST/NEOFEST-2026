@@ -7,15 +7,23 @@ import Navbar from "@/components/Navbar";
 import LayarMuat from "@/components/LayarMuat";
 import BilahNavigasi from "@/components/BilahNavigasi";
 
-// Halaman dengan kanvas Figma penuh (/, /registrasi, /tentang) menggambar
-// navbar/footer sendiri di dalam frame. Chrome publik (LayarMuat, bilah
-// progres, Navbar, Footer) tidak dipasang di sana dan tidak di /admin (layout
-// admin sendiri, app/admin/layout.tsx, atur spacing dan chrome miliknya).
+// Chrome publik (LayarMuat, bilah progres, Navbar, Footer) dipakai konsisten
+// di seluruh halaman publik (/, /registrasi, /tentang, /program, dll).
+// /admin dikecualikan karena memiliki layout admin sendiri.
 const ADMIN = "/admin";
-const KANVAS = new Set(["/", "/registrasi"]);
 
 function isAdmin(path: string): boolean {
   return path === ADMIN || path.startsWith(ADMIN + "/");
+}
+
+function isFullBleed(path: string): boolean {
+  return (
+    path === "/" ||
+    path === "/registrasi" ||
+    path === "/tentang" ||
+    path === "/program" ||
+    path === "/agenda"
+  );
 }
 
 export default function Chrome({
@@ -25,8 +33,7 @@ export default function Chrome({
 }) {
   const path = usePathname();
   const admin = isAdmin(path);
-  const kanvas = KANVAS.has(path);
-  const publik = !admin && !kanvas;
+  const publik = !admin;
 
   return (
     <>
@@ -42,8 +49,8 @@ export default function Chrome({
       <main
         className={admin
           ? ""
-          : kanvas
-          ? "w-full max-w-[1280px]"
+          : isFullBleed(path)
+          ? "w-full"
           : "max-w-5xl px-4 py-8"}
       >
         {children}

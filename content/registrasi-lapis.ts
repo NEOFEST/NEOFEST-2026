@@ -1,5 +1,4 @@
-// Lapisan visual dari Figma frame 1042:3295 (kanvas 1280x3840, origin 14703,-86).
-// PNG transparan tanpa teks; navbar dan footer termasuk lapisan, teks jadi HTML overlay.
+// Lapisan visual vektor SVG murni dari Figma frame 1161:1309 "Desktop - Halaman Registrasi" (kanvas 1280x3840).
 
 export type LapisanRegistrasi = {
   id: string;
@@ -12,5 +11,8 @@ export type LapisanRegistrasi = {
 };
 
 export const lapisanRegistrasi: LapisanRegistrasi[] = [
-  { id: "latar", src: "/images/registrasi-fixui/layers/latar.png", x: 0, y: 0, w: 1280, h: 3840, z: 1 },
+  { id: "latar", src: "/images/registrasi-fixui/assets/latar-forest.svg", x: 0, y: 0, w: 1280, h: 3840, z: 1 },
+  { id: "vine-1", src: "/images/registrasi-fixui/assets/vine-sep.svg", x: 108, y: 907, w: 1060, h: 56, z: 4 },
+  { id: "vine-2", src: "/images/registrasi-fixui/assets/vine-sep.svg", x: 108, y: 1907, w: 1060, h: 56, z: 4 },
+  { id: "trails", src: "/images/registrasi-fixui/assets/trails-sep.svg", x: 257, y: 3004, w: 770, h: 43, z: 4 },
 ];

@@ -28,7 +28,7 @@ export const teksFixUi: {
   {
     id: "633:317",
     teks:
-      "NEOFEST ( neo Festival) merupakan acara puncak Kabinet KM ITERA sebagai wadah kolaborasi, apresiasi, dan pengembangan kreativitas mahasiswa ITERA. Melalui konsep festival, NEOFAST menghadirkan berbagai kegiatan seperti, IIBFE (ITERA Innovation, Business and Food Expo) sebagai ajang inovasi dan kewirausahaan), ITGT (ITERA Got Talent) sebagai panggung bakat mahasiswa, serta Pameran Program Studi, UKM, Mimbar Seni, Tenant, dan berbagai aktivitas interaktif",
+      "NEOFEST ( neo Festival) merupakan acara puncak Kabinet KM ITERA sebagai wadah kolaborasi, apresiasi, dan pengembangan kreativitas mahasiswa ITERA. Melalui konsep festival, NEOFEST menghadirkan berbagai kegiatan seperti, IIBFE (ITERA Innovation, Business and Food Expo) sebagai ajang inovasi dan kewirausahaan), ITGT (ITERA Got Talent) sebagai panggung bakat mahasiswa, serta Pameran Program Studi, UKM, Mimbar Seni, Tenant, dan berbagai aktivitas interaktif",
     x: 139,
     y: 693,
     w: 1002,

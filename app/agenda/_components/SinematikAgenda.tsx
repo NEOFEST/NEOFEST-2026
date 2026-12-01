@@ -278,18 +278,32 @@ export function SinematikAgenda() {
         </div>
 
         {/* Kupu-kupu NEOFEST beterbangan di bukit hijau Pekan Acara */}
-        <div className="ag-kupu-1 absolute top-[690px] left-[95px] hidden xl:block">
-          <Image src="/presensi/kupu-oranye.svg" alt="" width={42} height={48} />
+        <div
+          className="ag-kupu-1 absolute hidden lg:block"
+          style={{
+            top: `${(690 / 2240) * 100}%`,
+            left: `${(95 / 1280) * 100}%`,
+            width: `${(42 / 1280) * 100}%`,
+          }}
+        >
+          <Image unoptimized src="/presensi/kupu-oranye.svg" alt="" width={42} height={48} className="h-auto w-full" />
         </div>
-        <div className="ag-kupu-2 absolute top-[860px] left-[1135px] hidden xl:block">
-          <Image src="/presensi/kupu-biru.svg" alt="" width={38} height={44} />
+        <div
+          className="ag-kupu-2 absolute hidden lg:block"
+          style={{
+            top: `${(860 / 2240) * 100}%`,
+            left: `${(1135 / 1280) * 100}%`,
+            width: `${(38 / 1280) * 100}%`,
+          }}
+        >
+          <Image unoptimized src="/presensi/kupu-biru.svg" alt="" width={38} height={44} className="h-auto w-full" />
         </div>
 
         {/* Jejak cahaya emas di sepanjang jalan Pekan Acara (1 -> 7) */}
         <svg
           viewBox="0 0 1280 2240"
           fill="none"
-          className="hidden h-full w-full xl:block"
+          className="hidden h-full w-full lg:block"
         >
           <defs>
             <linearGradient id="ag-jejak-emas" x1="0%" y1="0%" x2="100%" y2="100%">

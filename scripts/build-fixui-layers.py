@@ -5,13 +5,16 @@ Hanya VECTOR/RECTANGLE/ELLIPSE visible yang diekspor (mode "daun"), teks
 diabaikan agar tidak ada teks terbaca di lapisan. Mode "utuh" mengekspor node
 apa adanya (gunung 633:285, papan kayu 286/290 yang bebas teks).
 
-Setiap lapisan digabung di kanvas = union bbox anggotanya (scale 2), lalu
-dikembalikan ke skala 1 agar cocok dengan koordinat manifest 1280x3595.
+Setiap lapisan digabung di kanvas = union bbox anggotanya (export scale),
+lalu opsi retained skala asli (keep_res=True) atau dikembalikan ke skala 1
+untuk koordinat manifest 1280x3595. Tidak ada upscale; resolusi asli
+pertahankan jika keep_res=True.
 pekan-bg: gunung (633:285) kemudian area mask (286,290,294,299,304)
 diset alpha=0 agar gunung tidak tampil di balik papan/teks/badge.
 
 Output: public/images/beranda-fixui/layers/<nama>.png (PNG, transparan)
-dan content/fixui-lapis.ts manifest.
+dan content/fixui-lapis.ts manifest. Aset SVG text-free ada di
+public/images/beranda-fixui/assets/ (diekspor terpisah via MCP).
 """
 
 import io
@@ -28,35 +31,39 @@ FRAME_X, FRAME_Y = -629, 95
 OUT_DIR = "public/images/beranda-fixui/layers"
 MANIFEST = "content/fixui-lapis.ts"
 BATCH = 100
-SCALE = 2
+DEFAULT_SCALE = 2
 
-# (nama, mode, ids, mask_ids)
+# (nama, mode, ids, mask_ids, scale, keep_res)
 # mode "daun": kumpulkan daun VECTOR/RECTANGLE/ELLIPSE visible di bawah id
 # mode "utuh":  ekspor node itu sendiri apa adanya
+# keep_res=True: simpan PNG di resolusi export asli (tidak downsample ke skala 1)
 LAYER_DEFS = [
     ("langit", "daun", [240, 241, 242, 243, 245, 246, 248, 249, 252, 253, 256,
-                        260, 261, 262, 264, 265, 266, 267, 268, 273, 274, 275], []),
-    # Urutan mengikuti document order Figma: vektor dekoratif (265-268)
-    # berada di bawah foto (316), lalu kartu (373) di atasnya.
-    ("pulau", "daun", [265, 266, 267, 268, 316, 373], []),
-    ("badge", "daun", [306], []),
-    ("tombol", "daun", [2211, 2214], []),
-    ("pekan-bg", "utuh", [285], []),
-    ("cave-ribbon", "utuh", [216, 218, 219], []),
-    ("papan", "utuh", [286, 290], []),
+                        260, 261, 262, 264, 273, 274, 275], [], DEFAULT_SCALE, False),
+    # 265-268 dipindah ke sini saja (tidak ada duplikasi dengan langit).
+    # Hero sky/island diekspor resolusi asli (scale 3, keep_res) tanpa upscale.
+    ("pulau", "daun", [265, 266, 267, 268, 316, 373], [], 3, True),
+    ("badge", "daun", [306], [], DEFAULT_SCALE, False),
+    ("tombol", "daun", [2211, 2214], [], DEFAULT_SCALE, False),
+    # Lapisan background tombol/link (text-free cloud shapes, SVG asli).
+    ("tombol-bg", "daun", [2212, 2213], [], DEFAULT_SCALE, False),
+    ("pekan-bg", "utuh", [285], [], DEFAULT_SCALE, False),
+    ("cave-ribbon", "utuh", [216, 218, 219], [], DEFAULT_SCALE, False),
+    ("papan", "utuh", [286, 290], [], DEFAULT_SCALE, False),
     # Group 12 (221-234) menyimpan pita coklat dan gua. 221 adalah langit biru
     # dan sudah ada di lapisan `langit`, jadi sengaja dikecualikan.
     ("gua", "daun", [215, 216, 217, 218, 219,
                      222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234,
-                     235, 236, 237, 238, 239, 276, 284], []),
-    ("batu", "daun", [2215, 2216, 2217, 2218], []),
-    ("sponsor", "daun", [379, 2209, 2204], []),
-    ("footer", "daun", [318], []),
+                     235, 236, 237, 238, 239, 276, 284], [], DEFAULT_SCALE, False),
+    ("batu", "daun", [2215, 2216, 2217, 2218], [], DEFAULT_SCALE, False),
+    ("sponsor", "daun", [379, 2209, 2204], [], DEFAULT_SCALE, False),
+    ("footer", "daun", [318], [], DEFAULT_SCALE, False),
 ]
 
 Z_ORDER = {
     "langit": 1, "pulau": 2, "pekan-bg": 3, "badge": 4, "papan": 5,
-    "gua": 5, "cave-ribbon": 6, "batu": 7, "sponsor": 8, "footer": 9, "tombol": 10,
+    "gua": 5, "cave-ribbon": 6, "batu": 7, "sponsor": 8, "footer": 9,
+    "tombol-bg": 9, "tombol": 10,
 }
 
 
@@ -127,8 +134,9 @@ def main():
     layers = []
     seen_ids = set()
     all_ids = []
-    for nama, mode, ids, masks in LAYER_DEFS:
-        info = {"nama": nama, "items": [], "masks": []}
+    for nama, mode, ids, masks, scale, keep_res in LAYER_DEFS:
+        info = {"nama": nama, "items": [], "masks": [], "scale": scale,
+                "keep_res": keep_res}
         for nid in ids:
             key = f"633:{nid}"
             node = by_id.get(key)
@@ -186,7 +194,8 @@ def main():
         ox, oy = min(xs), min(ys)
         w1 = int(round(max(x2s) - ox))
         h1 = int(round(max(y2s) - oy))
-        w2, h2 = w1 * SCALE, h1 * SCALE
+        scale = info["scale"]
+        w2, h2 = w1 * scale, h1 * scale
 
         canvas = Image.new("RGBA", (w2, h2), (0, 0, 0, 0))
         for it in items:
@@ -195,8 +204,8 @@ def main():
                 continue
             layer = Image.open(io.BytesIO(blob)).convert("RGBA")
             bb = it["bbox"]
-            dx = int(round((bb["x"] - ox) * SCALE))
-            dy = int(round((bb["y"] - oy) * SCALE))
+            dx = int(round((bb["x"] - ox) * scale))
+            dy = int(round((bb["y"] - oy) * scale))
             canvas.alpha_composite(layer, (dx, dy))
 
         # pekan-bg: potong area mask agar transparan
@@ -206,10 +215,10 @@ def main():
             holes = Image.new("L", (w2, h2), 0)
             for it in info["masks"]:
                 bb = it["bbox"]
-                dx = int(round((bb["x"] - ox) * SCALE))
-                dy = int(round((bb["y"] - oy) * SCALE))
-                rw = int(round(bb["width"] * SCALE))
-                rh = int(round(bb["height"] * SCALE))
+                dx = int(round((bb["x"] - ox) * scale))
+                dy = int(round((bb["y"] - oy) * scale))
+                rw = int(round(bb["width"] * scale))
+                rh = int(round(bb["height"] * scale))
                 if it.get("solid"):
                     holes.paste(255, (dx, dy, dx + rw, dy + rh))
                 else:
@@ -222,7 +231,8 @@ def main():
             alpha = Image.composite(zero, alpha, holes)
             canvas.putalpha(alpha)
 
-        if (w2, h2) != (w1, h1):
+        # Downsample ke skala 1 hanya jika keep_res False; skip jika upscale.
+        if not info["keep_res"] and (w2, h2) != (w1, h1):
             canvas = canvas.resize((w1, h1), Image.LANCZOS)
 
         out_path = os.path.join(OUT_DIR, f"{info['nama']}.png")
@@ -235,9 +245,13 @@ def main():
                 "src": f"/images/beranda-fixui/layers/{info['nama']}.png",
                 "x": int(round(ox - FRAME_X)),
                 "y": int(round(oy - FRAME_Y)),
-                "w": w1,
-                "h": h1,
+                "w": w1 if not info["keep_res"] else w2,
+                "h": h1 if not info["keep_res"] else h2,
+                "w_px": canvas.size[0],
+                "h_px": canvas.size[1],
                 "z": Z_ORDER[info["nama"]],
+                "scale": scale,
+                "keep_res": info["keep_res"],
             }
         )
 
@@ -246,7 +260,9 @@ def main():
         "// Lapisan gambar dari Figma frame 633:214 (kanvas 1280x3595, origin -629,95).",
         "// Setiap PNG di public/images/beranda-fixui/layers/ transparan dan siap",
         "// disusun sebagai lapisan absolute; z menentukan tumpang-tindib.",
-        "// Koordinat x,y,w,h relatif kanvas (skala 1; export Figma pakai scale 2).",
+        "// Koordinat x,y,w,h relatif kanvas (skala 1 kecuali keep_res=True).",
+        "// w_px/h_px = dimensi aktual PNG (untuk keep_res, beda dengan w/h skala 1).",
+        "// Aset SVG text-free (tombol-bg) ada di public/images/beranda-fixui/assets/.",
         "",
         "export type Lapisan = {",
         "  id: string;",
@@ -255,7 +271,11 @@ def main():
         "  y: number;",
         "  w: number;",
         "  h: number;",
+        "  w_px: number;",
+        "  h_px: number;",
         "  z: number;",
+        "  scale: number;",
+        "  keep_res: boolean;",
         "};",
         "",
         "export const lapisanFixUi: Lapisan[] = [",
@@ -263,7 +283,8 @@ def main():
     for e in manifest_entries:
         lines.append(
             f"  {{ id: \"{e['id']}\", src: \"{e['src']}\", x: {e['x']}, y: {e['y']}, "
-            f"w: {e['w']}, h: {e['h']}, z: {e['z']} }},"
+            f"w: {e['w']}, h: {e['h']}, w_px: {e['w_px']}, h_px: {e['h_px']}, "
+            f"z: {e['z']}, scale: {e['scale']}, keep_res: {e['keep_res']} }},"
         )
     lines.append("];")
     lines.append("")

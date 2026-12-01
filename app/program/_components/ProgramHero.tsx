@@ -1,4 +1,5 @@
 import { program } from "@/content/program";
+import { SkyDewAccents, SkyFloatCopy, SkyFloatTitle } from "@/components/SkyFloatText";
 import {
   ACCENT_STYLES,
   PROGRAM_HERO_CONTAINER,
@@ -281,7 +282,7 @@ export function ProgramHero() {
             <p
               className={`${dropTopClass} font-[Pagkaki,serif] text-2xl uppercase leading-tight tracking-[0.06em] sm:text-3xl md:text-[2.6rem] lg:text-[3.1rem] xl:text-[3.5rem] ${ACCENT_STYLES.navy.text}`}
             >
-              {hero.eyebrow}
+              <SkyFloatTitle text={hero.eyebrow} />
             </p>
             <h1
               id="program-hero-heading"
@@ -290,13 +291,13 @@ export function ProgramHero() {
               <span
                 className={`${dropMiddleClass} block text-6xl leading-[0.84] sm:text-7xl md:text-[6.75rem] lg:text-[8.25rem] xl:text-[9.5rem] ${ACCENT_STYLES.navy.text}`}
               >
-                {hero.titleMain}
+                <SkyFloatTitle text={hero.titleMain} startIndex={4} />
               </span>
               <span className="-mt-1 block md:-mt-2">
                 <span className="relative inline-block">
                   <span
                     aria-label={hero.titleAccent}
-                    className={`${dropBottomClass} block text-5xl leading-[0.92] sm:text-6xl md:text-[5.5rem] lg:text-[6.75rem] xl:text-[7.75rem] ${ACCENT_STYLES.orange.text}`}
+                    className={`${dropBottomClass} sky-float-shadow-display block text-5xl leading-[0.92] sm:text-6xl md:text-[5.5rem] lg:text-[6.75rem] xl:text-[7.75rem] ${ACCENT_STYLES.orange.text}`}
                   >
                     {Array.from(hero.titleAccent).map((char, index) => (
                       <span
@@ -321,36 +322,42 @@ export function ProgramHero() {
           <div
             className={`${heroClass("programHeroDescSwing")} mt-12 max-w-xl md:ml-auto md:mt-auto lg:max-w-[660px]`}
           >
-            <p className="text-left font-[Averia_Libre,serif] text-base font-bold leading-snug sm:text-lg md:text-right lg:text-[1.35rem] xl:text-[1.45rem]">
-              <span className="sr-only">{hero.description}</span>
-              <span aria-hidden="true">
-                {descriptionWords.map((word, index) => {
-                  const delay =
-                    WORD_SPLASH_DELAYS[index % WORD_SPLASH_DELAYS.length];
+            <div className="sky-dew-surface sky-dew-surface--card px-6 py-4 sm:px-7 sm:py-5">
+              <SkyDewAccents />
+              <p className="sky-float-shadow-copy text-left font-[Averia_Libre,serif] text-base font-bold leading-snug sm:text-lg md:text-right lg:text-[1.35rem] xl:text-[1.45rem]">
+                <span className="sr-only">{hero.description}</span>
+                <span aria-hidden="true">
+                  {descriptionWords.map((word, index) => {
+                    const delay =
+                      WORD_SPLASH_DELAYS[index % WORD_SPLASH_DELAYS.length];
 
-                  return (
-                    <span key={`${word}-${index}`}>
-                      {index > 0 ? " " : null}
-                      <span className="relative inline-block">
-                        <span className="text-[#084973]/22">{word}</span>
+                    return (
+                      <span key={`${word}-${index}`}>
+                        {index > 0 ? " " : null}
                         <span
-                          className={`pointer-events-none absolute inset-0 select-none ${PROGRAM_TEXT_STYLES.body} ${wordInkHitClass}`}
-                          style={{ animationDelay: `${delay}s` }}
+                          className="sky-float-token relative inline-block"
+                          style={{ "--sfi": index } as React.CSSProperties}
                         >
-                          {word}
+                          <span className="text-[#084973]/22">{word}</span>
+                          <span
+                            className={`pointer-events-none absolute inset-0 select-none ${PROGRAM_TEXT_STYLES.body} ${wordInkHitClass}`}
+                            style={{ animationDelay: `${delay}s` }}
+                          >
+                            {word}
+                          </span>
+                          {MINI_SPLASH_WORD_INDICES.has(index) ? (
+                            <WordMiniSplash
+                              delay={`${Math.max(0.35, delay - 0.05).toFixed(2)}s`}
+                              className={wordMiniSplashClass}
+                            />
+                          ) : null}
                         </span>
-                        {MINI_SPLASH_WORD_INDICES.has(index) ? (
-                          <WordMiniSplash
-                            delay={`${Math.max(0.35, delay - 0.05).toFixed(2)}s`}
-                            className={wordMiniSplashClass}
-                          />
-                        ) : null}
                       </span>
-                    </span>
-                  );
-                })}
-              </span>
-            </p>
+                    );
+                  })}
+                </span>
+              </p>
+            </div>
           </div>
         </div>
 
@@ -370,19 +377,20 @@ export function ProgramHero() {
               id="program-intro-heading"
               className={`font-[Pagkaki,serif] text-4xl uppercase leading-tight sm:text-5xl md:text-6xl lg:text-[4.5rem] ${ACCENT_STYLES.navy.text}`}
             >
-              {intro.heading}
+              <SkyFloatTitle text={intro.heading} />
             </h2>
 
-            <p
-              className={`mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-[Averia_Libre,serif] text-sm font-bold uppercase tracking-[0.18em] sm:text-base md:text-lg ${PROGRAM_TEXT_STYLES.tagline}`}
-            >
-              {intro.taglines.map((tagline, index) => (
-                <span key={tagline} className="inline-flex items-center gap-3">
-                  {index > 0 ? <span aria-hidden="true">•</span> : null}
-                  <span>{tagline}</span>
-                </span>
-              ))}
-            </p>
+            <div className="mt-5 flex justify-center">
+              <p
+                className={`sky-dew-surface sky-float-shadow-copy inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-6 py-2.5 font-[Averia_Libre,serif] text-sm font-bold uppercase tracking-[0.16em] sm:text-base md:text-lg ${PROGRAM_TEXT_STYLES.tagline}`}
+              >
+                <SkyFloatCopy
+                  text={intro.taglines.join("  •  ")}
+                  dewAccents
+                  withShadow={false}
+                />
+              </p>
+            </div>
           </ProgramFloatReveal>
         </div>
       </section>

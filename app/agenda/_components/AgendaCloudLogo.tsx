@@ -55,12 +55,21 @@ function computeHangTargets(
   floorY: number,
 ): { anchorX: number; anchorY: number; hangX: number; hangY: number } {
   const rect = el.getBoundingClientRect();
+  const isMomen = el.dataset.logoPerchGroup === "momen";
   const anchorX = Math.min(vw - 44, rect.right - Math.min(rect.width * 0.16, 28));
-  const anchorY = Math.min(vh - 10, Math.max(12, rect.bottom - 6));
+  // Untuk kartu Momen Penting (dekat footer), gantung di bahu atas kartu agar tidak menjuntai ke Footer.
+  const rawAnchorY = isMomen ? rect.top + Math.min(rect.height * 0.24, 54) : rect.bottom - 6;
+  const anchorY = Math.min(vh - 10, Math.max(12, rawAnchorY));
   const naturalHangY = anchorY + TETHER_REST_LENGTH;
   const hangX = anchorX - LOGO_SIZE / 2;
   const hangY = Math.min(floorY, naturalHangY);
   return { anchorX, anchorY, hangX, hangY };
+}
+
+function getEffectiveFloorY(cachedFloorY: number): number {
+  const footerRect = document.querySelector("footer")?.getBoundingClientRect();
+  if (!footerRect) return cachedFloorY;
+  return Math.min(cachedFloorY, footerRect.top - LOGO_SIZE - 14);
 }
 
 function findActivePerch(perches: HTMLElement[], vh: number): HTMLElement | null {
@@ -122,7 +131,7 @@ export function AgendaCloudLogo() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.innerWidth < 768) return;
+    if (window.innerWidth < 1024) return;
 
     const svgEl = svgRef.current;
     const tetherGroup = tetherGroupRef.current;
@@ -308,7 +317,8 @@ export function AgendaCloudLogo() {
 
         const vw = window.innerWidth || 1280;
         const vh = window.innerHeight || 1;
-        const nextHang = computeHangTargets(nextPerch, vw, vh, cachedFloorY);
+        const effectiveFloorY = getEffectiveFloorY(cachedFloorY);
+        const nextHang = computeHangTargets(nextPerch, vw, vh, effectiveFloorY);
         const dir = nextHang.hangX >= currentX ? 1 : -1;
 
         logoWrap.classList.remove(hangingCls, restingCls);
@@ -457,7 +467,7 @@ export function AgendaCloudLogo() {
       const scrollDelta = currentScrollY - lastScrollY;
       lastScrollY = currentScrollY;
 
-      if (window.innerWidth < 768) {
+      if (window.innerWidth < 1024) {
         targetSvgOpacity = 0;
         targetLogoOpacity = 0;
         isDetached = false;
@@ -535,7 +545,14 @@ export function AgendaCloudLogo() {
           : detectedEl;
 
       const nextId = activeEl.dataset.logoPerch ?? null;
-      const hang = computeHangTargets(activeEl, vw, vh, cachedFloorY);
+      const effectiveFloorY = getEffectiveFloorY(cachedFloorY);
+      const hang = computeHangTargets(activeEl, vw, vh, effectiveFloorY);
+      if (hang.hangY < hang.anchorY + 12) {
+        targetSvgOpacity = 0;
+        targetLogoOpacity = 0;
+        logoWrap.style.pointerEvents = "none";
+        return;
+      }
       targetX = hang.hangX;
       targetY = hang.hangY;
       targetAnchorX = hang.anchorX;
@@ -617,16 +634,17 @@ export function AgendaCloudLogo() {
       currentLogoOpacity +=
         (targetLogoOpacity - currentLogoOpacity) * opacityFactor;
 
+      const effectiveFloorY = getEffectiveFloorY(cachedFloorY);
       const followTargetX = isDetached
         ? currentAnchorX - LOGO_SIZE / 2
         : targetX;
       const followTargetY = isDetached
-        ? Math.min(cachedFloorY, currentAnchorY + TETHER_REST_LENGTH + pushBoostY)
+        ? Math.min(effectiveFloorY, currentAnchorY + TETHER_REST_LENGTH + pushBoostY)
         : targetY;
 
       if (isFollowingCursor) {
         const desiredX = targetX + followOffsetX;
-        const desiredY = Math.min(targetY + followOffsetY, cachedFloorY);
+        const desiredY = Math.min(targetY + followOffsetY, effectiveFloorY);
         const followFactor = 1 - Math.exp(-22 * dt);
 
         currentX += (desiredX - currentX) * followFactor;
@@ -706,8 +724,8 @@ export function AgendaCloudLogo() {
           currentX += logoVelX * dt;
           currentY += logoVelY * dt;
 
-          if (isDetached && currentY > cachedFloorY) {
-            currentY = cachedFloorY;
+          if (isDetached && currentY > effectiveFloorY) {
+            currentY = effectiveFloorY;
             if (logoVelY > 0) logoVelY = 0;
           }
 
@@ -926,7 +944,7 @@ export function AgendaCloudLogo() {
   return (
     <div
       aria-hidden="true"
-      className={`${cloudClass("programCloudOverlay")} hidden md:block`}
+      className={`${cloudClass("programCloudOverlay")} hidden lg:block`}
     >
       <svg
         ref={svgRef}
@@ -980,6 +998,7 @@ export function AgendaCloudLogo() {
       <div ref={logoWrapRef} className={cloudClass("programCloudLogoWrap")}>
         <div ref={swingPivotRef} className={cloudClass("programCloudSwingPivot")}>
           <Image
+            unoptimized
             src={LOGO_SRC}
             alt=""
             width={54}

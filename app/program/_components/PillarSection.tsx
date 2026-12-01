@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import type { ProgramColumn, ProgramPillar } from "@/content/program";
+import { SkyFloatCopy, SkyFloatTitle } from "@/components/SkyFloatText";
 import {
   ACCENT_STYLES,
   CtaLink,
@@ -8,10 +10,17 @@ import {
 } from "./ProgramDecorations";
 import { ProgramFloatReveal } from "./ProgramFloatReveal";
 
-const BULLET_ITEM_CLASS = `relative pl-6 font-[Averia_Libre,serif] text-lg font-bold leading-relaxed sm:text-xl md:text-[1.35rem] ${PROGRAM_TEXT_STYLES.body} before:absolute before:left-0 before:font-bold before:content-['•']`;
+const BULLET_ITEM_CLASS = `sky-dew-surface sky-float-shadow-copy relative w-fit max-w-full px-5 py-2.5 pl-9 font-[Averia_Libre,serif] text-lg font-bold leading-relaxed sm:text-xl md:text-[1.3rem] ${PROGRAM_TEXT_STYLES.body} before:absolute before:left-4 before:top-2.5 before:font-bold before:content-['•']`;
 
 const SUBHEADING_CLASS =
   "font-[Pagkaki,serif] text-2xl uppercase tracking-[0.04em] sm:text-3xl md:text-[2rem]";
+
+function bulletFloatStyle(index: number): CSSProperties {
+  return {
+    "--sd-dur": `${5.4 + (index % 3) * 0.7}s`,
+    "--sd-delay": `${-(index * 1.15)}s`,
+  } as CSSProperties;
+}
 
 type PillarSectionProps = {
   pillar: ProgramPillar;
@@ -37,11 +46,7 @@ function PillarHeading({
         centered ? "text-center" : ""
       } ${className}`.trim()}
     >
-      {lines.map((line) => (
-        <span key={line} className="block">
-          {line}
-        </span>
-      ))}
+      <SkyFloatTitle text={lines.join("\n")} />
     </h2>
   );
 }
@@ -66,16 +71,20 @@ function SingleColumnGrid({
       >
         {headingPerchId ? (
           <span data-logo-perch={headingPerchId} className="inline-block">
-            {column.heading}
+            <SkyFloatTitle text={column.heading} startIndex={2} />
           </span>
         ) : (
-          column.heading
+          <SkyFloatTitle text={column.heading} startIndex={2} />
         )}
       </h3>
       <ul className="mt-5 grid grid-cols-1 gap-4 md:mt-6 md:grid-cols-3 md:gap-8">
-        {column.items.map((item) => (
-          <li key={item} className={BULLET_ITEM_CLASS}>
-            {item}
+        {column.items.map((item, idx) => (
+          <li
+            key={item}
+            className={`${BULLET_ITEM_CLASS} w-full`}
+            style={bulletFloatStyle(idx)}
+          >
+            <SkyFloatCopy text={item} startIndex={idx} withShadow={false} />
           </li>
         ))}
       </ul>
@@ -125,8 +134,10 @@ function renderPillarContent(
                 lines={pillar.titleLines}
                 accentClass={titleAccentClass}
               />
-              <p className={`mt-6 max-w-xl md:ml-16 ${bodyTextClass}`}>
-                {pillar.desc}
+              <p
+                className={`sky-dew-surface sky-dew-surface--card mt-6 max-w-xl px-6 py-4 md:ml-16 ${bodyTextClass}`}
+              >
+                <SkyFloatCopy text={pillar.desc} dewAccents />
               </p>
             </ProgramFloatReveal>
             {primaryColumn ? (
@@ -172,12 +183,14 @@ function renderPillarContent(
                   data-logo-perch={`${pillar.id}-subtitle`}
                   className="inline-block"
                 >
-                  {pillar.subtitle}
+                  <SkyFloatTitle text={pillar.subtitle} startIndex={2} />
                 </span>
               </p>
             ) : null}
-            <p className={`mt-4 max-w-xl md:ml-14 ${bodyTextClass}`}>
-              {pillar.desc}
+            <p
+              className={`sky-dew-surface sky-dew-surface--card mt-4 max-w-xl px-6 py-4 md:ml-14 ${bodyTextClass}`}
+            >
+              <SkyFloatCopy text={pillar.desc} dewAccents />
             </p>
           </ProgramFloatReveal>
           <ProgramFloatReveal delayMs={110} className="mt-14 md:mt-20">
@@ -186,12 +199,16 @@ function renderPillarContent(
                 <h3
                   className={`${SUBHEADING_CLASS} text-center md:pl-28 ${subHeadingClass}`}
                 >
-                  {primaryColumn.heading}
+                  <SkyFloatTitle text={primaryColumn.heading} startIndex={3} />
                 </h3>
                 <ul className="mt-6 grid grid-cols-1 gap-4 md:mt-8 md:grid-cols-3 md:gap-8">
-                  {primaryColumn.items.map((item) => (
-                    <li key={item} className={BULLET_ITEM_CLASS}>
-                      {item}
+                  {primaryColumn.items.map((item, idx) => (
+                    <li
+                      key={item}
+                      className={`${BULLET_ITEM_CLASS} w-full`}
+                      style={bulletFloatStyle(idx)}
+                    >
+                      <SkyFloatCopy text={item} startIndex={idx} withShadow={false} />
                     </li>
                   ))}
                 </ul>
@@ -226,8 +243,10 @@ function renderPillarContent(
 
           <div className={`${PROGRAM_CONTAINER} relative z-10 mt-2 md:-mt-12`}>
             <ProgramFloatReveal delayMs={0}>
-              <p className={`mx-auto max-w-4xl text-center ${bodyTextClass}`}>
-                {pillar.desc}
+              <p
+                className={`sky-dew-surface sky-dew-surface--card mx-auto max-w-4xl px-7 py-4 text-center ${bodyTextClass}`}
+              >
+                <SkyFloatCopy text={pillar.desc} dewAccents />
               </p>
             </ProgramFloatReveal>
 
@@ -240,13 +259,24 @@ function renderPillarContent(
                       data-logo-perch-group={`${pillar.id}-columns`}
                       className="inline-block md:pr-12"
                     >
-                      {column.heading}
+                      <SkyFloatTitle
+                        text={column.heading}
+                        startIndex={index * 3}
+                      />
                     </span>
                   </h3>
-                  <ul className="mt-6 space-y-5 md:mt-7 md:space-y-6">
-                    {column.items.map((item) => (
-                      <li key={item} className={BULLET_ITEM_CLASS}>
-                        {item}
+                  <ul className="mt-6 space-y-4 md:mt-7 md:space-y-5">
+                    {column.items.map((item, idx) => (
+                      <li
+                        key={item}
+                        className={BULLET_ITEM_CLASS}
+                        style={bulletFloatStyle(index * 4 + idx)}
+                      >
+                        <SkyFloatCopy
+                          text={item}
+                          startIndex={idx}
+                          withShadow={false}
+                        />
                       </li>
                     ))}
                   </ul>
@@ -284,20 +314,30 @@ function renderPillarContent(
 
           <div className={`${PROGRAM_CONTAINER} relative z-10 mt-2 md:-mt-10`}>
             <ProgramFloatReveal delayMs={0}>
-              <p className={`max-w-2xl md:ml-24 ${bodyTextClass}`}>
-                {pillar.desc}
+              <p
+                className={`sky-dew-surface sky-dew-surface--card max-w-2xl px-6 py-4 md:ml-24 ${bodyTextClass}`}
+              >
+                <SkyFloatCopy text={pillar.desc} dewAccents />
               </p>
             </ProgramFloatReveal>
             <ProgramFloatReveal delayMs={110} className="mt-14 md:mt-20">
               {primaryColumn ? (
                 <div>
                   <h3 className={`${SUBHEADING_CLASS} ${subHeadingClass}`}>
-                    {primaryColumn.heading}
+                    <SkyFloatTitle text={primaryColumn.heading} startIndex={2} />
                   </h3>
                   <ul className="mt-7 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-3 md:gap-8">
-                    {primaryColumn.items.map((item) => (
-                      <li key={item} className={BULLET_ITEM_CLASS}>
-                        {item}
+                    {primaryColumn.items.map((item, idx) => (
+                      <li
+                        key={item}
+                        className={`${BULLET_ITEM_CLASS} w-full`}
+                        style={bulletFloatStyle(idx)}
+                      >
+                        <SkyFloatCopy
+                          text={item}
+                          startIndex={idx}
+                          withShadow={false}
+                        />
                       </li>
                     ))}
                   </ul>

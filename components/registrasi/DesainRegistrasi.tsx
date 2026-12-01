@@ -3,8 +3,24 @@ import Link from "next/link";
 
 import { lapisanRegistrasi } from "@/content/registrasi-lapis";
 import { teksRegistrasi } from "@/content/registrasi-teks";
+import { SkyFloatCopy, SkyFloatTitle } from "@/components/SkyFloatText";
+import {
+  DewBubbleCardArt,
+  DewBubbleStepArt,
+  RegistrasiWindTrack,
+} from "./RegistrasiDewAndWind";
+import {
+  RegistrasiFallingLeaves,
+  RegistrasiLanternLighting,
+  RegistrasiMobileLanternDecor,
+} from "./RegistrasiForestAmbient";
+import { RegistrasiHeroInteractive } from "./RegistrasiHeroInteractive";
+import "./registrasi.css";
 
-// Frame Figma terbaru: 1161:1309 "Desktop - Halaman Registrasi" (Fix UI/UX).
+// Frame Figma: 1161:1309 "Desktop - Halaman Registrasi" (Fix UI/UX).
+// Kanvas 1280x3840, di desktop dipotong navbar atas (66px) dan footer bawah (212px)
+// sehingga menyatu mulus dengan Chrome Navbar & Footer.
+
 const KARTU = [
   { slug: "expo-program-studi", x: 116, y: 970, w: 500, h: 222, node: "1161:3308", ids: ["I1161:3308;1048:1166", "I1161:3308;1048:1167", "I1161:3308;1048:1168"] },
   { slug: "expo-ukm", x: 664, y: 970, w: 500, h: 222, node: "1161:3309", ids: ["I1161:3309;1048:1166", "I1161:3309;1048:1167", "I1161:3309;1048:1168"] },
@@ -14,193 +30,368 @@ const KARTU = [
   { slug: "small-stage", x: 664, y: 1970, w: 500, h: 222, node: "1161:3320", ids: ["I1161:3320;1048:1166", "I1161:3320;1048:1167", "I1161:3320;1048:1168"] },
   { slug: "mimbar-seni", x: 116, y: 2235, w: 500, h: 222, node: "1161:3321", ids: ["I1161:3321;1048:1166", "I1161:3321;1048:1167", "I1161:3321;1048:1168"] },
   { slug: "workshop", x: 664, y: 2235, w: 500, h: 222, node: "1161:3322", ids: ["I1161:3322;1048:1166", "I1161:3322;1048:1167", "I1161:3322;1048:1168"] },
-];
-
-const SKIP = new Set(KARTU.flatMap((k) => k.ids));
-
-const BOLD = new Set([
-  "1161:3265", "1161:3302", "1161:3303", "1161:3313", "1161:3314",
-  "1161:3324", "1161:3325", "1161:3332",
-  ...KARTU.flatMap((k) => [k.ids[0], k.ids[2]]),
-]);
-
-const JUDUL = "1161:3266";
-
-// Navbar dan footer di dalam frame Figma dirender sebagai tautan nyata.
-const CHROME_TEKS = [
-  { id: "1161:3281", href: "/" },
-  { id: "1161:3283", href: "/" },
-  { id: "1161:3286", href: "/" },
-  { id: "1161:3288", href: "/program" },
-  { id: "1161:3290", href: "/agenda" },
-  { id: "1161:3292", href: "/tentang" },
-  { id: "1161:3294", href: "/registrasi" },
-  { id: "1161:3297", href: "/presensi" },
-  { id: "1161:3353", href: "/" },
-  { id: "1161:3355", href: "/" },
-  { id: "1161:3356", href: "/" },
-  { id: "1161:3342", href: "mailto:example@mail.com" },
-  { id: "I1161:3346;253:174", href: "https://instagram.com/" },
-  { id: "1161:3345", href: "/" },
-  { id: "I1161:3347;253:188", href: "tel:+628123456789" },
 ] as const;
 
-const FONT_FAMILI: Record<string, string> = {
-  PAGKAKI: "var(--font-pagkaki), sans-serif",
-  "Averia Libre": "var(--font-averia), sans-serif",
-  Cinzel: "var(--font-cinzel), serif",
-  "Cinzel Decorative": "var(--font-cinzel), serif",
-  "JetBrains Mono": "var(--font-jetbrains), monospace",
-  "Luckiest Guy": '"Luckiest Guy", cursive',
-};
+const LANGKAH_IDS = [
+  { numId: "I1161:3326;1049:1340", titleId: "I1161:3326;1049:1341" },
+  { numId: "I1161:3327;1049:1340", titleId: "I1161:3327;1049:1341" },
+  { numId: "I1161:3328;1049:1340", titleId: "I1161:3328;1049:1341" },
+] as const;
 
-function fontFamili(ff: string) {
-  return FONT_FAMILI[ff] ?? FONT_FAMILI["Averia Libre"];
+const HURUF_IDS = [
+  "1161:3268",
+  "1161:3269",
+  "1161:3270",
+  "1161:3271",
+  "1161:3272",
+  "1161:3273",
+  "1161:3274",
+] as const;
+
+export const categorySlugs = new Set<string>(KARTU.map((card) => card.slug));
+
+type TeksEntri = (typeof teksRegistrasi)[number];
+
+function entriDari(id: string): TeksEntri {
+  const found = teksRegistrasi.find((e) => e.id === id);
+  if (!found) throw new Error(`Missing registrasi-teks node: ${id}`);
+  return found;
 }
 
-// vw murni: pada viewport 1280px nilainya persis fs px Figma; lebih lebar
-// maka teks ikut naik bersama kanvas penuh viewport.
-function fontSize(fs: number) {
-  return `${(fs / 1280) * 100}vw`;
-}
-
-function styleEntri(e: (typeof teksRegistrasi)[number]): React.CSSProperties {
+function posVars(
+  e: TeksEntri,
+  extra?: { h?: number; lh?: number },
+): React.CSSProperties {
   return {
-    left: `${(e.x / 1280) * 100}%`,
-    top: `${(e.y / 3840) * 100}%`,
-    width: `${(e.w / 1280) * 100}%`,
-    height: `${(e.h / 3840) * 100}%`,
-    fontSize: fontSize(e.fs),
-    color: e.color,
-    fontFamily: fontFamili(e.ff),
-    ...(e.teks.includes("\n") ? { whiteSpace: "pre-line" } : {}),
-    ...(BOLD.has(e.id) ? { fontWeight: 700 } : {}),
-  };
+    "--dx": `${(e.x / 1280) * 100}%`,
+    "--dy": `${(e.y / 3840) * 100}%`,
+    "--dw": `${(e.w / 1280) * 100}%`,
+    "--dh": `${((extra?.h ?? e.h) / 3840) * 100}%`,
+    "--dfs": `${(e.fs / 1280) * 100}vw`,
+    ...(extra?.lh ? { "--dlh": String(extra.lh) } : {}),
+  } as React.CSSProperties;
 }
 
-function styleKartu(e: (typeof teksRegistrasi)[number], k: (typeof KARTU)[number]): React.CSSProperties {
+function cardChildVars(
+  e: TeksEntri,
+  k: (typeof KARTU)[number],
+  lh: number,
+  extra?: { w?: number; h?: number },
+): React.CSSProperties {
   return {
-    left: `${((e.x - k.x) / k.w) * 100}%`,
-    top: `${((e.y - k.y) / k.h) * 100}%`,
-    width: `${(e.w / k.w) * 100}%`,
-    height: `${(e.h / k.h) * 100}%`,
-    fontSize: fontSize(e.fs),
-    color: e.color,
-    fontFamily: fontFamili(e.ff),
-    ...(e.teks.includes("\n") ? { whiteSpace: "pre-line" } : {}),
-    ...(BOLD.has(e.id) ? { fontWeight: 700 } : {}),
-  };
+    "--cx": `${((e.x - k.x) / k.w) * 100}%`,
+    "--cy": `${((e.y - k.y) / k.h) * 100}%`,
+    "--cw": `${((extra?.w ?? e.w) / k.w) * 100}%`,
+    "--ch": `${((extra?.h ?? e.h) / k.h) * 100}%`,
+    "--cfs": `${(e.fs / 1280) * 100}vw`,
+    "--clh": String(lh),
+  } as React.CSSProperties;
 }
 
-export default function DesainRegistrasi() {
-  const chrome = CHROME_TEKS.map((c) => ({ ...c, e: teksRegistrasi.find((t) => t.id === c.id) }))
-    .filter((c) => c.e) as Array<(typeof CHROME_TEKS)[number] & { e: (typeof teksRegistrasi)[number] }>;
+function GoogleGlyph() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="registrasi-google-icon h-6 w-6 shrink-0 drop-shadow-[0_0_5px_rgba(0,0,0,0.28)]"
+    >
+      <path
+        fill="#EA4335"
+        d="M12 5.04c1.66 0 3.16.57 4.34 1.7l3.24-3.24C17.6 1.66 15.02.6 12 .6 7.36.6 3.35 3.26 1.4 7.13l3.77 2.93C6.06 7.18 8.79 5.04 12 5.04Z"
+      />
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.44a5.51 5.51 0 0 1-2.39 3.62l3.69 2.86c2.16-1.99 3.75-4.92 3.75-8.67Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.17 14.94A6.97 6.97 0 0 1 4.8 12c0-1.02.18-2.01.37-2.94L1.4 6.13A11.39 11.39 0 0 0 .2 12c0 1.84.44 3.58 1.2 5.13l3.77-2.19Z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23.4c3.02 0 5.56-1 7.41-2.71l-3.69-2.86c-1.01.68-2.3 1.09-3.72 1.09-3.21 0-5.94-2.14-6.83-5.02L1.4 16.09C3.35 19.96 7.36 23.4 12 23.4Z"
+      />
+    </svg>
+  );
+}
+
+export default function DesainRegistrasi({ activeKategori }: { activeKategori?: string } = {}) {
+  const judulHero = entriDari("1161:3266");
+  const hurufNeofest = HURUF_IDS.map(entriDari);
+  const subHero = entriDari("1161:3265");
+
+  const judulEkosistem = entriDari("1161:3302");
+  const subEkosistem = entriDari("1161:3303");
+
+  const judulBakat = entriDari("1161:3313");
+  const subBakat = entriDari("1161:3314");
+
+  const judulCara = entriDari("1161:3324");
+  const subCara = entriDari("1161:3325");
+  const ajakanGoogle = entriDari("1161:3332");
+  const google = entriDari("I1161:3333;1163:1095");
+
+  const activeCard = KARTU.find((k) => k.slug === activeKategori);
+  const activeCardTitle = activeCard ? entriDari(activeCard.ids[0]).teks : null;
+
+  const renderKartu = (k: (typeof KARTU)[number], index: number) => {
+    const isActive = activeKategori !== undefined && activeKategori === k.slug;
+    const title = entriDari(k.ids[0]);
+    const desc = entriDari(k.ids[1]);
+    const cta = entriDari(k.ids[2]);
+    return (
+      <a
+        key={k.slug}
+        href={`/registrasi?kategori=${k.slug}`}
+        aria-current={isActive ? "page" : undefined}
+        data-figma-node={k.node}
+        className={`registrasi-card group rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#084973] ${
+          isActive ? "registrasi-card--active" : ""
+        }`}
+        style={{
+          "--dx": `${(k.x / 1280) * 100}%`,
+          "--dy": `${(k.y / 3840) * 100}%`,
+          "--dw": `${(k.w / 1280) * 100}%`,
+          "--dh": `${(k.h / 3840) * 100}%`,
+        } as React.CSSProperties}
+      >
+        <DewBubbleCardArt slug={k.slug} index={index} />
+        <span
+          data-figma-node={title.id}
+          className="registrasi-card-title group-hover:text-[#F3620F]"
+          style={cardChildVars(title, k, 1.3)}
+        >
+          {title.teks}
+        </span>
+        <span
+          data-figma-node={desc.id}
+          className="registrasi-card-desc"
+          style={cardChildVars(desc, k, 1.25)}
+        >
+          {desc.teks}
+        </span>
+        <span
+          data-figma-node={cta.id}
+          className="registrasi-card-cta group-hover:text-[#F3620F]"
+          style={cardChildVars(cta, k, 1.3, { w: 150, h: 30 })}
+        >
+          {isActive ? "TERPILIH" : cta.teks}
+        </span>
+      </a>
+    );
+  };
 
   return (
     <section aria-label="Portal Registrasi NEOFEST">
-      <div className="relative mx-[calc(50%-50vw)] w-screen aspect-[1280/3840] overflow-hidden">
-        {lapisanRegistrasi.map((l) => (
-          <Image
-            key={l.id}
-            data-figma-node={`layer:${l.id}`}
-            src={l.src}
-            alt=""
-            width={l.w}
-            height={l.h}
-            aria-hidden
-            sizes="100vw"
-            style={{
+      <div className="registrasi-canvas">
+        <div className="registrasi-inner">
+          {lapisanRegistrasi.map((l) => {
+            const desktopLayerStyle: React.CSSProperties = {
               position: "absolute",
               left: `${(l.x / 1280) * 100}%`,
               top: `${(l.y / 3840) * 100}%`,
               width: `${(l.w / 1280) * 100}%`,
               height: `${(l.h / 3840) * 100}%`,
               zIndex: l.z,
-            }}
-          />
-        ))}
-        <div className="absolute inset-0" style={{ zIndex: 20 }}>
-          {chrome.map(({ id, href, e }) => (
-            <Link
-              key={id}
-              href={href}
-              data-figma-node={id}
-              className="absolute flex items-center text-center transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              style={{
-                left: `${(e.x / 1280) * 100}%`,
-                top: `${(e.y / 3840) * 100}%`,
-                width: `${(e.w / 1280) * 100}%`,
-                height: `${(e.h / 3840) * 100}%`,
-                fontSize: fontSize(e.fs),
-                lineHeight: 1,
-                fontFamily: fontFamili(e.ff),
-                color: e.color,
-                fontWeight: BOLD.has(e.id) ? 700 : undefined,
-              }}
-            >
-              {e.teks}
-            </Link>
-          ))}
-          {teksRegistrasi.map((e) => {
-            if (SKIP.has(e.id) || chrome.some((c) => c.id === e.id)) return null;
-            if (e.id === JUDUL) {
+            };
+            if (l.id === "vine-1" || l.id === "vine-2") {
               return (
-                <span key={e.id} data-figma-node={e.id} className="absolute whitespace-nowrap" style={styleEntri(e)}>
-                  <span className="text-[#F3620F]">PO</span>
-                  <span className="text-[#084973]">RTAL</span>{" "}
-                  <span className="text-[#FFC20A]">REGI</span>
-                  <span className="text-[#084973]">ST</span>
-                  <span className="text-[#F3620F]">RASI</span>
-                </span>
+                <RegistrasiWindTrack
+                  key={l.id}
+                  id={l.id}
+                  variant="vine"
+                  phaseOffsetSec={l.id === "vine-2" ? -2.3 : 0}
+                  dataFigmaNode={`layer:${l.id}`}
+                  className="registrasi-desktop-layer"
+                  style={desktopLayerStyle}
+                />
+              );
+            }
+            if (l.id === "trails") {
+              return (
+                <RegistrasiWindTrack
+                  key={l.id}
+                  id={l.id}
+                  variant="trails"
+                  phaseOffsetSec={-1.1}
+                  dataFigmaNode={`layer:${l.id}`}
+                  className="registrasi-desktop-layer"
+                  style={desktopLayerStyle}
+                />
               );
             }
             return (
-              <span key={e.id} data-figma-node={e.id} className="absolute" style={styleEntri(e)}>
-                {e.teks}
-              </span>
+              <Image
+                unoptimized
+                key={l.id}
+                data-figma-node={`layer:${l.id}`}
+                src={l.src}
+                alt=""
+                width={l.w}
+                height={l.h}
+                aria-hidden="true"
+                preload={l.id === "latar"}
+                className="registrasi-desktop-layer"
+                style={desktopLayerStyle}
+              />
             );
           })}
-          {KARTU.map((k) => (
-            <Link
-              key={k.slug}
-              data-figma-node={k.node}
-              href={`/registrasi?kategori=${k.slug}#cara-mendaftar`}
-              className="group absolute block rounded-[24px] transition-transform duration-200 hover:-translate-y-[7px] focus-visible:-translate-y-[7px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#084973]"
-              style={{
-                left: `${(k.x / 1280) * 100}%`,
-                top: `${(k.y / 3840) * 100}%`,
-                width: `${(k.w / 1280) * 100}%`,
-                height: `${(k.h / 3840) * 100}%`,
-              }}
-            >
-              {k.ids.map((id, i) => {
-                const e = teksRegistrasi.find((t) => t.id === id);
-                if (!e) return null;
-                return (
-                  <span
-                    key={id}
-                    data-figma-node={id}
-                    className={`absolute flex items-center ${i === 0 ? "group-hover:bg-[#F3620F] group-hover:text-white" : ""} ${i === 2 ? "group-hover:text-[#F3620F]" : ""}`}
-                    style={styleKartu(e, k)}
-                  >
-                    {e.teks}
-                  </span>
-                );
-              })}
-            </Link>
-          ))}
-          <Link
-            href="/presensi"
-            data-figma-node="1161:3333"
-            aria-label="Masuk dengan Google"
-            className="absolute block transition-transform duration-200 hover:-translate-y-2 focus-visible:-translate-y-2"
-            style={{
-              left: `${(424 / 1280) * 100}%`,
-              top: `${(3143 / 3840) * 100}%`,
-              width: `${(432 / 1280) * 100}%`,
-              height: `${(71 / 3840) * 100}%`,
-            }}
-          />
+
+          <RegistrasiLanternLighting />
+          <RegistrasiFallingLeaves />
+
+          <div className="relative z-20 lg:absolute lg:inset-0">
+            {/* Hero */}
+            <div className="registrasi-band registrasi-band-hero">
+              <RegistrasiMobileLanternDecor />
+              <RegistrasiHeroInteractive
+                judulHero={judulHero}
+                hurufNeofest={hurufNeofest}
+                subHero={subHero}
+                judulStyle={posVars(judulHero, { lh: 0.96 })}
+                subStyle={posVars(subHero, { lh: 1.3 })}
+              />
+            </div>
+
+            {/* RG-01: Ekosistem Kampus */}
+            <div className="registrasi-band">
+              <h2
+                data-figma-node={judulEkosistem.id}
+                className="registrasi-sec-title registrasi-pos"
+                style={posVars(judulEkosistem, { lh: 1.25 })}
+              >
+                <SkyFloatTitle text={judulEkosistem.teks} />
+              </h2>
+              <p
+                data-figma-node={subEkosistem.id}
+                className="registrasi-sec-sub registrasi-pos text-[#3B6328]"
+                style={posVars(subEkosistem, { lh: 1.3 })}
+              >
+                <span className="sky-dew-surface inline-block px-5 py-1">
+                  <SkyFloatCopy text={subEkosistem.teks} dewAccents />
+                </span>
+              </p>
+              <RegistrasiWindTrack
+                id="mobile-vine-1"
+                variant="vine"
+                className="registrasi-mobile-wind-track lg:hidden"
+              />
+              <div className="registrasi-cards-grid">
+                {KARTU.slice(0, 4).map((k, idx) => renderKartu(k, idx))}
+              </div>
+            </div>
+
+            {/* RG-02: Bakat & Kreasimu */}
+            <div className="registrasi-band">
+              <h2
+                data-figma-node={judulBakat.id}
+                className="registrasi-sec-title registrasi-pos"
+                style={posVars(judulBakat, { lh: 1.25 })}
+              >
+                <SkyFloatTitle text={judulBakat.teks} startIndex={3} />
+              </h2>
+              <p
+                data-figma-node={subBakat.id}
+                className="registrasi-sec-sub registrasi-pos text-[#A63300]"
+                style={posVars(subBakat, { lh: 1.3 })}
+              >
+                <span className="sky-dew-surface inline-block px-5 py-1">
+                  <SkyFloatCopy text={subBakat.teks} dewAccents />
+                </span>
+              </p>
+              <RegistrasiWindTrack
+                id="mobile-vine-2"
+                variant="vine"
+                phaseOffsetSec={-2.3}
+                className="registrasi-mobile-wind-track lg:hidden"
+              />
+              <div className="registrasi-cards-grid">
+                {KARTU.slice(4, 8).map((k, idx) => renderKartu(k, idx + 4))}
+              </div>
+            </div>
+
+            {/* RG-03: Cara Mendaftar & Masuk Google */}
+            <div id="cara-mendaftar" className="registrasi-band registrasi-band-cara">
+              <h2
+                data-figma-node={judulCara.id}
+                className="registrasi-sec-title registrasi-pos"
+                style={posVars(judulCara, { lh: 1.25 })}
+              >
+                <SkyFloatTitle text={judulCara.teks} startIndex={2} />
+              </h2>
+              <p
+                data-figma-node={subCara.id}
+                className="registrasi-sec-sub registrasi-pos text-[#173521]"
+                style={posVars(subCara, { lh: 1.3 })}
+              >
+                <span className="sky-dew-surface inline-block px-5 py-1">
+                  <SkyFloatCopy text={subCara.teks} dewAccents />
+                </span>
+              </p>
+
+              <div className="registrasi-steps-grid">
+                {LANGKAH_IDS.map((step, idx) => {
+                  const num = entriDari(step.numId);
+                  const title = entriDari(step.titleId);
+                  const stepX = 143 + idx * 347;
+                  return (
+                    <div key={step.numId} className="registrasi-step-card">
+                      <div
+                        aria-hidden="true"
+                        className="registrasi-step-daun pointer-events-none"
+                        style={{
+                          "--sx": `${(stepX / 1280) * 100}%`,
+                        } as React.CSSProperties}
+                      >
+                        <DewBubbleStepArt index={idx} />
+                        <span className="registrasi-step-badge-circle" />
+                      </div>
+                      <span
+                        data-figma-node={num.id}
+                        className="registrasi-step-num"
+                        style={posVars(num, { h: 28, lh: 1.3 })}
+                      >
+                        {num.teks}
+                      </span>
+                      <span
+                        data-figma-node={title.id}
+                        className="registrasi-step-title"
+                        style={posVars(title, { lh: 1.3 })}
+                      >
+                        {title.teks}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {activeCardTitle ? (
+                <p role="status" className="registrasi-active-banner">
+                  Kategori dipilih: {activeCardTitle}. Lanjutkan masuk dengan Google.
+                </p>
+              ) : null}
+
+              <p
+                data-figma-node={ajakanGoogle.id}
+                className="registrasi-google-prompt registrasi-pos"
+                style={posVars(ajakanGoogle, { lh: 1.3 })}
+              >
+                <span className="sky-dew-surface inline-block px-5 py-1">
+                  <SkyFloatCopy text={ajakanGoogle.teks} dewAccents />
+                </span>
+              </p>
+
+              <Link
+                href="/login"
+                data-figma-node={google.id}
+                aria-label="Masuk dengan Google"
+                className="registrasi-google-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#084973] focus-visible:ring-offset-2"
+              >
+                <GoogleGlyph />
+                <span className="registrasi-google-text">{google.teks}</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

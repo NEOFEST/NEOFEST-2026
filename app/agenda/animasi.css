@@ -448,13 +448,13 @@
     transform: translate3d(-260px, 0, 0);
   }
   100% {
-    transform: translate3d(1480px, 0, 0);
+    transform: translate3d(115vw, 0, 0);
   }
 }
 
 @keyframes ag-awan-geser-balik {
   0% {
-    transform: translate3d(1460px, 0, 0);
+    transform: translate3d(115vw, 0, 0);
   }
   100% {
     transform: translate3d(-280px, 0, 0);
@@ -466,10 +466,10 @@
     transform: translate3d(-120px, 20px, 0) scale(0.85);
   }
   50% {
-    transform: translate3d(640px, -24px, 0) scale(1.02);
+    transform: translate3d(52vw, -24px, 0) scale(1.02);
   }
   100% {
-    transform: translate3d(1380px, 12px, 0) scale(0.9);
+    transform: translate3d(110vw, 12px, 0) scale(0.9);
   }
 }
 

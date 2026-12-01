@@ -31,6 +31,9 @@ BATCH = 100
 
 
 def read_token():
+    env_key = os.environ.get("FIGMA_API_KEY", "").strip()
+    if env_key:
+        return env_key
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     with open(os.path.join(root, ".figma-api-key")) as f:
         return f.read().strip()
@@ -71,7 +74,12 @@ def solid_fill(node):
     return None
 
 
+SKIP_IDS = {"1161:3333"}
+
+
 def walk(node, items):
+    if node.get("id") in SKIP_IDS:
+        return
     t = node.get("type")
     if t == "TEXT":
         return
@@ -82,7 +90,12 @@ def walk(node, items):
         elif t in ("FRAME", "GROUP", "INSTANCE"):
             f = solid_fill(node)
             if f:
-                items.append({"kind": "solid", "fill": f, "bbox": bb})
+                items.append({
+                    "kind": "solid",
+                    "fill": f,
+                    "bbox": bb,
+                    "radius": float(node.get("cornerRadius") or 0),
+                })
     for child in node.get("children") or []:
         walk(child, items)
 
@@ -150,10 +163,20 @@ def main():
             g = round(c["g"] * 255)
             b = round(c["b"] * 255)
             a = round(f.get("opacity", 1) * 255)
-            draw.rectangle([dx, dy, dx + rw, dy + rh], fill=(r, g, b, a))
+            rad = round(it.get("radius", 0) * SCALE)
+            if rad > 0:
+                draw.rounded_rectangle([dx, dy, dx + rw, dy + rh], radius=rad, fill=(r, g, b, a))
+            else:
+                draw.rectangle([dx, dy, dx + rw, dy + rh], fill=(r, g, b, a))
 
-    # Frame terbaru memuat navbar dan footer sebagai vektor di dalam frame,
-    # jadi tidak ada region yang disembunyikan. Teks tetap jadi HTML overlay.
+    # Region navbar (y < 66) & footer (y >= 3640) diset alpha=0 agar
+    # tidak ada navbar/footer palsu yang terbake; halaman memakai
+    # komponen resmi Navbar dan Footer dari project.
+    import numpy as np
+    arr = np.array(canvas)
+    arr[0:int(round(66 * SCALE)), :, 3] = 0
+    arr[int(round(3640 * SCALE)):, :, 3] = 0
+    canvas = Image.fromarray(arr)
 
     canvas = canvas.resize((W, H), Image.LANCZOS)
     out_path = os.path.join(OUT, "latar.png")

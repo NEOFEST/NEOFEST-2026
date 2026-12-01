@@ -24,10 +24,10 @@
  * jadi font ini hanya diunduh di halaman yang memakainya.
  */
 @theme inline {
-  --font-averia: var(--nf-averia), Georgia, serif;
-  --font-texturina: var(--nf-texturina), Georgia, serif;
-  --font-kreon: var(--nf-kreon), Georgia, serif;
-  --font-pagkaki: "Pagkaki", var(--nf-averia), Georgia, serif;
+  --font-averia: var(--nf-averia, var(--font-averia)), Georgia, serif;
+  --font-texturina: var(--nf-texturina, var(--font-texturina)), Georgia, serif;
+  --font-kreon: var(--nf-kreon, var(--font-kreon)), Georgia, serif;
+  --font-pagkaki: "Pagkaki", var(--nf-averia, var(--font-averia)), Georgia, serif;
 }
 
 /*
@@ -75,3 +75,4 @@ body {
     scrollbar-color: rgba(8, 73, 115, 0.35) transparent;
   }
 }
+

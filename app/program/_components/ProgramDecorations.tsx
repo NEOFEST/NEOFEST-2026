@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ProgramAccent } from "@/content/program";
+import { SkyFloatTitle } from "@/components/SkyFloatText";
 
 export const PROGRAM_CONTAINER =
   "mx-auto w-full max-w-[1400px] px-6 sm:px-10 lg:px-16";
@@ -15,22 +16,22 @@ export const ACCENT_STYLES: Record<
     stroke: "#084973",
   },
   orange: {
-    text: "text-[#ef4827]",
-    stroke: "#ef4827",
+    text: "text-[#b32d12]",
+    stroke: "#b32d12",
   },
   green: {
-    text: "text-[#648e42]",
-    stroke: "#648e42",
+    text: "text-[#3a6424]",
+    stroke: "#3a6424",
   },
   teal: {
-    text: "text-[#17919c]",
-    stroke: "#17919c",
+    text: "text-[#0b6670]",
+    stroke: "#0b6670",
   },
 };
 
 export const PROGRAM_TEXT_STYLES = {
   body: ACCENT_STYLES.navy.text,
-  tagline: "text-[#a67400]",
+  tagline: "text-[#7a4f00]",
 } as const;
 
 export type WaveVariant = "hero" | "gentle" | "stage" | "interactive";
@@ -87,9 +88,9 @@ export function CtaLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex flex-col items-start font-[Pagkaki,serif] text-2xl uppercase tracking-[0.04em] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-3xl md:text-[2.25rem] lg:text-[2.5rem] ${text} ${className}`.trim()}
+      className={`group inline-flex min-h-[44px] min-w-[44px] flex-col items-start justify-center py-1 font-[Pagkaki,serif] text-2xl uppercase tracking-[0.04em] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-3xl md:text-[2.25rem] lg:text-[2.5rem] ${text} ${className}`.trim()}
     >
-      <span>{label}</span>
+      <SkyFloatTitle text={label} />
       {underline ? (
         <svg
           viewBox="0 0 220 14"

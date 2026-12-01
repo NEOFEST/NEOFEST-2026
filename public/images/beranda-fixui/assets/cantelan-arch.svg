@@ -1,0 +1,31 @@
+<svg width="638" height="352" viewBox="-10 -8 638 352" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Mereplikasi Figma showShadowBehindNode: false (operator="out" memotong bayangan dari bagian dalam lengkungan) -->
+    <filter id="cantelanOuterShadow" x="-10" y="-8" width="638" height="352" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="4"/>
+      <feGaussianBlur stdDeviation="2"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.30 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="s1"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha2"/>
+      <feOffset dx="4"/>
+      <feGaussianBlur stdDeviation="2"/>
+      <feComposite in2="hardAlpha2" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+      <feBlend mode="normal" in2="s1" result="s2"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha3"/>
+      <feOffset dx="-4"/>
+      <feGaussianBlur stdDeviation="2"/>
+      <feComposite in2="hardAlpha3" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+      <feBlend mode="normal" in2="s2" result="outerShadows"/>
+    </filter>
+    <path id="cantelanPath" d="M139.796 62.1838H40C17.9086 62.1838 0 80.0924 0 102.184V295.39C0 317.481 17.9086 335.39 40 335.39H578C600.091 335.39 618 317.481 618 295.39V102.184C618 80.0925 600.091 62.1838 578 62.1838H470.484C464.646 62.1838 458.878 60.9059 453.587 58.4398L347.215 8.86526C334.685 3.02591 321.029 0 307.206 0C293.839 0 280.624 2.82934 268.429 8.30201L156.173 58.6776C151.023 60.9889 145.442 62.1838 139.796 62.1838Z"/>
+  </defs>
+  <g filter="url(#cantelanOuterShadow)">
+    <use href="#cantelanPath" fill="#000000"/>
+  </g>
+  <use href="#cantelanPath" fill="#FFC20A" fill-opacity="0.2"/>
+</svg>
