@@ -18,7 +18,7 @@ export default function Halaman({ searchParams }: { searchParams: Promise<ParamU
 
 async function KelolaAdmin({ searchParams }: { searchParams: Promise<ParamUrl> }) {
   const { pratinjau } = await searchParams;
-  const sumber = await ambilSumber(pratinjau);
+  const sumber = await ambilSumber(pratinjau, "/admin/kelola-admin");
   const daftar = (await sumber.daftarAdmin?.()) ?? [];
 
   return (

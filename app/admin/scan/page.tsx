@@ -20,7 +20,7 @@ export default function Halaman({ searchParams }: { searchParams: Promise<ParamU
 // Satu titik presensi: panitia memindai QR tiket harian di HP peserta.
 async function Scan({ searchParams }: { searchParams: Promise<ParamUrl> }) {
   const { pratinjau } = await searchParams;
-  const sumber = await ambilSumber(pratinjau);
+  const sumber = await ambilSumber(pratinjau, "/admin/scan");
   // ?pratinjau=hasil (hanya npm run dev): tampilkan contoh keempat jenis hasil scan.
   const pratinjauHasil = process.env.NODE_ENV === "development" && pratinjau === "hasil";
   const hariIni = tanggalWib(new Date());
