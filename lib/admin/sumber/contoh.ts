@@ -2,9 +2,10 @@
 // Semua nama dan email di sini buatan: bukan data pengunjung
 // asli. Dibuat dari seed tetap supaya hasilnya selalu sama.
 import { HARI_FESTIVAL, tanggalWib } from "../festival";
+import { daftarEmailAdminBawaan, validasiEmailAdmin } from "../izin";
 import { saringPresensi } from "../ringkasan";
 import { kategoriKodeContoh, normalisasiKodeTiket } from "../tiket";
-import type { HasilScan, Keterlibatan, Presensi, SumberData } from "../tipe";
+import type { Admin, HasilScan, HasilTambahAdmin, Keterlibatan, Presensi, SumberData } from "../tipe";
 
 function acak(seed: number) {
   // mulberry32
@@ -118,6 +119,48 @@ export function scanContoh(kode: string, sekarang = new Date()): HasilScan {
   return { status: "berhasil", presensi };
 }
 
+const adminTambahan = new Map<string, Admin>();
+
+/** Reset daftar admin tambahan di memori (dipakai pengujian). */
+export function resetAdminContoh(): void {
+  adminTambahan.clear();
+}
+
+export function daftarAdminContoh(): Admin[] {
+  const bawaan: Admin[] = daftarEmailAdminBawaan().map((email) => ({
+    email,
+    sumber: "bawaan",
+  }));
+  return [...[...adminTambahan.values()].reverse(), ...bawaan];
+}
+
+export function tambahAdminContoh(
+  email: string,
+  nama?: string,
+  sekarang = new Date(),
+): HasilTambahAdmin {
+  const bersih = validasiEmailAdmin(email);
+  if (!bersih) return { status: "email-tidak-valid" };
+
+  const bawaan = daftarEmailAdminBawaan();
+  if (bawaan.includes(bersih)) {
+    return { status: "sudah-ada", admin: { email: bersih, sumber: "bawaan" } };
+  }
+
+  const lama = adminTambahan.get(bersih);
+  if (lama) return { status: "sudah-ada", admin: lama };
+
+  const namaBersih = nama?.trim();
+  const admin: Admin = {
+    email: bersih,
+    nama: namaBersih ? namaBersih : undefined,
+    sumber: "tambahan",
+    ditambahkanPada: sekarang.toISOString(),
+  };
+  adminTambahan.set(bersih, admin);
+  return { status: "berhasil", admin };
+}
+
 let cache: ReturnType<typeof buatData> | undefined;
 const data = () => (cache ??= buatData());
 
@@ -139,6 +182,12 @@ export const sumberContoh: SumberData = {
   async daftarKeterlibatan() {
     return KETERLIBATAN;
   },
+  async daftarAdmin() {
+    return daftarAdminContoh();
+  },
+  async tambahAdmin(email, nama) {
+    return tambahAdminContoh(email, nama);
+  },
 };
 
 /** Pratinjau "belum ada presensi" (sebelum festival / database baru). */
@@ -152,5 +201,11 @@ export const sumberKosong: SumberData = {
   },
   async daftarKeterlibatan() {
     return KETERLIBATAN.map((k) => ({ ...k, terlibat: 0 }));
+  },
+  async daftarAdmin() {
+    return [];
+  },
+  async tambahAdmin(email, nama) {
+    return tambahAdminContoh(email, nama);
   },
 };

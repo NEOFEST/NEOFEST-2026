@@ -1,0 +1,217 @@
+/* Efek tulisan judul, subjudul, caption, dan deskripsi melayang di langit seperti embun & daun */
+
+.sky-float-phrase {
+  display: inline;
+}
+
+.sky-float-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.sky-float-glyph {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform;
+  animation: skyGlyphFloat var(--sf-dur, 4.6s) ease-in-out calc(var(--sfi, 0) * -0.38s) infinite;
+  transition: transform 220ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.sky-float-glyph:hover {
+  transform: translate3d(0, -5px, 0) scale(1.08);
+}
+
+.sky-float-shadow-display {
+  text-shadow:
+    0 3px 8px rgba(8, 73, 115, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.sky-float-token {
+  display: inline-block;
+  will-change: transform;
+  animation: skyTokenFloat var(--sf-dur, 5.4s) ease-in-out calc(var(--sfi, 0) * -0.26s) infinite;
+}
+
+.sky-float-shadow-copy {
+  text-shadow:
+    0 2px 6px rgba(255, 252, 240, 0.9),
+    0 3px 10px rgba(8, 73, 115, 0.16);
+}
+
+/* Wadah gelembung embun halus bergelembung lembut tanpa garis kapsul kaku */
+.sky-dew-surface {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  border: 0;
+  border-radius: 44px 58px 48px 54px / 30px 24px 32px 26px;
+  background:
+    radial-gradient(circle at 16% 26%, rgba(255, 255, 255, 0.56) 0%, transparent 48%),
+    radial-gradient(circle at 84% 72%, rgba(255, 250, 224, 0.42) 0%, transparent 50%),
+    radial-gradient(ellipse 92% 84% at 50% 50%, rgba(255, 254, 246, 0.48) 0%, rgba(255, 250, 232, 0.24) 68%, rgba(255, 250, 232, 0) 100%);
+  box-shadow:
+    0 6px 18px rgba(8, 73, 115, 0.05),
+    inset 0 2px 10px rgba(255, 255, 255, 0.54),
+    inset 0 -2px 8px rgba(255, 234, 178, 0.14);
+  animation: skyDewBuoy var(--sd-dur, 6.2s) ease-in-out var(--sd-delay, 0s) infinite;
+}
+
+.sky-dew-surface--card {
+  border-radius: 36px 52px 42px 48px / 28px 34px 26px 32px;
+}
+
+.sky-dew-surface::before,
+.sky-dew-surface::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 34% 34%,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(255, 252, 238, 0.3) 56%,
+    rgba(255, 250, 230, 0) 100%
+  );
+  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.68);
+}
+
+.sky-dew-surface::before {
+  width: 24px;
+  height: 17px;
+  top: -5px;
+  left: 11%;
+  transform: rotate(-8deg);
+}
+
+.sky-dew-surface::after {
+  width: 17px;
+  height: 14px;
+  bottom: -4px;
+  right: 13%;
+  transform: rotate(10deg);
+}
+
+.sky-dew-bubble-bg {
+  position: absolute;
+  inset: -4px -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 8px);
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sky-dew-accent-leaf {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 3px 4px rgba(53, 107, 75, 0.18));
+  animation: skyDewLeafSway 5.2s ease-in-out infinite;
+}
+
+.sky-dew-accent-leaf--tr {
+  top: -9px;
+  right: -7px;
+}
+
+.sky-dew-accent-leaf--bl {
+  bottom: -8px;
+  left: -7px;
+  animation-delay: -2.3s;
+}
+
+.sky-dew-accent-bead {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle at 32% 32%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 245, 206, 0.68) 65%, rgba(255, 224, 130, 0.35) 100%);
+  border: 0.8px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 2px 6px rgba(8, 73, 115, 0.1);
+}
+
+.sky-dew-accent-bead--1 {
+  bottom: -5px;
+  right: 18px;
+  width: 10px;
+  height: 10px;
+  animation: skyBeadFloat 3.8s ease-in-out -1.1s infinite;
+}
+
+.sky-dew-accent-bead--2 {
+  top: -5px;
+  left: 16px;
+  width: 8px;
+  height: 8px;
+  animation: skyBeadFloat 4.4s ease-in-out -2.4s infinite;
+}
+
+.sky-dew-accent-bead--3 {
+  bottom: 4px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  animation: skyBeadFloat 3.5s ease-in-out -0.5s infinite;
+}
+
+@keyframes skyGlyphFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4.5px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes skyTokenFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+@keyframes skyDewBuoy {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.008, 0.994);
+  }
+}
+
+@keyframes skyDewLeafSway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2px, -4px, 0) rotate(6deg);
+  }
+}
+
+@keyframes skyBeadFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-float-glyph,
+  .sky-float-token,
+  .sky-dew-surface,
+  .sky-dew-accent-leaf,
+  .sky-dew-accent-bead {
+    animation: none !important;
+    transform: none !important;
+  }
+}

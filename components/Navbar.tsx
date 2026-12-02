@@ -29,9 +29,9 @@ function MobileSidebar({
   path: string;
   onClose: () => void;
 }) {
-  return <div className={`${terbuka ? "flex" : "hidden"} fixed inset-0 z-[60] justify-end lg:hidden`}>
+  return <div className={`${terbuka ? "flex" : "hidden"} fixed inset-0 z-[60] lg:hidden`}>
     <button type="button" aria-label="Tutup menu navigasi" onClick={onClose} className="absolute inset-0 bg-black/55" />
-    <aside id="menu-navigasi-mobile" aria-label="Menu navigasi mobile" className="relative flex h-full w-[min(78vw,350px)] flex-col bg-[#ffbd12] text-[#084973] shadow-2xl">
+    <aside aria-label="Menu navigasi mobile" className="relative flex h-full w-[min(78vw,350px)] flex-col bg-[#ffbd12] text-[#084973] shadow-2xl">
       <div className="flex h-[77px] shrink-0 items-center justify-between border-b border-[#e0a300]/70 px-5">
         <Link href="/" onClick={onClose} aria-label="NEOFEST KM ITERA 2026" className="flex items-center gap-3">
           <Image src="/images/Logo-Neofest.png" alt="" width={48} height={48} className="h-11 w-12 object-contain" />
