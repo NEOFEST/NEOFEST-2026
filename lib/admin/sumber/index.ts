@@ -3,22 +3,24 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import type { SumberData } from "../tipe";
 import { sumberContoh, sumberKosong } from "./contoh";
-import { sumberSupabaseAdmin } from "./supabase";
 
 /**
  * Mode dashboard:
- * - "contoh": data buatan. Otomatis jika DASHBOARD_DATA_CONTOH=1 atau dev tanpa Supabase.
- * - "supabase": data asli dari Supabase.
- * - "tertutup": /admin menjadi 404.
+ * - "contoh": data buatan. Otomatis di `npm run dev`; di deploy (mis. preview
+ *   Vercel) hanya kalau DASHBOARD_DATA_CONTOH=1.
+ * - "tertutup": /admin menjadi 404. Default produksi sampai login admin dan
+ *   database terpasang.
+ *
+ * BELUM: mode "supabase" (data asli) + cek admin. Daftar email panitia tidak
+ * disimpan di repo/env; isinya lewat tabel `admins` di Supabase (SQL Editor)
+ * dan dicek lewat RPC `is_admin()` setelah login Google. Saat login dipasang,
+ * pemeriksaan itu masuk ke ambilSumber() di bawah.
  */
-export function modeDashboard(): "contoh" | "supabase" | "tertutup" {
-  if (process.env.DASHBOARD_DATA_CONTOH === "1") {
-    return "contoh";
-  }
-  if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
-    return "supabase";
-  }
-  if (process.env.NODE_ENV === "development") {
+export function modeDashboard(): "contoh" | "tertutup" {
+  if (
+    process.env.NODE_ENV === "development" ||
+    process.env.DASHBOARD_DATA_CONTOH === "1"
+  ) {
     return "contoh";
   }
   return "tertutup";
@@ -26,10 +28,7 @@ export function modeDashboard(): "contoh" | "supabase" | "tertutup" {
 
 /** Sumber data sesuai mode, atau null kalau dashboard tertutup. */
 export function pilihSumber(): SumberData | null {
-  const mode = modeDashboard();
-  if (mode === "contoh") return sumberContoh;
-  if (mode === "supabase") return sumberSupabaseAdmin;
-  return null;
+  return modeDashboard() === "contoh" ? sumberContoh : null;
 }
 
 export type HasilSumberAksi =
@@ -38,47 +37,28 @@ export type HasilSumberAksi =
 
 /**
  * Gerbang tunggal untuk Server Actions (/admin/scan) dan Route Handlers
- * (/admin/pengunjung/unduh).
+ * (/admin/pengunjung/unduh). Saat login Google + Supabase dipasang nanti,
+ * pemeriksaan sesi & RPC `is_admin()` cukup ditambahkan di fungsi ini.
  */
 export async function ambilSumberAksi(): Promise<HasilSumberAksi> {
-  const mode = modeDashboard();
-  if (mode === "tertutup") {
+  const sumber = pilihSumber();
+  if (!sumber) {
     return { ok: false, status: 404, pesan: "Dashboard tertutup" };
   }
-  if (mode === "supabase") {
-    try {
-      const { buatClientServer } = await import("@/lib/supabase/server");
-      const supabase = await buatClientServer();
-      const { data: isAdmin, error } = await supabase.rpc("is_admin");
-      if (error || !isAdmin) {
-        return { ok: false, status: 403, pesan: "Hanya panitia yang berhak mengakses" };
-      }
-    } catch {
-      return { ok: false, status: 401, pesan: "Sesi panitia tidak valid" };
-    }
-    return { ok: true, sumber: sumberSupabaseAdmin };
-  }
-  return { ok: true, sumber: sumberContoh };
+  return { ok: true, sumber };
 }
 
 /**
  * Untuk halaman: dibaca saat request (bukan saat build); 404 kalau tertutup.
+ *
+ * `pratinjau` (dari ?pratinjau=..., HANYA saat `npm run dev`) untuk melihat
+ * tampilan khusus: "kosong" (belum ada presensi), "memuat" (kerangka memuat
+ * selama 4 detik), "galat" (data gagal dimuat). Di /admin/scan juga "hasil"
+ * (contoh keempat jenis hasil scan, diatur di app/admin/scan/page.tsx).
  */
 export async function ambilSumber(pratinjau?: string | string[]): Promise<SumberData> {
   await connection();
-  const mode = modeDashboard();
   const sumber = pilihSumber() ?? notFound();
-
-  if (mode === "supabase") {
-    const { buatClientServer } = await import("@/lib/supabase/server");
-    const supabase = await buatClientServer();
-    const { data: isAdmin } = await supabase.rpc("is_admin");
-    if (!isAdmin) {
-      notFound();
-    }
-    return sumber;
-  }
-
   if (process.env.NODE_ENV === "development") {
     const p = Array.isArray(pratinjau) ? pratinjau[0] : pratinjau;
     if (p === "galat") throw new Error("Pratinjau: data dashboard gagal dimuat");

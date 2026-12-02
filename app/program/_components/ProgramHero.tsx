@@ -5,7 +5,7 @@ import {
   PROGRAM_TEXT_STYLES,
   WaveDivider,
 } from "./ProgramDecorations";
-import revealStyles from "./ProgramFloatReveal.module.css";
+import { ProgramFloatReveal } from "./ProgramFloatReveal";
 import styles from "./ProgramHero.module.css";
 
 const WORD_SPLASH_DELAYS = [
@@ -278,25 +278,21 @@ export function ProgramHero() {
           className={`${PROGRAM_HERO_CONTAINER} flex flex-1 flex-col justify-between pb-4 md:pb-8`}
         >
           <div className="max-w-4xl">
-            <div className={revealStyles?.heroLine1 ?? "heroLine1"}>
-              <p
-                className={`${dropTopClass} font-[Pagkaki,serif] text-2xl uppercase leading-tight tracking-[0.06em] sm:text-3xl md:text-[2.6rem] lg:text-[3.1rem] xl:text-[3.5rem] ${ACCENT_STYLES.navy.text}`}
-              >
-                {hero.eyebrow}
-              </p>
-            </div>
+            <p
+              className={`${dropTopClass} font-[Pagkaki,serif] text-2xl uppercase leading-tight tracking-[0.06em] sm:text-3xl md:text-[2.6rem] lg:text-[3.1rem] xl:text-[3.5rem] ${ACCENT_STYLES.navy.text}`}
+            >
+              {hero.eyebrow}
+            </p>
             <h1
               id="program-hero-heading"
               className="font-[Pagkaki,serif] uppercase"
             >
-              <span className={`block ${revealStyles?.heroLine2 ?? "heroLine2"}`}>
-                <span
-                  className={`${dropMiddleClass} block text-6xl leading-[0.84] sm:text-7xl md:text-[6.75rem] lg:text-[8.25rem] xl:text-[9.5rem] ${ACCENT_STYLES.navy.text}`}
-                >
-                  {hero.titleMain}
-                </span>
+              <span
+                className={`${dropMiddleClass} block text-6xl leading-[0.84] sm:text-7xl md:text-[6.75rem] lg:text-[8.25rem] xl:text-[9.5rem] ${ACCENT_STYLES.navy.text}`}
+              >
+                {hero.titleMain}
               </span>
-              <span className={`-mt-1 block md:-mt-2 ${revealStyles?.heroLine3 ?? "heroLine3"}`}>
+              <span className="-mt-1 block md:-mt-2">
                 <span className="relative inline-block">
                   <span
                     aria-label={hero.titleAccent}
@@ -323,44 +319,42 @@ export function ProgramHero() {
           </div>
 
           <div
-            className={`max-md:mt-6 max-w-xl md:ml-auto md:mt-auto lg:max-w-[660px] ${revealStyles?.heroDesc ?? "heroDesc"}`}
+            className={`${heroClass("programHeroDescSwing")} mt-12 max-w-xl md:ml-auto md:mt-auto lg:max-w-[660px]`}
           >
-            <div className={heroClass("programHeroDescSwing")}>
-              <p className="text-left font-[Averia_Libre,serif] text-base font-bold leading-snug sm:text-lg md:text-right lg:text-[1.35rem] xl:text-[1.45rem]">
-                <span className="sr-only">{hero.description}</span>
-                <span aria-hidden="true">
-                  {descriptionWords.map((word, index) => {
-                    const delay =
-                      WORD_SPLASH_DELAYS[index % WORD_SPLASH_DELAYS.length];
+            <p className="text-left font-[Averia_Libre,serif] text-base font-bold leading-snug sm:text-lg md:text-right lg:text-[1.35rem] xl:text-[1.45rem]">
+              <span className="sr-only">{hero.description}</span>
+              <span aria-hidden="true">
+                {descriptionWords.map((word, index) => {
+                  const delay =
+                    WORD_SPLASH_DELAYS[index % WORD_SPLASH_DELAYS.length];
 
-                    return (
-                      <span key={`${word}-${index}`}>
-                        {index > 0 ? " " : null}
-                        <span className="relative inline-block">
-                          <span className="text-[#084973]/22">{word}</span>
-                          <span
-                            className={`pointer-events-none absolute inset-0 select-none ${PROGRAM_TEXT_STYLES.body} ${wordInkHitClass}`}
-                            style={{ animationDelay: `${delay}s` }}
-                          >
-                            {word}
-                          </span>
-                          {MINI_SPLASH_WORD_INDICES.has(index) ? (
-                            <WordMiniSplash
-                              delay={`${Math.max(0.35, delay - 0.05).toFixed(2)}s`}
-                              className={wordMiniSplashClass}
-                            />
-                          ) : null}
+                  return (
+                    <span key={`${word}-${index}`}>
+                      {index > 0 ? " " : null}
+                      <span className="relative inline-block">
+                        <span className="text-[#084973]/22">{word}</span>
+                        <span
+                          className={`pointer-events-none absolute inset-0 select-none ${PROGRAM_TEXT_STYLES.body} ${wordInkHitClass}`}
+                          style={{ animationDelay: `${delay}s` }}
+                        >
+                          {word}
                         </span>
+                        {MINI_SPLASH_WORD_INDICES.has(index) ? (
+                          <WordMiniSplash
+                            delay={`${Math.max(0.35, delay - 0.05).toFixed(2)}s`}
+                            className={wordMiniSplashClass}
+                          />
+                        ) : null}
                       </span>
-                    );
-                  })}
-                </span>
-              </p>
-            </div>
+                    </span>
+                  );
+                })}
+              </span>
+            </p>
           </div>
         </div>
 
-        <div className="mb-2 mt-4 max-md:mb-4 max-md:mt-8">
+        <div className="mb-2 mt-4">
           <WaveDivider variant="hero" />
         </div>
       </header>
@@ -368,10 +362,10 @@ export function ProgramHero() {
       <section
         id="empat-pilar"
         aria-labelledby="program-intro-heading"
-        className="scroll-mt-24 pb-4 pt-10 text-center max-md:pb-14 md:pb-6 md:pt-14"
+        className="scroll-mt-24 pb-4 pt-10 text-center md:pb-6 md:pt-14"
       >
         <div className={PROGRAM_HERO_CONTAINER}>
-          <div className={revealStyles?.heroIntro ?? "heroIntro"}>
+          <ProgramFloatReveal distancePx={48}>
             <h2
               id="program-intro-heading"
               className={`font-[Pagkaki,serif] text-4xl uppercase leading-tight sm:text-5xl md:text-6xl lg:text-[4.5rem] ${ACCENT_STYLES.navy.text}`}
@@ -380,23 +374,16 @@ export function ProgramHero() {
             </h2>
 
             <p
-              className={`mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-[Averia_Libre,serif] text-sm font-bold uppercase tracking-[0.18em] max-md:flex-col max-md:gap-1.5 sm:text-base md:text-lg ${PROGRAM_TEXT_STYLES.tagline}`}
+              className={`mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-[Averia_Libre,serif] text-sm font-bold uppercase tracking-[0.18em] sm:text-base md:text-lg ${PROGRAM_TEXT_STYLES.tagline}`}
             >
               {intro.taglines.map((tagline, index) => (
-                <span
-                  key={tagline}
-                  className="inline-flex items-center md:gap-3"
-                >
-                  {index > 0 ? (
-                    <span aria-hidden="true" className="hidden md:inline">
-                      •
-                    </span>
-                  ) : null}
+                <span key={tagline} className="inline-flex items-center gap-3">
+                  {index > 0 ? <span aria-hidden="true">•</span> : null}
                   <span>{tagline}</span>
                 </span>
               ))}
             </p>
-          </div>
+          </ProgramFloatReveal>
         </div>
       </section>
     </>
