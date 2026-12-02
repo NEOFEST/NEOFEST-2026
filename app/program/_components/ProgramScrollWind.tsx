@@ -58,6 +58,8 @@ export function ProgramScrollWind() {
 
       if (delta > 1) {
         container.dataset.wind = "down";
+      } else if (delta < -1 && window.innerWidth < 768) {
+        container.dataset.wind = "idle";
       }
 
       if (idleTimer !== undefined) {
