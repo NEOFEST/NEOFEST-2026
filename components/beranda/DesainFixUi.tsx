@@ -151,21 +151,21 @@ function PapanKayuDesktop({ x, y }: { x: number; y: number }) {
       }}
     >
       <div
-        className="absolute rounded-full bg-black/30 blur-[2.5px]"
+        className="beranda-papan-shadow absolute"
         style={{
-          left: `${(11 / 354.52) * 100}%`,
-          top: `${(323 / 364) * 100}%`,
-          width: `${(95 / 354.52) * 100}%`,
-          height: `${(41 / 364) * 100}%`,
+          left: `${(8 / 354.52) * 100}%`,
+          top: `${(324 / 364) * 100}%`,
+          width: `${(100 / 354.52) * 100}%`,
+          height: `${(40 / 364) * 100}%`,
         }}
       />
       <div
-        className="absolute rounded-full bg-black/30 blur-[2.5px]"
+        className="beranda-papan-shadow absolute"
         style={{
-          left: `${(244 / 354.52) * 100}%`,
-          top: `${(323 / 364) * 100}%`,
-          width: `${(95 / 354.52) * 100}%`,
-          height: `${(41 / 364) * 100}%`,
+          left: `${(242 / 354.52) * 100}%`,
+          top: `${(324 / 364) * 100}%`,
+          width: `${(100 / 354.52) * 100}%`,
+          height: `${(40 / 364) * 100}%`,
         }}
       />
       <Image
@@ -251,7 +251,7 @@ export default function DesainFixUi() {
             height={3595}
             aria-hidden="true"
             preload
-            className="beranda-desktop-only pointer-events-none"
+            className="beranda-desktop-only beranda-background-layer pointer-events-none"
             style={{
               position: "absolute",
               inset: 0,
@@ -342,7 +342,7 @@ export default function DesainFixUi() {
                       key={e.id}
                       aria-hidden="true"
                       data-figma-node={e.id}
-                      className="beranda-h1-letter font-bold"
+                      className="beranda-h1-letter font-normal"
                       style={{
                         color: e.color,
                         "--lx": `${(e.x / 1280) * 100}%`,

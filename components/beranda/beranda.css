@@ -4,6 +4,10 @@
   display: none;
 }
 
+.beranda-background-layer {
+  display: block;
+}
+
 .beranda-mobile-only {
   display: block;
 }
@@ -12,7 +16,11 @@
   position: relative;
   width: 100%;
   overflow-x: clip;
-  background: #633d33;
+  background-color: #633d33;
+  background-image: url("/images/beranda-fixui/assets/latar-vektor.svg");
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .beranda-inner {
@@ -32,6 +40,13 @@
   background: linear-gradient(180deg, #ffeec3 0%, #f9e1b3 58%, #cbe8ee 100%);
   padding-top: 2rem;
   padding-bottom: 3rem;
+}
+
+.beranda-band-hero,
+.beranda-band-pekan,
+.beranda-band-pilar,
+.beranda-band-sponsor {
+  background: transparent;
 }
 
 .beranda-sky-ambient {
@@ -131,6 +146,19 @@
   background: linear-gradient(180deg, #523d3f 0%, #633d33 55%, #633d33 100%);
   padding-top: 2.25rem;
   padding-bottom: 3.75rem;
+}
+
+@media (max-width: 1023px) {
+  .beranda-background-layer {
+    display: none;
+  }
+
+  .beranda-band-hero,
+  .beranda-band-pekan,
+  .beranda-band-pilar,
+  .beranda-band-sponsor {
+    background: transparent;
+  }
 }
 
 .beranda-h1-wrap {
@@ -413,6 +441,10 @@
   animation: berandaCloudFloatB 5.8s ease-in-out -2.4s infinite;
 }
 
+.beranda-cta-btn--registrasi:hover .beranda-cta-label {
+  color: #fdeccf;
+}
+
 .beranda-cta-btn:hover {
   transform: translateY(-4px) scale(1.04);
 }
@@ -430,6 +462,11 @@
 
 .beranda-cta-btn:hover .beranda-cta-cloud {
   transform: scale(1.03);
+}
+
+.beranda-cta-btn--registrasi:hover .beranda-cta-cloud {
+  filter: brightness(0) saturate(100%) invert(22%) sepia(47%) saturate(1228%) hue-rotate(166deg)
+    brightness(91%) contrast(94%);
 }
 
 .beranda-cta-label {
@@ -511,20 +548,30 @@
 }
 
 .beranda-board {
-  background: linear-gradient(180deg, #cc7f2e 0%, #b56d22 100%);
-  border: 3px solid #6c3a10;
-  border-radius: 1rem;
-  padding: 1.25rem 1.5rem;
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.28),
-    inset 0 2px 4px rgba(235, 165, 86, 0.35),
-    inset 0 -3px 6px rgba(68, 32, 6, 0.45);
+  aspect-ratio: 679 / 453;
+  background: url("/images/beranda-fixui/assets/wooden-sign.png") top center / 100% auto no-repeat;
+  border: 0;
+  border-radius: 0;
+  padding: 14% 10% 8%;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.2));
   text-align: center;
   transition: transform 0.25s ease;
 }
 
 .beranda-board:hover {
   transform: translateY(-3px);
+}
+
+.beranda-papan-shadow {
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.28) 42%,
+    rgba(0, 0, 0, 0) 76%
+  );
+  filter: blur(1.5px);
 }
 
 .beranda-board-title {
@@ -579,7 +626,7 @@
 }
 
 .beranda-selengkapnya-btn:hover {
-  filter: brightness(1.04) drop-shadow(0 6px 10px rgba(8, 73, 115, 0.28));
+  filter: drop-shadow(0 6px 10px rgba(8, 73, 115, 0.28));
 }
 
 .beranda-selengkapnya-bg {
@@ -590,6 +637,11 @@
   height: calc(78 / 65 * 100%);
   max-width: none;
   z-index: 1;
+  transition: filter 0.24s ease;
+}
+
+.beranda-selengkapnya-btn:hover .beranda-selengkapnya-bg {
+  filter: brightness(0.72);
 }
 
 .beranda-selengkapnya-svg {
@@ -620,25 +672,21 @@
 
 /* Efek huruf lampu neon tanpa lampu sorot dinding */
 .beranda-neon-sign--gold {
-  color: #fff7cc;
-  -webkit-text-stroke: 1px #753e04;
+  color: #ffc20a;
+  -webkit-text-stroke: 1px #3b2118;
   paint-order: stroke fill;
   text-shadow:
-    0 0 4px #ffe470,
-    0 0 11px #ffc20a,
-    0 0 20px rgba(255, 194, 10, 0.52);
-  animation: berandaNeonGoldPulse 4.8s ease-in-out infinite;
+    1px 1px 0 #6b3c22,
+    2px 3px 1px rgba(35, 20, 14, 0.62);
 }
 
 .beranda-neon-sign--orange {
-  color: #ffe8cf;
-  -webkit-text-stroke: 1px #6e1e04;
+  color: #f3620f;
+  -webkit-text-stroke: 1px #3b2118;
   paint-order: stroke fill;
   text-shadow:
-    0 0 4px #ffad5c,
-    0 0 12px #f3620f,
-    0 0 22px rgba(243, 98, 15, 0.54);
-  animation: berandaNeonOrangePulse 5.2s ease-in-out -1.4s infinite;
+    1px 1px 0 #6b3c22,
+    2px 3px 1px rgba(35, 20, 14, 0.62);
 }
 
 .beranda-batu-grid {
@@ -932,6 +980,40 @@
   }
 }
 
+/* Tablet tetap memakai papan kayu, bukan kartu datar. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .beranda-band-pekan {
+    background-color: #9ca378;
+    background-image: url("/images/beranda-fixui/assets/pekan-bg.png");
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  .beranda-board {
+    min-height: 0;
+    aspect-ratio: 679 / 453;
+    background-size: 100% auto;
+    padding: 14% 10% 8%;
+  }
+
+  .beranda-board:hover {
+    transform: translateY(-3px);
+  }
+
+  .beranda-board-title {
+    font-size: clamp(1rem, 2.3vw, 1.35rem);
+    line-height: 1.12;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.7rem;
+  }
+
+  .beranda-board-body {
+    font-size: clamp(0.78rem, 1.65vw, 0.98rem);
+    line-height: 1.42;
+  }
+}
+
 /* --- Tata letak Desktop (>= 1024px): kanvas proporsional Figma 1280x3595, terpotong rapi tepat di atas Footer --- */
 @media (min-width: 1024px) {
   .beranda-desktop-only {
@@ -944,6 +1026,7 @@
 
   .beranda-canvas {
     background: #633d33;
+    background-image: none;
     aspect-ratio: 1280 / 3408;
     overflow: hidden;
   }

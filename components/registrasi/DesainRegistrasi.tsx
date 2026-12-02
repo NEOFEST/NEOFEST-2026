@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { AgendaScrollBird } from "@/app/agenda/_components/AgendaScrollBird";
 import { lapisanRegistrasi } from "@/content/registrasi-lapis";
 import { teksRegistrasi } from "@/content/registrasi-teks";
 import { SkyFloatCopy, SkyFloatTitle } from "@/components/SkyFloatText";
@@ -144,6 +145,7 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
         key={k.slug}
         href={`/registrasi?kategori=${k.slug}`}
         aria-current={isActive ? "page" : undefined}
+        data-bird-cloud={`registrasi-${k.slug}`}
         data-figma-node={k.node}
         className={`registrasi-card group rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#084973] ${
           isActive ? "registrasi-card--active" : ""
@@ -183,7 +185,13 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
 
   return (
     <section aria-label="Portal Registrasi NEOFEST">
+      <AgendaScrollBird />
       <div className="registrasi-canvas relative z-0 isolate mb-[-18px] lg:mb-0">
+        <span
+          aria-hidden="true"
+          className="registrasi-bird-anchor"
+          data-bird-cloud="registrasi-hero"
+        />
         <div className="registrasi-inner">
           {lapisanRegistrasi.map((l) => {
             const desktopLayerStyle: React.CSSProperties = {
@@ -231,7 +239,7 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
                 height={l.h}
                 aria-hidden="true"
                 preload={l.id === "latar"}
-                className="registrasi-desktop-layer"
+                className={`registrasi-desktop-layer ${l.id === "latar" ? "registrasi-background-layer" : ""}`}
                 style={desktopLayerStyle}
               />
             );
@@ -290,7 +298,7 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
               </h2>
               <p
                 data-figma-node={subBakat.id}
-                className="registrasi-sec-sub registrasi-pos text-[#A63300]"
+                className="registrasi-sec-sub registrasi-pos text-[#F3620F]"
                 style={posVars(subBakat, { lh: 1.3 })}
               >
                 <SkyFloatCopy text={subBakat.teks} />
@@ -329,10 +337,14 @@ export default function DesainRegistrasi({ activeKategori }: { activeKategori?: 
                   const title = entriDari(step.titleId);
                   const stepX = 143 + idx * 347;
                   return (
-                    <div key={step.numId} className="registrasi-step-card">
+                    <div
+                      key={step.numId}
+                      className="registrasi-step-card"
+                    >
                       <div
                         aria-hidden="true"
                         className="registrasi-step-daun pointer-events-none"
+                        data-bird-cloud={`registrasi-step-${idx + 1}`}
                         style={{
                           "--sx": `${(stepX / 1280) * 100}%`,
                         } as React.CSSProperties}

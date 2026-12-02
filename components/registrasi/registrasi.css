@@ -4,10 +4,27 @@
   display: none;
 }
 
+.registrasi-background-layer {
+  display: none;
+}
+
 .registrasi-canvas {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #fdebbf 0%, #f7e6b5 58%, #bcd88a 80%, #5c9043 100%);
+  background-color: #fdebbf;
+  background-image: url("/images/registrasi-fixui/assets/latar-forest.svg");
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.registrasi-bird-anchor {
+  position: absolute;
+  top: 42vh;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 
 .registrasi-inner {
@@ -29,6 +46,11 @@
 .registrasi-band-cara {
   background: linear-gradient(180deg, #dceca6 0%, #b8cf6a 56%, #8dab4e 100%);
   padding-bottom: 3.75rem;
+}
+
+.registrasi-band-hero,
+.registrasi-band-cara {
+  background: transparent;
 }
 
 .registrasi-h1 {
@@ -105,7 +127,7 @@
   text-align: center;
   font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
   font-size: clamp(1.75rem, 6vw, 2.75rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.35;
   color: #084973;
 }
@@ -194,6 +216,10 @@
   transform: translateY(-4px);
 }
 
+.registrasi-card:hover .registrasi-card-cta {
+  color: #f3620f;
+}
+
 .registrasi-card--active {
   background: radial-gradient(ellipse at center, rgba(255, 224, 96, 0.38) 0%, rgba(255, 215, 75, 0) 76%);
 }
@@ -205,7 +231,7 @@
   padding-inline: 0.75rem;
   font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
   font-size: 1.225rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.35;
   color: #084973;
 }
@@ -230,7 +256,7 @@
   align-self: center;
   font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.35;
   color: #056b6a;
 }
@@ -304,7 +330,7 @@
   z-index: 2;
   font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.35;
   color: #084973;
 }
@@ -382,7 +408,7 @@
   display: inline-block;
   font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1;
   padding-top: 0.18em;
   color: #084973;

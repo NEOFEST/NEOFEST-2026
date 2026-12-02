@@ -216,34 +216,6 @@ export function SponsorMitraCarousel({
         ))}
       </div>
 
-      <button
-        type="button"
-        aria-label={`${labelHeading}: sebelumnya`}
-        onClick={(e) => {
-          e.stopPropagation();
-          goTo(activeIdx - 1);
-        }}
-        className="beranda-sponsor-nav beranda-sponsor-nav--prev focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC20A]"
-      >
-        <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12.5 4.5 7 10l5.5 5.5" />
-        </svg>
-      </button>
-
-      <button
-        type="button"
-        aria-label={`${labelHeading}: berikutnya`}
-        onClick={(e) => {
-          e.stopPropagation();
-          goTo(activeIdx + 1);
-        }}
-        className="beranda-sponsor-nav beranda-sponsor-nav--next focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC20A]"
-      >
-        <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M7.5 4.5 13 10l-5.5 5.5" />
-        </svg>
-      </button>
-
       <div className="beranda-sponsor-dots-row" role="tablist" aria-label={`Indikator ${labelHeading}`}>
         {slides.map((s, idx) => {
           const active = idx === activeIdx;
