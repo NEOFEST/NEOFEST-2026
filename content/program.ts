@@ -168,7 +168,7 @@ export const program: ProgramContent = {
     titleMain: "Program",
     titleAccent: "Neofest",
     description:
-      "Empat pilar utama NEOFEST yang mengintegrasikan pameran mahasiswa, panggung apresiasi seni pertunjukkan, dan wahana eksplorasi interaktif",
+      "Empat pilar utama NEOFEST yang mengintegrasikan pameran mahasiswa, panggung apresiasi seni pertunjukan, dan wahana eksplorasi interaktif",
   },
   intro: {
     heading: "Pilih Duniamu!",

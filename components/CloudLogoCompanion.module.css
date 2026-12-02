@@ -1,4 +1,4 @@
-.programCloudOverlay {
+.cloudCompanionOverlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -7,7 +7,7 @@
   contain: layout paint;
 }
 
-.programCloudSvg {
+.cloudCompanionSvg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -15,27 +15,27 @@
   overflow: visible;
 }
 
-.programCloudTetherConnected {
+.cloudCompanionTetherConnected {
   opacity: 1;
   transition: opacity 0.22s ease-in;
 }
 
-.programCloudTetherCut {
+.cloudCompanionTetherCut {
   opacity: 0;
   transition: opacity 0.12s ease-out;
 }
 
-.programCloudSnapPuff {
+.cloudCompanionSnapPuff {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
 }
 
-.programCloudSnapPuffActive {
-  animation: programCloudSnapPuffBurst 0.42s ease-out forwards;
+.cloudCompanionSnapPuffActive {
+  animation: cloudCompanionSnapPuffBurst 0.42s ease-out forwards;
 }
 
-.programCloudLogoWrap {
+.cloudCompanionLogoWrap {
   position: fixed;
   top: 0;
   left: 0;
@@ -49,67 +49,80 @@
   touch-action: none;
 }
 
-.programCloudLogoWrap::before {
+.cloudCompanionLogoWrap::before {
   content: "";
   position: absolute;
   inset: -12px;
   border-radius: 9999px;
 }
 
-.programCloudLogoWrap:active,
-.programCloudLogoDragging {
+.cloudCompanionLogoWrap:active,
+.cloudCompanionLogoDragging {
   cursor: grabbing;
 }
 
-.programCloudLogoWrap:hover .programCloudLogoImg {
+.cloudCompanionLogoWrap:hover .cloudCompanionLogoImg {
   filter: drop-shadow(0 3px 6px rgba(8, 73, 115, 0.22));
 }
 
-.programCloudLogoWrap:hover:not(.programCloudLogoHanging):not(.programCloudLogoResting) .programCloudLogoImg {
+.cloudCompanionLogoWrap:hover:not(.cloudCompanionLogoHanging):not(.cloudCompanionLogoResting)
+  .cloudCompanionLogoImg {
   transform: scale(1.06);
   transition: transform 0.16s ease-out;
 }
 
-.programCloudLogoDragging .programCloudLogoImg {
+.cloudCompanionLogoDragging .cloudCompanionLogoImg {
   transform: scale(1.08);
   transition: transform 0.14s ease-out;
 }
 
-.programCloudSwingPivot {
+.cloudCompanionSwingPivot {
   width: 100%;
   height: 100%;
   transform-origin: 50% -14px;
 }
 
-.programCloudLogoImg {
+.cloudCompanionLogoImg {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
 }
 
-.programCloudLogoPushed .programCloudLogoImg {
-  transform-origin: center top;
-  animation: programCloudLogoPushSquish 0.24s ease-out;
+@media (max-width: 767px) {
+  .cloudCompanionLogoImg {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto;
+  }
+
+  .cloudCompanionAnchorCloud {
+    transform: scale(0.68);
+  }
 }
 
-.programCloudLogoLanded .programCloudLogoImg {
+.cloudCompanionLogoPushed .cloudCompanionLogoImg {
+  transform-origin: center top;
+  animation: cloudCompanionLogoPushSquish 0.24s ease-out;
+}
+
+.cloudCompanionLogoLanded .cloudCompanionLogoImg {
   transform-origin: center bottom;
-  animation: programCloudLogoSquish 0.3s ease-out;
+  animation: cloudCompanionLogoSquish 0.3s ease-out;
 }
 
-.programCloudLogoHanging .programCloudLogoImg {
+.cloudCompanionLogoHanging .cloudCompanionLogoImg {
   transform-origin: center top;
-  animation: programCloudGentleHangSway 2.8s ease-in-out infinite;
+  animation: cloudCompanionGentleHangSway 2.8s ease-in-out infinite;
 }
 
-.programCloudLogoResting .programCloudLogoImg {
+.cloudCompanionLogoResting .cloudCompanionLogoImg {
   transform-origin: center bottom;
   transform: scale(1.06, 0.94) rotate(3deg);
   transition: transform 0.22s ease-out;
 }
 
-@keyframes programCloudLogoPushSquish {
+@keyframes cloudCompanionLogoPushSquish {
   0% {
     transform: scale(1.16, 0.82);
   }
@@ -121,7 +134,7 @@
   }
 }
 
-@keyframes programCloudLogoSquish {
+@keyframes cloudCompanionLogoSquish {
   0% {
     transform: scale(1, 1);
   }
@@ -136,7 +149,7 @@
   }
 }
 
-@keyframes programCloudSnapPuffBurst {
+@keyframes cloudCompanionSnapPuffBurst {
   0% {
     opacity: 0.9;
     transform: scale(0.4);
@@ -147,7 +160,7 @@
   }
 }
 
-@keyframes programCloudGentleHangSway {
+@keyframes cloudCompanionGentleHangSway {
   0%,
   100% {
     transform: rotate(-3.5deg);
@@ -158,12 +171,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .programCloudOverlay {
+  .cloudCompanionOverlay {
     display: none;
   }
 
-  .programCloudLogoImg,
-  .programCloudSnapPuff {
+  .cloudCompanionLogoImg,
+  .cloudCompanionSnapPuff {
     animation: none;
   }
 }
