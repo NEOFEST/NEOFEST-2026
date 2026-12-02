@@ -1,0 +1,1470 @@
+/* Tata letak responsif Registrasi (< 1024px mengalir vertikal, >= 1024px kanvas Figma 1161:1309) */
+
+.registrasi-desktop-layer {
+  display: none;
+}
+
+.registrasi-background-layer {
+  display: none;
+}
+
+.registrasi-canvas {
+  position: relative;
+  overflow: hidden;
+  background-color: #fdebbf;
+  background-image: url("/images/registrasi-fixui/assets/latar-forest.svg");
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.registrasi-bird-anchor {
+  position: absolute;
+  top: 42vh;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.registrasi-inner {
+  position: relative;
+}
+
+.registrasi-band {
+  position: relative;
+  padding: 2.25rem 1rem;
+}
+
+.registrasi-band-hero {
+  overflow: hidden;
+  background: linear-gradient(180deg, #fce39f 0%, #fdebbf 100%);
+  padding-top: 3.35rem;
+  padding-bottom: 2rem;
+}
+
+.registrasi-band-cara {
+  background: linear-gradient(180deg, #dceca6 0%, #b8cf6a 56%, #8dab4e 100%);
+  padding-bottom: 3.75rem;
+}
+
+.registrasi-band-hero,
+.registrasi-band-cara {
+  background: transparent;
+}
+
+.registrasi-h1 {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto 0.5rem;
+  text-align: center;
+  font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
+  font-size: clamp(2rem, 8.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.043em;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.registrasi-neofest-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.registrasi-neofest-row {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.15rem;
+  font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
+  font-size: clamp(2.5rem, 11vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.registrasi-neofest-letter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-text-stroke: 1px rgba(8, 73, 115, 0.38);
+  paint-order: stroke fill;
+}
+
+.registrasi-neofest-splash-wrap {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(19rem, 84vw);
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.registrasi-hero-sub {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  max-width: 38rem;
+  text-align: center;
+  font-family: var(--font-averia), "Averia Libre", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #084973;
+}
+
+.registrasi-sec-title {
+  margin: 0 auto 0.5rem;
+  max-width: 44rem;
+  text-align: center;
+  font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #084973;
+}
+
+.registrasi-sec-sub {
+  margin: 0 auto 1.5rem;
+  max-width: 42rem;
+  text-align: center;
+  font-family: var(--font-averia), "Averia Libre", serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.registrasi-cards-grid {
+  margin: 0 auto;
+  display: grid;
+  max-width: 60rem;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .registrasi-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.registrasi-card {
+  position: relative;
+  display: flex;
+  min-height: 185px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  overflow: visible;
+  border-radius: 24px;
+  border: 0;
+  background: transparent;
+  padding: 2.05rem 2.6rem 1.55rem;
+  text-align: center;
+  box-shadow: none;
+  transition: transform 0.26s cubic-bezier(0.22, 1.35, 0.36, 1), filter 0.26s ease;
+}
+
+.registrasi-card-dew,
+.registrasi-step-dew-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: visible;
+}
+
+.registrasi-dew-blob-svg,
+.registrasi-dew-leaves-svg,
+.registrasi-step-blob-svg,
+.registrasi-step-leaves-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.registrasi-dew-blob-svg,
+.registrasi-step-blob-svg {
+  z-index: 0;
+}
+
+.registrasi-dew-leaves-svg,
+.registrasi-step-leaves-svg {
+  z-index: 3;
+  filter: drop-shadow(0 8px 7px rgba(42, 88, 56, 0.3));
+}
+
+.registrasi-mobile-wind-track {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  height: auto;
+  margin: -0.35rem auto 1.1rem;
+}
+
+.registrasi-card:hover {
+  transform: translateY(-4px);
+}
+
+.registrasi-card:hover .registrasi-card-cta {
+  color: #f3620f;
+}
+
+.registrasi-card--active {
+  background: radial-gradient(ellipse at center, rgba(255, 224, 96, 0.38) 0%, rgba(255, 215, 75, 0) 76%);
+}
+
+.registrasi-card-title {
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding-inline: 0.75rem;
+  font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
+  font-size: 1.225rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #084973;
+}
+
+.registrasi-card-desc {
+  position: relative;
+  z-index: 2;
+  display: block;
+  font-family: var(--font-averia), "Averia Libre", serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #2b5b3f;
+}
+
+.registrasi-card-cta {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #056b6a;
+}
+
+.registrasi-card--active .registrasi-card-cta {
+  border-radius: 9999px;
+  background: #084973;
+  padding: 0.36rem 1rem 0.18rem;
+  color: #ffc20a;
+}
+
+.registrasi-steps-grid {
+  margin: 0 auto 1.75rem;
+  display: grid;
+  max-width: 56rem;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .registrasi-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.registrasi-step-card {
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 1.5rem;
+  border: 0;
+  background: transparent;
+  padding: 1.45rem 1.25rem;
+  text-align: center;
+  box-shadow: none;
+}
+
+.registrasi-step-daun {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.registrasi-step-badge-circle {
+  position: absolute;
+  left: calc(128 / 300 * 100%);
+  top: calc(29 / 183 * 100%);
+  width: calc(47 / 300 * 100%);
+  height: calc(47 / 183 * 100%);
+  border-radius: 9999px;
+  background: rgba(255, 194, 10, 0.4);
+}
+
+.registrasi-step-num {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #084973;
+}
+
+.registrasi-step-title {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #084973;
+}
+
+.registrasi-active-banner {
+  margin: 0 auto 1rem;
+  max-width: 34rem;
+  border-radius: 9999px;
+  background: rgba(8, 73, 115, 0.92);
+  padding: 0.5rem 1.25rem;
+  text-align: center;
+  font-family: var(--font-averia), "Averia Libre", serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.registrasi-google-prompt {
+  margin: 0 auto 1.25rem;
+  max-width: 36rem;
+  background: transparent;
+  padding: 0 0.75rem;
+  text-align: center;
+  font-family: var(--font-averia), "Averia Libre", serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #042338;
+  text-shadow:
+    0 2px 5px rgba(255, 194, 10, 0.96),
+    0 0 12px rgba(255, 232, 138, 0.84);
+}
+
+.registrasi-google-btn {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  display: flex;
+  min-height: 52px;
+  width: 100%;
+  max-width: 24rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 60px;
+  background: #ffc20a;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 7px 13px rgba(97, 87, 31, 0.22);
+  animation: registrasiGoogleFloat 4.8s ease-in-out infinite;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.registrasi-google-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.registrasi-google-btn:hover {
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 11px 18px rgba(97, 87, 31, 0.3);
+}
+
+.registrasi-google-btn:hover::after {
+  transform: translateX(320%) skewX(-18deg);
+}
+
+.registrasi-google-text {
+  display: inline-block;
+  font-family: var(--font-pagkaki), "Pagkaki", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  padding-top: 0.18em;
+  color: #084973;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+/* Desktop Figma 1161:1309 (>= 1024px) */
+@media (min-width: 1024px) {
+  .registrasi-desktop-layer {
+    display: block;
+  }
+
+  .registrasi-mobile-wind-track {
+    display: none;
+  }
+
+  .registrasi-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1280 / 3562;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .registrasi-inner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(-66 / 3562 * 100%);
+    height: calc(3840 / 3562 * 100%);
+  }
+
+  .registrasi-band,
+  .registrasi-cards-grid,
+  .registrasi-steps-grid,
+  .registrasi-step-card {
+    display: contents;
+  }
+
+  .registrasi-pos {
+    position: absolute;
+    left: var(--dx);
+    top: var(--dy);
+    width: var(--dw);
+    max-width: none;
+    min-height: var(--dh);
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font-size: var(--dfs);
+    line-height: var(--dlh, 1.3);
+  }
+
+  .registrasi-h1 {
+    position: absolute;
+    left: var(--dx);
+    top: var(--dy);
+    width: var(--dw);
+    height: var(--dh);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--dfs);
+    line-height: 0.96;
+    text-shadow: 0 6px 4px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    z-index: 22;
+  }
+
+  .registrasi-neofest-stage {
+    display: contents;
+  }
+
+  .registrasi-neofest-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(366 / 3840 * 100%);
+    height: calc(84 / 3840 * 100%);
+    margin: 0;
+    display: block;
+    font-size: calc(100 * 100vw / 1280);
+    line-height: 0.85;
+    text-shadow: 0 6px 4px rgba(0, 0, 0, 0.3);
+    z-index: 22;
+  }
+
+  .registrasi-neofest-letter {
+    position: absolute;
+    top: 0;
+    left: var(--lx);
+    width: var(--lw);
+    height: 100%;
+    font-size: calc(100 * 100vw / 1280);
+    line-height: 0.85;
+    -webkit-text-stroke: 0;
+  }
+
+  .registrasi-neofest-splash-wrap {
+    position: absolute;
+    left: 50%;
+    top: calc(392 / 3840 * 100%);
+    width: calc(440 / 1280 * 100%);
+    transform: translateX(-50%);
+    z-index: 19;
+    pointer-events: none;
+  }
+
+  .registrasi-hero-sub {
+    max-width: none;
+    z-index: 22;
+  }
+
+  .registrasi-sec-title {
+    max-width: none;
+  }
+
+  .registrasi-sec-sub {
+    max-width: none;
+  }
+
+  .registrasi-card {
+    position: absolute;
+    left: var(--dx);
+    top: var(--dy);
+    width: var(--dw);
+    height: var(--dh);
+    min-height: 0;
+    overflow: visible;
+    display: block;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .registrasi-card--active {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .registrasi-card--active .registrasi-dew-blob-body {
+    filter:
+      drop-shadow(0 0 8px rgba(255, 194, 10, 0.78))
+      drop-shadow(0 0 3px rgba(8, 73, 115, 0.75));
+  }
+
+  .registrasi-card-title,
+  .registrasi-card-desc,
+  .registrasi-card-cta {
+    position: absolute;
+    left: var(--cx);
+    top: var(--cy);
+    width: var(--cw);
+    min-height: var(--ch);
+    height: auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: var(--cfs);
+    line-height: var(--clh, 1.3);
+  }
+
+  .registrasi-card--active .registrasi-card-cta {
+    padding: calc(5 * 100vw / 1280) calc(12 * 100vw / 1280) calc(1 * 100vw / 1280);
+  }
+
+  .registrasi-step-daun {
+    position: absolute;
+    inset: auto;
+    left: var(--sx);
+    top: calc(2803 / 3840 * 100%);
+    width: calc(300 / 1280 * 100%);
+    height: calc(183 / 3840 * 100%);
+    opacity: 1;
+    z-index: 4;
+  }
+
+  .registrasi-step-num,
+  .registrasi-step-title {
+    position: absolute;
+    left: var(--dx);
+    top: var(--dy);
+    width: var(--dw);
+    min-height: var(--dh);
+    height: auto;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--dfs);
+    line-height: var(--dlh, 1.3);
+  }
+
+  .registrasi-active-banner {
+    position: absolute;
+    left: 50%;
+    top: calc(3012 / 3840 * 100%);
+    transform: translateX(-50%);
+    margin: 0;
+    font-size: calc(14 * 100vw / 1280);
+    padding: calc(6 * 100vw / 1280) calc(18 * 100vw / 1280);
+    white-space: nowrap;
+  }
+
+  .registrasi-google-prompt {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    max-width: none;
+    color: #052e4a;
+    text-shadow:
+      0 3px 4px rgba(255, 194, 10, 1),
+      0 0 10px rgba(255, 226, 118, 0.82);
+  }
+
+  .registrasi-google-btn {
+    position: absolute;
+    left: calc(424 / 1280 * 100%);
+    top: calc(3143 / 3840 * 100%);
+    width: calc(432 / 1280 * 100%);
+    height: calc(71 / 3840 * 100%);
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0 calc(28 * 100vw / 1280);
+    justify-content: center;
+    gap: calc(14 * 100vw / 1280);
+  }
+
+  .registrasi-google-icon {
+    width: calc(26 * 100vw / 1280);
+    height: calc(26 * 100vw / 1280);
+  }
+
+  .registrasi-google-text {
+    display: inline-block;
+    font-size: calc(29 * 100vw / 1280);
+    line-height: 1;
+    padding-top: 0.18em;
+    white-space: nowrap;
+  }
+}
+
+/* Lapisan pencahayaan lentera, daun jatuh menumpuk, dan track angin */
+
+.registrasi-lantern-lighting {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.registrasi-lantern-bloom {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.registrasi-lantern-aura {
+  position: absolute;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+.registrasi-lantern-aura--left {
+  left: calc(885 / 1280 * 100%);
+  top: calc(266 / 3840 * 100%);
+  width: calc(270 / 1280 * 100%);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 178, 0.78) 0%,
+    rgba(255, 212, 82, 0.42) 34%,
+    rgba(243, 146, 32, 0.16) 62%,
+    rgba(243, 146, 32, 0) 76%
+  );
+  animation: registrasiLanternAura 4.6s ease-in-out infinite;
+}
+
+.registrasi-lantern-aura--right {
+  left: calc(1078 / 1280 * 100%);
+  top: calc(350 / 3840 * 100%);
+  width: calc(430 / 1280 * 100%);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 192, 0.86) 0%,
+    rgba(255, 214, 78, 0.48) 32%,
+    rgba(245, 148, 28, 0.2) 58%,
+    rgba(245, 148, 28, 0) 76%
+  );
+  animation: registrasiLanternAura 5.4s ease-in-out -1.8s infinite;
+}
+
+.registrasi-lantern-beam {
+  position: absolute;
+  clip-path: polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%);
+  transform-origin: top center;
+  mix-blend-mode: screen;
+}
+
+.registrasi-lantern-beam--left {
+  left: calc(785 / 1280 * 100%);
+  top: calc(268 / 3840 * 100%);
+  width: calc(200 / 1280 * 100%);
+  height: calc(310 / 3840 * 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 232, 128, 0.34) 0%,
+    rgba(255, 206, 78, 0.14) 55%,
+    rgba(255, 206, 78, 0) 100%
+  );
+  animation: registrasiLanternBeam 6.2s ease-in-out infinite;
+}
+
+.registrasi-lantern-beam--right {
+  left: calc(922 / 1280 * 100%);
+  top: calc(345 / 3840 * 100%);
+  width: calc(312 / 1280 * 100%);
+  height: calc(420 / 3840 * 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 238, 142, 0.38) 0%,
+    rgba(255, 212, 92, 0.16) 52%,
+    rgba(255, 212, 92, 0) 100%
+  );
+  animation: registrasiLanternBeam 6.8s ease-in-out -2.4s infinite;
+}
+
+.registrasi-lantern-core {
+  position: absolute;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+.registrasi-lantern-core--left {
+  left: calc(885 / 1280 * 100%);
+  top: calc(266 / 3840 * 100%);
+  width: calc(84 / 1280 * 100%);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 232, 0.72) 0%,
+    rgba(255, 235, 130, 0.38) 44%,
+    rgba(255, 198, 56, 0) 74%
+  );
+  animation: registrasiLanternFlicker 3.1s ease-in-out infinite;
+}
+
+.registrasi-lantern-core--right {
+  left: calc(1078 / 1280 * 100%);
+  top: calc(350 / 3840 * 100%);
+  width: calc(136 / 1280 * 100%);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 236, 0.8) 0%,
+    rgba(255, 236, 134, 0.42) 46%,
+    rgba(255, 194, 48, 0) 76%
+  );
+  animation: registrasiLanternFlicker 3.7s ease-in-out -1.1s infinite;
+}
+
+.registrasi-lantern-spark {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fffef0 0%, #ffe066 55%, transparent 100%);
+  box-shadow: 0 0 8px rgba(255, 214, 72, 0.85);
+  animation: registrasiLanternSpark 3.8s ease-in-out infinite;
+}
+
+.registrasi-mobile-lantern {
+  position: absolute;
+  top: -0.65rem;
+  right: -0.45rem;
+  width: clamp(3.5rem, 14vw, 5.25rem);
+  aspect-ratio: 110 / 120;
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.registrasi-mobile-lantern-glow {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 220%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 178, 0.85) 0%,
+    rgba(255, 212, 82, 0.4) 38%,
+    rgba(255, 185, 46, 0) 72%
+  );
+  animation: registrasiLanternAura 4.5s ease-in-out infinite;
+}
+
+/* Stage daun jatuh hingga menumpuk di bawah/tanah lalu tertiup angin & memudar */
+.registrasi-leaves-stage {
+  position: absolute;
+  inset: 0.6% 0 1.2% 0;
+  z-index: 18;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .registrasi-leaves-stage {
+    top: 2.3%;
+    bottom: 6.1%;
+    left: 0;
+    right: 0;
+  }
+}
+
+.registrasi-leaf-carrier {
+  position: absolute;
+  top: var(--leaf-start, 4%);
+  will-change: top, transform, opacity;
+  animation: registrasiLeafCycle 18s linear infinite;
+}
+
+.registrasi-leaf-flutter {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 3px rgba(53, 107, 75, 0.22));
+  transform-origin: center;
+  animation: registrasiLeafFlutter 3s ease-in-out infinite;
+}
+
+/* --- Hero Interaktif & Splash seperti /program dan /beranda --- */
+.registrasi-h1-drop-top {
+  transform-origin: center bottom;
+  animation: registrasiHeroDropHeavy 1.2s linear 0.04s both;
+}
+
+.registrasi-interactive-glyph {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  transform-origin: center bottom;
+  transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.22s ease;
+}
+
+.registrasi-interactive-glyph:hover {
+  transform: translate3d(0, -6px, 0) rotate(-4deg) scale(1.12);
+  filter: drop-shadow(0 6px 8px rgba(8, 73, 115, 0.25));
+}
+
+.registrasi-interactive-glyph--pop {
+  animation: registrasiCharPop 0.56s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.registrasi-neofest-drop {
+  display: inline-block;
+  transform-origin: center bottom;
+  animation: registrasiHeroDropHeavy 1.2s linear both;
+}
+
+.registrasi-neofest-char {
+  --rj-y: -8px;
+  display: inline-block;
+  transform-origin: center bottom;
+  transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), filter 0.22s ease;
+  animation: registrasiHeroCharJump 4s cubic-bezier(0.3, 0.85, 0.35, 1) infinite both;
+}
+
+@media (min-width: 1024px) {
+  .registrasi-neofest-char {
+    --rj-y: -12px;
+  }
+}
+
+.registrasi-neofest-letter:hover .registrasi-neofest-char {
+  transform: translate3d(0, -10px, 0) rotate(5deg) scale(1.14);
+  filter: drop-shadow(0 8px 10px rgba(255, 194, 10, 0.55));
+}
+
+.registrasi-neofest-char--pop {
+  animation:
+    registrasiCharPop 0.52s cubic-bezier(0.22, 1.35, 0.36, 1) both,
+    registrasiHeroCharJump 4s cubic-bezier(0.3, 0.85, 0.35, 1) 0.55s infinite both;
+}
+
+.registrasi-hero-splash {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.registrasi-splash-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: registrasiSplashRipple 0.68s ease-out 0.26s both;
+}
+
+.registrasi-splash-ripple--outer {
+  animation-delay: 0.32s;
+  animation-duration: 0.74s;
+}
+
+.registrasi-splash-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: registrasiSplashBurst 0.68s ease-out 0.28s both;
+}
+
+.registrasi-splash-drop--1 { --sx: -64px; --sy: -24px; --srot: -26deg; animation-delay: 0.26s; }
+.registrasi-splash-drop--2 { --sx: -42px; --sy: -40px; --srot: -18deg; animation-delay: 0.28s; }
+.registrasi-splash-drop--3 { --sx: -20px; --sy: -34px; --srot: -10deg; animation-delay: 0.3s; }
+.registrasi-splash-drop--4 { --sx: 22px; --sy: -36px; --srot: 10deg; animation-delay: 0.29s; }
+.registrasi-splash-drop--5 { --sx: 46px; --sy: -42px; --srot: 18deg; animation-delay: 0.27s; }
+.registrasi-splash-drop--6 { --sx: 68px; --sy: -24px; --srot: 26deg; animation-delay: 0.31s; }
+.registrasi-splash-drop--7 { --sx: 0px; --sy: -44px; --srot: 0deg; animation-delay: 0.26s; }
+.registrasi-splash-drop--8 { --sx: -54px; --sy: -10px; --srot: -32deg; animation-delay: 0.33s; }
+.registrasi-splash-drop--9 { --sx: 58px; --sy: -12px; --srot: 30deg; animation-delay: 0.32s; }
+
+.registrasi-char-sparkle {
+  position: absolute;
+  left: 50%;
+  top: -0.42em;
+  width: 1.15em;
+  height: 0.9em;
+  transform: translateX(-50%);
+  animation: registrasiSparkleBurst 0.6s ease-out both;
+}
+
+.registrasi-sub-swing {
+  transform-origin: center top;
+  animation: registrasiSubSwing 1.45s cubic-bezier(0.22, 0.85, 0.32, 1) 0.28s both;
+}
+
+.registrasi-sub-word {
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.registrasi-sub-word:hover {
+  transform: translate3d(0, -3px, 0) scale(1.06);
+}
+
+.registrasi-sub-word:hover .registrasi-word-ink-hit {
+  color: #f3620f;
+}
+
+.registrasi-sub-word--pop {
+  animation: registrasiWordPop 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.registrasi-word-ink-hit {
+  opacity: 0;
+  animation: registrasiWordInkBurst 0.16s ease-out both;
+}
+
+.registrasi-word-mini-splash {
+  position: absolute;
+  left: 50%;
+  top: -0.62rem;
+  width: 1.55rem;
+  height: 1.1rem;
+  transform: translateX(-50%);
+  animation: registrasiMiniSplashPop 0.52s ease-out both;
+}
+
+/* --- Embun Gumpalan Gelembung & Daun Mengambang di Atasnya --- */
+.registrasi-dew-blob-body,
+.registrasi-step-blob-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: registrasiDewBlobWobble 6.2s ease-in-out var(--card-phase, var(--step-phase, 0s)) infinite;
+  transition: transform 0.32s cubic-bezier(0.22, 1.35, 0.36, 1), filter 0.32s ease;
+}
+
+.registrasi-card:hover .registrasi-dew-blob-body,
+.registrasi-card--active .registrasi-dew-blob-body,
+.registrasi-step-card:hover .registrasi-step-blob-body {
+  filter: drop-shadow(0 8px 16px rgba(103, 148, 75, 0.26));
+}
+
+.registrasi-dew-glint {
+  animation: registrasiDewGlintShift 4.8s ease-in-out var(--card-phase, var(--step-phase, 0s)) infinite;
+}
+
+.registrasi-dew-orb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: registrasiDewOrbFloat 4.2s ease-in-out var(--card-phase, 0s) infinite;
+}
+
+.registrasi-dew-orb--small {
+  animation-duration: 3.4s;
+  animation-delay: calc(var(--card-phase, 0s) - 1.2s);
+}
+
+.registrasi-dew-leaf-bl {
+  transform-box: fill-box;
+  transform-origin: 45% 70%;
+  animation: registrasiDewLeafFloatBL 5.1s ease-in-out calc(var(--card-phase, var(--step-phase, 0s)) - 0.6s) infinite;
+  transition: transform 0.3s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.registrasi-dew-leaf-tr {
+  transform-box: fill-box;
+  transform-origin: 30% 70%;
+  animation: registrasiDewLeafFloatTR 4.7s ease-in-out calc(var(--card-phase, var(--step-phase, 0s)) - 1.3s) infinite;
+  transition: transform 0.3s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.registrasi-dew-bead {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: registrasiDewBeadBob 3.8s ease-in-out calc(var(--card-phase, 0s) - 0.9s) infinite;
+}
+
+/* --- Track Garis Putus-Putus Latar Putih & Angin ke Kanan --- */
+.registrasi-wind-track-dashes {
+  animation: registrasiTrackDashRight 1.6s linear infinite;
+}
+
+.registrasi-wind-track-breeze {
+  animation: registrasiTrackBreezeRight 4.6s cubic-bezier(0.32, 0.1, 0.24, 1) infinite;
+}
+
+.registrasi-wind-leaf-static {
+  display: none;
+}
+
+/* --- Keyframes --- */
+@keyframes registrasiLanternAura {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.09);
+  }
+  72% {
+    opacity: 0.86;
+    transform: translate(-50%, -50%) scale(1.01);
+  }
+}
+
+@keyframes registrasiLanternBeam {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: rotate(-2deg) scaleY(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(2.5deg) scaleY(1.06);
+  }
+}
+
+@keyframes registrasiLanternFlicker {
+  0%,
+  100% {
+    opacity: 0.74;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  25% {
+    opacity: 0.98;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  52% {
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes registrasiLanternSpark {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate3d(0, 4px, 0) scale(0.75);
+  }
+  45% {
+    opacity: 0.95;
+    transform: translate3d(4px, -10px, 0) scale(1.15);
+  }
+  80% {
+    opacity: 0.45;
+    transform: translate3d(-3px, -16px, 0) scale(0.85);
+  }
+}
+
+@keyframes registrasiLeafCycle {
+  0% {
+    top: var(--leaf-start, 4%);
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--r0, -15deg)) scale(0.88);
+  }
+  5% {
+    opacity: 0.94;
+  }
+  24% {
+    transform: translate3d(var(--drift-a, 32px), 0, 0) rotate(calc(var(--r0, -15deg) + 32deg)) scale(1);
+  }
+  44% {
+    transform: translate3d(var(--drift-b, -18px), 0, 0) rotate(calc(var(--r0, -15deg) - 24deg)) scale(0.96);
+  }
+  65% {
+    top: var(--leaf-ground, 96%);
+    opacity: 0.96;
+    transform: translate3d(var(--land-x, 28px), 0, 0) rotate(var(--land-rot, 12deg)) scale(1);
+  }
+  68% {
+    top: var(--leaf-ground, 96%);
+    opacity: 0.96;
+    transform: translate3d(var(--land-x, 28px), -4px, 0) rotate(calc(var(--land-rot, 12deg) - 5deg)) scale(1);
+  }
+  71%,
+  85% {
+    top: var(--leaf-ground, 96%);
+    opacity: 0.95;
+    transform: translate3d(var(--land-x, 28px), 0, 0) rotate(var(--land-rot, 12deg)) scale(1);
+  }
+  88% {
+    top: var(--leaf-ground, 96%);
+    opacity: 0.88;
+    transform: translate3d(calc(var(--land-x, 28px) + 18px), -3px, 0) rotate(calc(var(--land-rot, 12deg) + 14deg)) scale(0.98);
+  }
+  97% {
+    top: calc(var(--leaf-ground, 96%) - 1.1%);
+    opacity: 0;
+    transform: translate3d(calc(var(--land-x, 28px) + var(--gust-x, 140px)), -18px, 0) rotate(calc(var(--land-rot, 12deg) + 58deg)) scale(0.82);
+  }
+  100% {
+    top: var(--leaf-start, 4%);
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--r0, -15deg)) scale(0.88);
+  }
+}
+
+@keyframes registrasiLeafFlutter {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes registrasiHeroDropHeavy {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -150%, 0) scale(0.94, 1.09);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.25);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(0, 12%, 0) perspective(450px) rotateX(6deg) scale(1.05, 0.91);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  60% {
+    transform: translate3d(0, 32%, 0) perspective(450px) rotateX(16deg) scale(1.16, 0.72);
+    animation-timing-function: cubic-bezier(0.18, 0.95, 0.32, 1);
+  }
+  78% {
+    transform: translate3d(0, -12%, 0) perspective(450px) rotateX(-4deg) scale(0.95, 1.08);
+    animation-timing-function: cubic-bezier(0.25, 0.85, 0.35, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) perspective(450px) rotateX(0deg) scale(1, 1);
+  }
+}
+
+@keyframes registrasiHeroCharJump {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  4% {
+    transform: translate3d(0, 2px, 0) scale(1.06, 0.92);
+  }
+  10% {
+    transform: translate3d(0, var(--rj-y), 0) scale(0.95, 1.08);
+  }
+  15% {
+    transform: translate3d(0, 2px, 0) scale(1.05, 0.94);
+  }
+  19%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+}
+
+@keyframes registrasiCharPop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  24% {
+    transform: translate3d(0, 4px, 0) scale(1.14, 0.82);
+  }
+  58% {
+    transform: translate3d(0, -16px, 0) rotate(-6deg) scale(0.96, 1.14);
+  }
+  82% {
+    transform: translate3d(0, 2px, 0) rotate(3deg) scale(1.04, 0.96);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+  }
+}
+
+@keyframes registrasiWordPop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(0, -7px, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes registrasiSplashRipple {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.25);
+  }
+  22% {
+    opacity: 0.8;
+    transform: scaleX(0.84);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.28);
+  }
+}
+
+@keyframes registrasiSplashBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.3);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(calc(var(--sx) * 0.62), var(--sy), 0) rotate(calc(var(--srot) * 0.6)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx), calc(var(--sy) * 0.25 + 16px), 0) rotate(var(--srot)) scale(0);
+  }
+}
+
+@keyframes registrasiSparkleBurst {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.35);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px) scale(1.45);
+  }
+}
+
+@keyframes registrasiSubSwing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-1.5deg);
+  }
+  56% {
+    transform: rotate(0.9deg);
+  }
+  78% {
+    transform: rotate(-0.35deg);
+  }
+}
+
+@keyframes registrasiWordInkBurst {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes registrasiMiniSplashPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.3);
+  }
+  32% {
+    opacity: 0.95;
+    transform: translate(-50%, 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -4px) scale(1.4);
+  }
+}
+
+@keyframes registrasiDewBlobWobble {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  32% {
+    transform: translate3d(0, -2.5px, 0) scale(1.024, 0.98);
+  }
+  66% {
+    transform: translate3d(0, 2px, 0) scale(0.98, 1.026);
+  }
+}
+
+@keyframes registrasiDewGlintShift {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(8px, -1px, 0);
+  }
+}
+
+@keyframes registrasiDewOrbFloat {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(-4px, -3px, 0) scale(1.16);
+  }
+}
+
+@keyframes registrasiDewLeafFloatBL {
+  0%,
+  100% {
+    transform: translate3d(0, -2px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3px, -9px, 0) rotate(5.2deg);
+  }
+}
+
+@keyframes registrasiDewLeafFloatTR {
+  0%,
+  100% {
+    transform: translate3d(0, -2px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-3px, -9px, 0) rotate(-5.5deg);
+  }
+}
+
+@keyframes registrasiDewBeadBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.12);
+  }
+}
+
+@keyframes registrasiTrackDashRight {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes registrasiTrackBreezeRight {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0.15;
+  }
+  30% {
+    opacity: 0.82;
+  }
+  100% {
+    stroke-dashoffset: -1120;
+    opacity: 0.1;
+  }
+}
+
+@keyframes registrasiGoogleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registrasi-lantern-aura,
+  .registrasi-lantern-beam,
+  .registrasi-lantern-core,
+  .registrasi-lantern-spark,
+  .registrasi-mobile-lantern-glow,
+  .registrasi-leaf-carrier,
+  .registrasi-leaf-flutter,
+  .registrasi-h1-drop-top,
+  .registrasi-neofest-drop,
+  .registrasi-neofest-char,
+  .registrasi-sub-swing,
+  .registrasi-dew-blob-body,
+  .registrasi-step-blob-body,
+  .registrasi-dew-glint,
+  .registrasi-dew-orb,
+  .registrasi-dew-leaf-bl,
+  .registrasi-dew-leaf-tr,
+  .registrasi-dew-bead,
+  .registrasi-wind-track-dashes,
+  .registrasi-wind-track-breeze,
+  .registrasi-google-btn {
+    animation: none;
+  }
+
+  .registrasi-word-ink-hit {
+    animation: none;
+    opacity: 1;
+  }
+
+  .registrasi-leaves-stage,
+  .registrasi-neofest-splash-wrap,
+  .registrasi-word-mini-splash,
+  .registrasi-char-sparkle,
+  .registrasi-wind-animated {
+    display: none;
+  }
+
+  .registrasi-wind-leaf-static {
+    display: block;
+  }
+}
