@@ -13,7 +13,7 @@ function Contact({ icon, children }: { icon: "instagram" | "mail" | "whatsapp" |
 export default function Footer() {
   const pathname = usePathname();
   const latarHalaman = pathname === "/program"
-    ? { backgroundColor: "#fde299", backgroundImage: "url('/images/Bg-halaman.webp')" }
+    ? { backgroundColor: "#fde299", backgroundImage: "url('/images/Bg-halaman.jpeg')" }
     : pathname === "/tentang"
       ? { backgroundColor: "#2a1f24", backgroundImage: "url('/tentang/latar-gua.svg')" }
       : undefined;
