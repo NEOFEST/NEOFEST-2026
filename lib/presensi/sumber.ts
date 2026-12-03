@@ -5,7 +5,9 @@
 // Tampilan login, form, dan tiket sudah jadi; tinggal disambungkan lewat
 // `sumberPresensi` di bawah.
 import type { HariFestival } from "../../content/festival";
+import { supabaseTerkonfigurasi } from "../supabase/konfigurasi";
 import type { Kategori } from "./kategori";
+import { sumberSupabase } from "./layanan";
 
 export type Akun = {
   email: string;
@@ -38,10 +40,12 @@ export type Kehadiran = {
 };
 
 export interface SumberPresensi {
-  /** Login dengan akun Google. null bila pengguna membatalkan. */
+  /** Login dengan akun Google. null bila pengguna membatalkan atau dialihkan via OAuth. */
   masukGoogle(): Promise<Akun | null>;
   /** Mengambil akun yang sedang login di sesi aktif. */
   ambilAkunAktif?(): Promise<Akun | null>;
+  /** Keluar dari sesi login aktif. */
+  keluar?(): Promise<void>;
   /** Profil yang sudah pernah diisi, atau null untuk pengguna baru. */
   ambilProfil(email: string): Promise<Profil | null>;
   simpanProfil(profil: Profil): Promise<void>;
@@ -53,10 +57,9 @@ export interface SumberPresensi {
   tiketHariIni(akun: Akun): Promise<Kehadiran>;
 }
 
-import { sumberSupabase } from "./layanan";
-
 /**
  * Sumber data yang dipakai halaman. Menggunakan Supabase jika env terisi.
  */
-export const sumberPresensi: SumberPresensi | null =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ? sumberSupabase : null;
+export const sumberPresensi: SumberPresensi | null = supabaseTerkonfigurasi()
+  ? sumberSupabase
+  : null;

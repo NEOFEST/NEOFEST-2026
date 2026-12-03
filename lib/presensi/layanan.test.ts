@@ -28,7 +28,6 @@ describe("layanan presensi & tiket", () => {
 
   it("tiketHariIni melempar GalatPresensi('bukan-hari-festival') jika bukan hari festival", async () => {
     const akun = { email: "mhs@student.itera.ac.id", nama: "Mahasiswa Contoh" };
-    // Tanggal bukan hari festival: 2026-12-01
     const bukanHariFestival = new Date("2026-12-01T10:00:00+07:00");
 
     await expect(ambilAtauBuatTiketSupabase(akun, bukanHariFestival)).rejects.toThrow(GalatPresensi);

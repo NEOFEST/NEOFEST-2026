@@ -49,6 +49,21 @@ export type Keterlibatan = {
   total: number;
 };
 
+export type Admin = {
+  email: string;
+  nama?: string;
+  /** "bawaan" = dari konfigurasi bawaan, "tambahan" = ditambahkan lewat dashboard. */
+  sumber: "bawaan" | "tambahan";
+  /** Waktu ditambahkan, ISO 8601. */
+  ditambahkanPada?: string;
+};
+
+/** Hasil menambah akun admin di /admin/kelola-admin. */
+export type HasilTambahAdmin =
+  | { status: "berhasil"; admin: Admin }
+  | { status: "sudah-ada"; admin: Admin }
+  | { status: "email-tidak-valid" };
+
 export interface SumberData {
   /** "contoh" = data buatan untuk pengembangan, bukan data pengunjung. */
   readonly jenis: "contoh" | "supabase";
@@ -57,4 +72,8 @@ export interface SumberData {
   /** Catat kehadiran dari isi QR tiket peserta (satu kali per peserta per hari). */
   catatScan(kode: string): Promise<HasilScan>;
   daftarKeterlibatan(): Promise<Keterlibatan[]>;
+  /** Daftar email admin yang diizinkan mengakses dashboard. */
+  daftarAdmin?(): Promise<Admin[]>;
+  /** Tambah akun admin baru lewat dashboard. */
+  tambahAdmin?(email: string, nama?: string): Promise<HasilTambahAdmin>;
 }

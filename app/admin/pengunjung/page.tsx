@@ -32,7 +32,7 @@ export default function Halaman({ searchParams }: { searchParams: Promise<ParamU
 
 async function DaftarPengunjung({ searchParams }: { searchParams: Promise<ParamUrl> }) {
   const param = await searchParams;
-  const sumber = await ambilSumber(param.pratinjau);
+  const sumber = await ambilSumber(param.pratinjau, "/admin/pengunjung");
   const filter = filterDariParam(param);
   const presensi = await sumber.daftarPresensi(filter);
 

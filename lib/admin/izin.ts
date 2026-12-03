@@ -18,6 +18,16 @@ export function daftarEmailAdminBawaan(): string[] {
   return EMAIL_ADMIN.map(normalisasiEmail).filter(Boolean);
 }
 
+const POLA_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Normalisasi dan validasi format email admin; mengembalikan `null` bila tidak valid. */
+export function validasiEmailAdmin(email: string | null | undefined): string | null {
+  if (!email) return null;
+  const bersih = normalisasiEmail(email);
+  if (!bersih || !POLA_EMAIL.test(bersih)) return null;
+  return bersih;
+}
+
 export function bolehAdmin(
   email: string | null | undefined,
   daftar: readonly string[] = daftarEmailAdminBawaan(),

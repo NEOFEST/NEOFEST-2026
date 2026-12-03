@@ -1,5 +1,5 @@
 -- NEOFEST 2026: Skema Tiket & Pembaruan Profil Presensi
--- Jalankan di Supabase Dashboard > SQL Editor setelah 0001, 0002, dan 0003.
+-- Jalankan di Supabase Dashboard > SQL Editor setelah 0001, 0002, 0003, dan 0004.
 
 -- ============ 1. PEMBARUAN TABEL PROFIL ============
 -- Tambahkan kolom kategori, prodi, dan asal ke tabel profil jika belum ada.
@@ -37,7 +37,7 @@ begin
 end;
 $$;
 
--- Izin execute untuk RPC simpan_profil_pengunjung
+revoke all on function public.simpan_profil_pengunjung(text, text, text) from public, anon;
 grant execute on function public.simpan_profil_pengunjung(text, text, text) to authenticated;
 
 
@@ -59,6 +59,7 @@ create index if not exists tiket_kode_idx on public.tiket (kode);
 alter table public.tiket enable row level security;
 
 -- Pengunjung bisa membaca tiketnya sendiri; panitia/admin bisa membaca semua tiket.
+drop policy if exists "tiket: baca milik sendiri atau panitia" on public.tiket;
 create policy "tiket: baca milik sendiri atau panitia"
   on public.tiket for select to authenticated
   using (
@@ -107,6 +108,7 @@ begin
 end;
 $$;
 
+revoke all on function public.ambil_atau_buat_tiket(date, text) from public, anon;
 grant execute on function public.ambil_atau_buat_tiket(date, text) to authenticated;
 
 
@@ -194,4 +196,5 @@ begin
 end;
 $$;
 
+revoke all on function public.scan_tiket_masuk(text, date, text) from public, anon;
 grant execute on function public.scan_tiket_masuk(text, date, text) to authenticated;

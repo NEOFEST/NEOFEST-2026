@@ -2,12 +2,13 @@
 // supaya Server Component selalu melihat sesi yang valid.
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { supabaseTerkonfigurasi } from "./konfigurasi";
 
 export async function perbaruiSesi(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   // .env.local belum diisi: biarkan situs tetap jalan tanpa fitur login.
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return response;
+  if (!supabaseTerkonfigurasi()) return response;
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -28,6 +29,12 @@ export async function perbaruiSesi(request: NextRequest) {
 
   // Jangan taruh kode lain di antara createServerClient dan getClaims().
   await supabase.auth.getClaims();
+
+  // Cegah bfcache / cache browser menampilkan halaman login/akun lama saat klik Back.
+  const path = request.nextUrl.pathname;
+  if (path === "/login" || path.startsWith("/login/") || path === "/akun" || path.startsWith("/akun/")) {
+    response.headers.set("Cache-Control", "no-store");
+  }
 
   return response;
 }

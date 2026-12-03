@@ -2,7 +2,7 @@
 import { buatClientBrowser } from "../supabase/client";
 import { GalatPresensi } from "./galat";
 import { cariHariFestival, tanggalWib } from "./hari";
-import { tentukanKategori } from "./kategori";
+import { normalisasiEmail, tentukanKategori } from "./kategori";
 import type { Akun, Kehadiran, Profil, SumberPresensi } from "./sumber";
 
 /**
@@ -39,11 +39,21 @@ export function buatKodeTiket(tanggal: string, tokenAcak?: string): string {
  */
 export async function ambilProfilSupabase(email: string): Promise<Profil | null> {
   const supabase = buatClientBrowser();
-  const { data, error } = await supabase
-    .from("profil")
-    .select("email, kategori, prodi, asal")
-    .eq("email", email.toLowerCase().trim())
-    .maybeSingle();
+  const {
+    data: { user },
+    error: galatUser,
+  } = await supabase.auth.getUser();
+
+  if (galatUser) {
+    console.error("Galat membaca sesi pengguna Supabase:", galatUser);
+    throw galatUser;
+  }
+
+  const emailBersih = normalisasiEmail(email);
+  const query = supabase.from("profil").select("email, kategori, prodi, asal");
+  const { data, error } = user
+    ? await query.eq("id", user.id).maybeSingle()
+    : await query.ilike("email", emailBersih).maybeSingle();
 
   if (error) {
     console.error("Galat saat mengambil profil Supabase:", error);
@@ -55,7 +65,7 @@ export async function ambilProfilSupabase(email: string): Promise<Profil | null>
   }
 
   return {
-    email: data.email,
+    email: normalisasiEmail(data.email ?? emailBersih),
     kategori: data.kategori,
     prodi: data.prodi ?? undefined,
     asal: data.asal ?? undefined,
@@ -86,7 +96,7 @@ export async function simpanProfilSupabase(profil: Profil): Promise<void> {
  * Melempar GalatPresensi("bukan-hari-festival") jika sekarang di luar hari festival (WIB).
  */
 export async function ambilAtauBuatTiketSupabase(
-  akun: Akun,
+  _akun: Akun,
   sekarang = new Date(),
 ): Promise<Kehadiran> {
   const tanggal = tanggalWib(sekarang);
@@ -126,7 +136,10 @@ export async function ambilAtauBuatTiketSupabase(
  */
 export async function ambilAkunAktifSupabase(): Promise<Akun | null> {
   const supabase = buatClientBrowser();
-  const { data: { user }, error } = await supabase.auth.getUser();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
   if (error || !user || !user.email) return null;
 
   const nama =
@@ -135,9 +148,20 @@ export async function ambilAkunAktifSupabase(): Promise<Akun | null> {
     user.email.split("@")[0];
 
   return {
-    email: user.email,
+    email: normalisasiEmail(user.email),
     nama,
   };
+}
+
+/**
+ * Keluar dari sesi Supabase yang aktif.
+ */
+export async function keluarSupabase(): Promise<void> {
+  const supabase = buatClientBrowser();
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    console.error("Galat saat keluar dari sesi Supabase:", error);
+  }
 }
 
 /**
@@ -146,11 +170,13 @@ export async function ambilAkunAktifSupabase(): Promise<Akun | null> {
 export const sumberSupabase: SumberPresensi = {
   async masukGoogle() {
     const supabase = buatClientBrowser();
-    const asal = typeof window !== "undefined" ? window.location.origin : "";
+    const callback = new URL("/auth/callback", window.location.origin);
+    callback.searchParams.set("next", "/presensi");
+
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${asal}/auth/callback?next=/presensi`,
+        redirectTo: callback.toString(),
       },
     });
 
@@ -159,12 +185,16 @@ export const sumberSupabase: SumberPresensi = {
       throw error;
     }
 
-    // Browser akan diarahkan ke login Google oleh Supabase
+    // Browser akan diarahkan ke halaman login Google oleh Supabase.
     return null;
   },
 
   async ambilAkunAktif() {
     return ambilAkunAktifSupabase();
+  },
+
+  async keluar() {
+    return keluarSupabase();
   },
 
   async ambilProfil(email: string) {
