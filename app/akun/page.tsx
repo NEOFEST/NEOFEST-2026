@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { supabaseTerkonfigurasi } from "@/lib/supabase/konfigurasi";
 import { buatClientServer } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Akun" };
@@ -18,6 +19,14 @@ export default function Akun() {
 }
 
 async function DataAkun() {
+  if (!supabaseTerkonfigurasi()) {
+    return (
+      <p role="status" className="mt-6 text-amber-700">
+        Fitur akun belum aktif karena konfigurasi Supabase belum diisi.
+      </p>
+    );
+  }
+
   const supabase = await buatClientServer();
   // getClaims() memverifikasi token; jangan pakai getSession() untuk cek login di server.
   const { data } = await supabase.auth.getClaims();

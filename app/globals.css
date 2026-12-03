@@ -5,6 +5,7 @@
 @font-face { font-family: "Pagkaki"; src: url("/fonts/pagkaki-regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Cinzel Decorative"; src: url("/fonts/CinzelDecorative-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Luckiest Guy"; src: url("/fonts/luckiest-guy.woff2") format("woff2"); font-display: swap; }
 
 /*
  * SEMENTARA: token warna ini bukan dari Figma tim (belum diakses).
@@ -17,16 +18,15 @@
   --color-aksen: #c2410c;
   --color-garis: #d6d3d1;
 }
-
 /*
  * Font halaman Tentang. Variabel --nf-* diisi next/font di app/tentang/fonts.ts,
  * jadi font ini hanya diunduh di halaman yang memakainya.
  */
 @theme inline {
-  --font-averia: var(--nf-averia), Georgia, serif;
-  --font-texturina: var(--nf-texturina), Georgia, serif;
-  --font-kreon: var(--nf-kreon), Georgia, serif;
-  --font-pagkaki: "Pagkaki", var(--nf-averia), Georgia, serif;
+  --font-averia: var(--nf-averia, var(--font-averia)), Georgia, serif;
+  --font-texturina: var(--nf-texturina, var(--font-texturina)), Georgia, serif;
+  --font-kreon: var(--nf-kreon, var(--font-kreon)), Georgia, serif;
+  --font-pagkaki: "Pagkaki", var(--nf-averia, var(--font-averia)), Georgia, serif;
 }
 
 /*
@@ -74,3 +74,4 @@ body {
     scrollbar-color: rgba(8, 73, 115, 0.35) transparent;
   }
 }
+

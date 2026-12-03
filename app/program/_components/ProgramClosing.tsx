@@ -11,13 +11,13 @@ export function ProgramClosing() {
   return (
     <section
       aria-labelledby="program-closing-heading"
-      className="pb-20 pt-24 text-center md:pb-28 md:pt-36"
+      className="pb-20 pt-24 text-center max-md:pt-14 md:pb-28 md:pt-36"
     >
       <div className={PROGRAM_CONTAINER}>
-        <ProgramFloatReveal distancePx={56}>
+        <ProgramFloatReveal variant="pop" delay={0}>
           <h2
             id="program-closing-heading"
-            className={`font-[Pagkaki,serif] text-4xl uppercase leading-[1.08] sm:text-5xl md:text-[4.25rem] ${ACCENT_STYLES.navy.text}`}
+            className={`font-[Pagkaki,serif] text-4xl uppercase leading-[1.08] sm:text-5xl max-md:text-[30px] max-md:leading-[1.12] md:text-[4.25rem] ${ACCENT_STYLES.navy.text}`}
           >
             {programClosing.titleLines.map((line) => (
               <span key={line} className="block">
@@ -27,12 +27,14 @@ export function ProgramClosing() {
           </h2>
 
           <p
-            className={`mx-auto mt-6 max-w-3xl font-[Averia_Libre,serif] text-base font-bold leading-relaxed sm:text-lg md:text-xl ${PROGRAM_TEXT_STYLES.body}`}
+            className={`mx-auto mt-6 max-w-3xl font-[Averia_Libre,serif] text-base font-bold leading-relaxed sm:text-lg max-md:text-[16px] max-md:leading-[1.6] md:text-xl ${PROGRAM_TEXT_STYLES.body}`}
           >
             {programClosing.desc}
           </p>
+        </ProgramFloatReveal>
 
-          <div className="mt-12 flex flex-wrap justify-center gap-12 md:mt-16 md:gap-28 lg:gap-36">
+        <ProgramFloatReveal variant="cta" delay={120}>
+          <div className="mt-12 flex flex-wrap justify-center gap-6 max-md:gap-6 md:mt-16 md:gap-10">
             <span
               data-logo-perch="closing-register"
               data-logo-perch-group="closing"
@@ -42,8 +44,6 @@ export function ProgramClosing() {
                 href={programClosing.primaryCta.href}
                 label={programClosing.primaryCta.label}
                 accent="orange"
-                underline
-                className="items-center"
               />
             </span>
             <span
@@ -55,8 +55,6 @@ export function ProgramClosing() {
                 href={programClosing.secondaryCta.href}
                 label={programClosing.secondaryCta.label}
                 accent="navy"
-                underline
-                className="items-center"
               />
             </span>
           </div>
