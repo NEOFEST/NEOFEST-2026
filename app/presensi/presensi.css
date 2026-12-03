@@ -805,6 +805,28 @@ input.ps-kontrol {
   z-index: 2;
 }
 
+.ps-akun-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.ps-akun-keluar {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  padding: 4px 12px;
+  background: transparent;
+  color: #ffc20a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ps-akun-keluar:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ps-judul {
     animation: none;
