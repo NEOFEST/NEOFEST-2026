@@ -31,7 +31,7 @@ describe("DesainFixUi (Beranda)", () => {
     expect(html).toContain("beranda-neon-sign--orange");
     expect(html).toContain("grab-logo.png");
     expect(html).toContain("media-partner-logo.png");
-    expect(html).toContain("Carousel Sponsor: sebelumnya");
-    expect(html).toContain("Carousel Media Partner: berikutnya");
+    expect(html).toContain('aria-label="Carousel Sponsor"');
+    expect(html).toContain('aria-label="Carousel Media Partner"');
   });
 });
