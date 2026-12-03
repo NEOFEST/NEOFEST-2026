@@ -7,5 +7,10 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Hanya jalur yang butuh sesi. Halaman publik tetap statis dan bisa di-cache.
-  matcher: ["/presensi/:path*", "/admin/:path*", "/auth/:path*"],
+  matcher: [
+    "/presensi/:path*",
+    "/admin/:path*",
+    "/akun/:path*",
+    "/login/:path*",
+  ],
 };

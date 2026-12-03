@@ -27,6 +27,9 @@ type Tahap =
 
 export default function Presensi() {
   const [tahap, setTahap] = useState<Tahap>({ nama: "login" });
+  const [akunAktif, setAkunAktif] = useState<Akun | null>(null);
+  const [memeriksaSesi, setMemeriksaSesi] = useState(() => Boolean(sumberPresensi));
+  const [pesanLogin, setPesanLogin] = useState("");
 
   // Halaman menutup layar penuh: kunci scroll halaman di belakangnya.
   useEffect(() => {
@@ -38,9 +41,10 @@ export default function Presensi() {
     };
   }, []);
 
-  // Tiket hari ini yang tersimpan di perangkat, atau (hanya `npm run dev`)
-  // layar pratinjau: ?pratinjau=form-*, tiket-*, galat-* (lib/presensi/pratinjau.ts).
+  // Tiket hari ini yang tersimpan di perangkat, sesi login aktif setelah OAuth,
+  // atau (hanya `npm run dev`) layar pratinjau: ?pratinjau=form-*, tiket-*, galat-*.
   useEffect(() => {
+    let aktif = true;
     const p = layarPratinjau();
     const tersimpan = ambilTiket();
     const awal: Tahap | null =
@@ -51,9 +55,75 @@ export default function Presensi() {
           : p?.layar === "tiket"
             ? { nama: "tiket", akun: p.akun, profil: p.profil, kehadiran: p.kehadiran, dariSimpanan: true }
             : tersimpan && { nama: "tiket", ...tersimpan, dariSimpanan: true };
-    if (!awal) return;
-    const id = requestAnimationFrame(() => setTahap(awal));
-    return () => cancelAnimationFrame(id);
+
+    if (awal) {
+      const id = requestAnimationFrame(() => {
+        if (!aktif) return;
+        if (tersimpan && !p) setAkunAktif(tersimpan.akun);
+        setMemeriksaSesi(false);
+        setTahap(awal);
+      });
+      return () => {
+        aktif = false;
+        cancelAnimationFrame(id);
+      };
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("galat")) {
+      const id = requestAnimationFrame(() => {
+        if (!aktif) return;
+        setMemeriksaSesi(false);
+        setPesanLogin("Login Google gagal. Coba lagi.");
+      });
+      params.delete("galat");
+      const query = params.toString();
+      window.history.replaceState(null, "", query ? `${window.location.pathname}?${query}` : window.location.pathname);
+      return () => {
+        aktif = false;
+        cancelAnimationFrame(id);
+      };
+    }
+
+    const sumber = sumberAktif();
+    async function cekSesi(lanjutkanOtomatis: boolean) {
+      if (!sumber?.ambilAkunAktif) {
+        if (aktif) setMemeriksaSesi(false);
+        return;
+      }
+      try {
+        const akun = await sumber.ambilAkunAktif();
+        if (!aktif) return;
+        if (akun) {
+          const akunBersih = { ...akun, email: normalisasiEmail(akun.email) };
+          setAkunAktif(akunBersih);
+          if (lanjutkanOtomatis) {
+            await masuk(sumber, akunBersih);
+          }
+        } else {
+          setAkunAktif(null);
+        }
+      } catch {
+        // Biarkan tetap di layar login jika pengecekan sesi gagal.
+      } finally {
+        if (aktif) setMemeriksaSesi(false);
+      }
+    }
+
+    void cekSesi(true);
+
+    function saatTampilKembali(event: PageTransitionEvent) {
+      if (event.persisted) {
+        void cekSesi(false);
+      }
+    }
+    window.addEventListener("pageshow", saatTampilKembali);
+
+    return () => {
+      aktif = false;
+      window.removeEventListener("pageshow", saatTampilKembali);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /** Jalankan satu langkah; kalau gagal tampilkan LayarGalat dengan tombol ulang. */
@@ -72,6 +142,7 @@ export default function Presensi() {
   }
 
   function masuk(sumber: SumberPresensi, akun: Akun) {
+    setAkunAktif(akun);
     return jalankan(async () => {
       const profil = await sumber.ambilProfil(akun.email);
       if (profil) await keTiket(sumber, akun, profil);
@@ -79,7 +150,26 @@ export default function Presensi() {
     });
   }
 
-  if (tahap.nama === "login") return <Login onMasuk={masuk} />;
+  async function keluarAkun() {
+    hapusTiket();
+    await sumberAktif()?.keluar?.();
+    setAkunAktif(null);
+    setPesanLogin("");
+    setTahap({ nama: "login" });
+  }
+
+  if (tahap.nama === "login") {
+    return (
+      <Login
+        onMasuk={masuk}
+        akunAktif={akunAktif}
+        memeriksaSesi={memeriksaSesi}
+        onKeluar={keluarAkun}
+        pesanAwal={pesanLogin}
+        onBersihPesan={() => setPesanLogin("")}
+      />
+    );
+  }
   if (tahap.nama === "galat")
     return <LayarGalat kode={tahap.kode} onUlang={tahap.ulang} onKembali={() => setTahap({ nama: "login" })} />;
   if (tahap.nama === "form") {
@@ -107,14 +197,11 @@ export default function Presensi() {
       />
       <div className="ps-bawah">
         <p className="ps-petunjuk">Tunjukkan QR ini ke panitia</p>
-        {tahap.dariSimpanan && (
+        {(tahap.dariSimpanan || Boolean(sumberAktif()?.keluar)) && (
           <button
             type="button"
             className="ps-keluar"
-            onClick={() => {
-              hapusTiket();
-              setTahap({ nama: "login" });
-            }}
+            onClick={keluarAkun}
           >
             Bukan akunmu? Keluar
           </button>
@@ -160,18 +247,45 @@ function percikBintang(tombol: HTMLElement) {
 
 /* ---------------------------------- Login --------------------------------- */
 
-function Login({ onMasuk }: { onMasuk: (sumber: SumberPresensi, akun: Akun) => void }) {
+function Login({
+  onMasuk,
+  akunAktif,
+  memeriksaSesi,
+  onKeluar,
+  pesanAwal = "",
+  onBersihPesan,
+}: {
+  onMasuk: (sumber: SumberPresensi, akun: Akun) => void;
+  akunAktif: Akun | null;
+  memeriksaSesi: boolean;
+  onKeluar: () => Promise<void>;
+  pesanAwal?: string;
+  onBersihPesan?: () => void;
+}) {
   const [pesan, setPesan] = useState("");
   const [memuat, setMemuat] = useState(false);
 
   async function klikLogin(e: React.MouseEvent<HTMLButtonElement>) {
     percikBintang(e.currentTarget);
+    setPesan("");
+    onBersihPesan?.();
     const sumber = sumberAktif();
     // Backend belum ada: tampilkan pesan, jangan pura-pura berhasil.
     if (!sumber) {
       setPesan("Login Google belum aktif. Fitur presensi sedang disiapkan panitia.");
       return;
     }
+
+    if (akunAktif) {
+      setMemuat(true);
+      try {
+        await onMasuk(sumber, akunAktif);
+      } finally {
+        setMemuat(false);
+      }
+      return;
+    }
+
     setMemuat(true);
     try {
       const akun = await sumber.masukGoogle();
@@ -211,18 +325,40 @@ function Login({ onMasuk }: { onMasuk: (sumber: SumberPresensi, akun: Akun) => v
           <p>Cetak tiket kamu dan mulai petualanganmu di Neofest sekarang juga!</p>
         </div>
 
-        <button type="button" className="ps-tombol-google" onClick={klikLogin} disabled={memuat}>
-          <Image className="ps-logo-google" src="/presensi/google.svg" alt="" width={31} height={32} />
-          <span>Login Dengan Google</span>
+        <button
+          type="button"
+          className="ps-tombol-google"
+          onClick={klikLogin}
+          disabled={memuat || memeriksaSesi}
+        >
+          {!akunAktif && !memeriksaSesi && (
+            <Image className="ps-logo-google" src="/presensi/google.svg" alt="" width={31} height={32} />
+          )}
+          <span>
+            {memeriksaSesi
+              ? "Memeriksa Sesi..."
+              : akunAktif
+                ? "Lanjutkan Presensi"
+                : "Login Dengan Google"}
+          </span>
         </button>
 
         <Image className="ps-awan-kiri ps-desktop" src="/presensi/awan-kiri.svg" alt="" width={354} height={240} />
 
-        {pesan && (
-          <p key={pesan} className="ps-pesan" role="status">
-            {pesan}
+        {(pesan || pesanAwal) ? (
+          <p key={pesan || pesanAwal} className="ps-pesan" role="status">
+            {pesan || pesanAwal}
           </p>
-        )}
+        ) : akunAktif ? (
+          <div className="ps-pesan ps-akun-bar" role="status">
+            <span>
+              Sudah masuk sebagai <strong>{akunAktif.nama}</strong> ({akunAktif.email})
+            </span>
+            <button type="button" className="ps-akun-keluar" onClick={onKeluar}>
+              Keluar
+            </button>
+          </div>
+        ) : null}
       </main>
 
     </div>

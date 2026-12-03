@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { supabaseTerkonfigurasi, tujuanAman } from "@/lib/supabase/konfigurasi";
 import { buatClientServer } from "@/lib/supabase/server";
 import TombolGoogle from "./TombolGoogle";
 
@@ -22,10 +23,19 @@ export default function Login({ searchParams }: { searchParams: Params }) {
 
 async function FormLogin({ searchParams }: { searchParams: Params }) {
   const { galat, next } = await searchParams;
+  const tujuan = tujuanAman(next, "/akun");
+
+  if (!supabaseTerkonfigurasi()) {
+    return (
+      <p role="status" className="mt-4 text-amber-700">
+        Login Google belum dikonfigurasi. Hubungi panitia atau lengkapi konfigurasi Supabase.
+      </p>
+    );
+  }
 
   const supabase = await buatClientServer();
   const { data } = await supabase.auth.getClaims();
-  if (data?.claims) redirect("/akun");
+  if (data?.claims) redirect(tujuan);
 
   return (
     <>
@@ -35,7 +45,7 @@ async function FormLogin({ searchParams }: { searchParams: Params }) {
         </p>
       )}
       <div className="mt-6">
-        <TombolGoogle next={next} />
+        <TombolGoogle next={next ? tujuan : undefined} />
       </div>
     </>
   );
